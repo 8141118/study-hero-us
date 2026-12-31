@@ -196,6 +196,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .res-stat{border:2px solid var(--k-ink);border-radius:16px;padding:8px 4px;background:var(--k-bg);display:flex;flex-direction:column;gap:2px;min-width:0}
 .res-stat b{font-size:24px;line-height:1.1}
 .res-stat span{font-size:12px;font-weight:700;opacity:.72;line-height:1.15}
+.res-stat--btn{background:var(--k-amber);color:var(--k-ink);font-family:var(--k-font);cursor:pointer;box-shadow:0 3px 0 var(--k-ink);transition:transform .06s,box-shadow .06s;align-items:center}
+.res-stat--btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
 .res-note{font-size:13px;font-weight:600;opacity:.7}
 .res-actions{display:flex;flex-direction:column;gap:10px;width:100%}
 
@@ -220,6 +222,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fc-actions .kbtn{padding:0 10px;font-size:17px}
 .fc-again-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.fc-again-chip{min-height:48px;min-width:48px;max-width:100%;padding:8px 14px;font-family:var(--k-font);font-size:15px;line-height:1.2;text-align:left;color:var(--k-ink);cursor:pointer;box-shadow:0 3px 0 var(--k-ink);overflow-wrap:anywhere;transition:transform .06s,box-shadow .06s}
+.fc-again-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.fc-practice-btn{margin-top:10px}
 
 /* ============================================================ MONSTERS */
 .mon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -312,13 +317,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .chance-chip:disabled{opacity:.5;box-shadow:0 2px 0 var(--k-ink);transform:translateY(1px);cursor:default}
 .chance-chip .ic{width:26px;height:26px}
 .req-list{display:flex;flex-direction:column;gap:10px}
-.req-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:var(--k-line);border-radius:18px;background:var(--k-paper);box-shadow:0 3px 0 var(--k-ink);font-weight:700;min-height:56px}
+.req-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;border:var(--k-line);border-radius:18px;background:var(--k-paper);box-shadow:0 3px 0 var(--k-ink);font-weight:700;min-height:56px}
 .req-item.ok{background:#E4F7EE}
 .req-item.later{background:var(--k-bg2)}
 .req-item.pending{background:var(--k-paper)}
-.req-item > .ic{flex:none}
+.req-head{display:flex;align-items:center;gap:10px;min-width:0}
+.req-head > .ic{flex:none}
 .req-main{flex:1;min-width:0;font-size:15px;line-height:1.25}
 .req-main small{display:block;font-size:12px;font-weight:600;opacity:.7;margin-top:2px}
+.req-share{align-self:flex-end;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:48px;padding:0 16px;border:var(--k-line);border-radius:14px;background:var(--k-amber);color:var(--k-ink);font-family:var(--k-font);font-weight:700;font-size:16px;line-height:1;box-shadow:0 3px 0 var(--k-ink);transition:transform .06s,box-shadow .06s}
+.req-share:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.req-share .ic{width:20px;height:20px}
 
 /* ============================================================ OVERLAYS */
 .overlay{position:fixed;inset:0;z-index:80;background:rgba(30,36,51,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -327,6 +336,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .sheet-panel h3{margin:0;font-size:22px;font-weight:700}
 .sheet-panel p{margin:0;font-size:16px;font-weight:600;line-height:1.4;opacity:.85}
 .sheet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-text{width:100%;min-height:104px;padding:12px 14px;border:var(--k-line);border-radius:14px;background:var(--k-paper);color:var(--k-ink);font-family:var(--k-font);font-weight:600;font-size:15px;line-height:1.4;resize:none}
+.share-status{margin:0;min-height:20px;font-size:14px;font-weight:700;color:#2F855A}
 .file-btn{position:relative;overflow:hidden;cursor:pointer}
 .file-btn input[type="file"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;max-width:calc(100% - 24px);background:var(--k-ink);color:#FFF9F0;border-radius:18px;padding:10px 16px;font-family:var(--k-font);font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.22);text-align:center;animation:toastIn .18s ease-out}
@@ -644,6 +655,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h3.5M12.5 12H20M4 17h10.5M18.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="16.2" cy="17" r="2.2"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.6M12 18.4V21M4.2 7.5l2.2 1.3M17.6 15.2l2.2 1.3M4.2 16.5l2.2-1.3M17.6 8.8l2.2-1.3"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.7"/><circle cx="17.5" cy="5.5" r="2.7"/><circle cx="17.5" cy="18.5" r="2.7"/><path d="m8.5 10.7 6.5-3.8M8.5 13.3l6.5 3.8"/></symbol>
   <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4M19 12H9"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8 12.4 2.7 2.7L16 9.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.5v5.6M12 16.5h.01"/></symbol>
@@ -924,7 +936,7 @@ const LOCALE_CONFIG = {
       },
       cards: {
         title: 'My Cards', sectionTitle: 'My Cards', sub: 'Collect sparkly Photo Cards as you learn!',
-        viewerTag: 'Photo Card', close: 'Close', lockedName: '???', count: '{n}/6',
+        viewerTag: 'Photo Card', viewerNo: 'No. {n}', close: 'Close', lockedName: '???', count: '{n}/6',
         items: {
           quest: { name: 'Quest Clear', how: 'Finish Today’s Quest' },
           mix: { name: 'Bonus Mix Star', how: 'Finish Bonus Mix' },
@@ -938,6 +950,8 @@ const LOCALE_CONFIG = {
       flashTimeUp: "Time's up!", flashClear: 'Deck complete!',
       flashGotLb: 'Got It', flashAgainLb: 'To practice', flashXpLb: 'XP earned',
       flashGoAgain: 'Go Again', flashDone: 'Done', flashPracticeTitle: 'Practice these again',
+      flashAgainBtn: 'Practice Missed · {n}', flashAgainStatAria: 'Practice the {n} cards marked To practice',
+      flashAgainChipAria: 'Practice again starting from {card}', secSuffix: 's',
       monTitle: 'Mistake Monsters',
       monHint: 'Wrong answers become monsters. Get them right twice to defeat them!',
       lockedName: '???', unknown: 'Not found yet', battleBtn: 'Battle',
@@ -959,6 +973,11 @@ const LOCALE_CONFIG = {
       chanceSent: 'Sent to {p}! {n} left today', chanceNone: "That's 2 for today. Try again tomorrow!",
       chanceWaiting: 'Waiting for {p}…', chanceOk: '{p} said OK!', chanceLater: '{p}: Maybe later',
       chanceEmpty: 'No asks yet.', replyOk: '{p} said OK! · {c}', replyLater: '{p}: Maybe later · {c}',
+      shareBtn: 'Share', shareAria: 'Share by KakaoTalk or text', shareTitle: 'Share Your Ask',
+      shareHint: 'Send this ask to a grown-up on KakaoTalk or in a text message.', shareCopyLabel: 'Message to send',
+      shareCopy: 'Copy Message', shareCopied: 'Copied!', shareManual: 'Press and hold the text to copy.',
+      shareMsg: '{name} sent a request: {chip}! Open Study Hero → Parents → Chances',
+      mainNav: 'Main', backAria: 'Back', parentSections: 'Parent sections', keyDel: 'Delete', keyOk: 'OK',
       parentTitle: 'Parent Dashboard', parentExit: 'Exit to Kid Mode',
       ptSum: 'Summary', ptReq: 'Chances', ptRew: 'Rewards', ptSet: 'Settings',
       statAttendance: 'Attendance', statQuestions: 'Questions', statMonsters: 'Monsters defeated',
@@ -1024,12 +1043,31 @@ const LOCALE_CONFIG = {
   ko: {
     code: 'ko', name: '한국어', htmlLang: 'ko',
     currency: { symbol: '원', coin: '코인', coinOne: '코인' },
-    bands: { g12: 'Grades 1–2', g35: 'Grades 3–5' },
+    bands: { g12: '1~2학년', g35: '3~5학년' },
     bandSub: { g12: '6~8세', g35: '8~11세' },
     subjects: { math: '수학', ela: '읽기', science: '과학', fun: '상식' },
     subjectIcons: { math: 'i-calc', ela: 'i-book', science: 'i-flask', fun: 'i-star' },
     ranks: { 1: '흔함', 2: '희귀', 3: '전설' },
     cats: { sight: '필수 단어', math: '수학 사실', science: '과학', fun: '상식' },
+    skillNames: {
+      'Addition to 20': '20 이내 덧셈', 'Subtraction to 20': '20 이내 뺄셈', 'Prefixes': '접두사', 'States of matter': '물질의 상태',
+      'Division facts': '나눗셈 구구', 'Adding fractions': '분수 덧셈', '3-number addition': '세 수 덧셈', 'Repeated addition': '반복 덧셈',
+      'Place value (tens & ones)': '자릿값(십의 자리·일의 자리)', '10 more': '10 더하기', 'Intro multiplication': '곱셈 첫걸음', 'Halving': '반으로 나누기',
+      'Addition to 100': '100 이내 덧셈', 'Subtraction tens': '십의 자리 뺄셈', 'Comparing numbers': '수의 크기 비교', 'Money (quarters)': '동전 세기(쿼터)',
+      'Nouns': '명사', 'Rhyming words': '운율 단어(라임)', 'Plural nouns': '복수 명사', 'Complete sentences': '완전한 문장',
+      'Opposites': '반대말', 'Verbs': '동사', 'Long vowel sounds': '장모음', 'End punctuation': '문장 부호',
+      'Animals': '동물', 'Plants': '식물', 'Five senses': '오감', 'Insects': '곤충',
+      'Space': '우주', 'Life cycles': '한살이', 'Calendar': '달력', 'Colors': '색깔',
+      'Rainbow': '무지개', 'Months': '달(월)', 'Continents': '대륙', 'Shapes': '도형',
+      'Multiplication facts': '곱셈 구구', 'Decimals & fractions': '소수와 분수', 'Fraction of a number': '수의 분수', 'Area': '넓이',
+      'Decimals': '소수', 'Rounding': '반올림', 'Order of operations': '사칙연산 순서', 'Equivalent fractions': '같은 값 분수',
+      'Perimeter': '둘레', 'Multiplication': '곱셈', 'Main idea': '중심 생각', 'Adjectives': '형용사',
+      'Synonyms': '비슷한 말(유의어)', 'Antonyms': '반의어', 'Conjunctions': '접속사', 'Spelling & apostrophes': '철자와 아포스트로피',
+      'Suffixes': '접미사', 'Cause & effect': '원인과 결과', 'Planets': '행성', 'Forces': '힘',
+      'Chemistry basics': '화학 기초', 'Plant parts': '식물의 각 부분', 'Energy sources': '에너지원', 'Photosynthesis': '광합성',
+      'US history': '미국 역사', 'US geography': '미국 지리', 'Oceans': '바다', 'Time': '시계(시간)',
+      'US capital': '미국 수도', 'US states': '미국 주'
+    },
     weekdays: ['월', '화', '수', '목', '금', '토', '일'],
     months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
     chance: {
@@ -1112,7 +1150,7 @@ const LOCALE_CONFIG = {
       },
       cards: {
         title: '내 카드', sectionTitle: '내 카드', sub: '공부할수록 반짝이는 포토카드를 모아요!',
-        viewerTag: '포토카드', close: '닫기', lockedName: '???', count: '{n}/6',
+        viewerTag: '포토카드', viewerNo: '{n}번', close: '닫기', lockedName: '???', count: '{n}/6',
         items: {
           quest: { name: '퀘스트 클리어', how: '오늘의 퀘스트를 끝내면 열려요' },
           mix: { name: '랜덤 믹스 스타', how: '랜덤 믹스를 끝내면 열려요' },
@@ -1126,6 +1164,8 @@ const LOCALE_CONFIG = {
       flashTimeUp: '시간 종료!', flashClear: '카드 완성!',
       flashGotLb: '알겠어', flashAgainLb: '다시 연습', flashXpLb: '얻은 XP',
       flashGoAgain: '한 번 더', flashDone: '완료', flashPracticeTitle: '이것만 다시 연습해요',
+      flashAgainBtn: '다시 연습 · {n}장', flashAgainStatAria: '다시 연습할 {n}장 시작',
+      flashAgainChipAria: '{card}부터 다시 연습', secSuffix: '초',
       monTitle: '실수 몬스터',
       monHint: '틀린 문제는 몬스터가 돼요. 두 번 맞히면 격파!',
       lockedName: '???', unknown: '아직 못 만났어요', battleBtn: '배틀',
@@ -1147,6 +1187,11 @@ const LOCALE_CONFIG = {
       chanceSent: '{p}에게 보냈어요! 오늘 {n}번 남음', chanceNone: '오늘은 2번 다 썼어요. 내일 다시!',
       chanceWaiting: '{p} 대답 기다리는 중…', chanceOk: '{p}: 좋아!', chanceLater: '{p}: 나중에',
       chanceEmpty: '아직 부탁한 게 없어요.', replyOk: '{p}: 좋아! · {c}', replyLater: '{p}: 나중에 · {c}',
+      shareBtn: '공유', shareAria: '카톡·문자로 공유', shareTitle: '요청 공유하기',
+      shareHint: '카톡이나 문자로 어른에게 이 요청을 보내 보세요.', shareCopyLabel: '보낼 문구',
+      shareCopy: '문구 복사', shareCopied: '복사됨!', shareManual: '문구를 길게 눌러 복사하세요.',
+      shareMsg: "{name}님이 '{chip}' 찬스를 보냈어요! Study Hero → 부모님 → 찬스에서 확인해 주세요",
+      mainNav: '메인 메뉴', backAria: '뒤로', parentSections: '부모님 메뉴', keyDel: '지우기', keyOk: '확인',
       parentTitle: '부모님 대시보드', parentExit: '아이 모드로 나가기',
       ptSum: '요약', ptReq: '찬스', ptRew: '보상', ptSet: '설정',
       statAttendance: '출석일', statQuestions: '푼 문제', statMonsters: '격파 몬스터',
@@ -1973,7 +2018,7 @@ function buildSummary() {
       var bs = rec.bySkill || {};
       Object.keys(bs).forEach(function (k) {
         var v = bs[k] || {};
-        if (!skillMap[k]) skillMap[k] = { skill: k, subject: v.subject || 'fun', a: 0, w: 0 };
+        if (!skillMap[k]) skillMap[k] = { skill: (L().skillNames && L().skillNames[k]) || k, subject: v.subject || 'fun', a: 0, w: 0 };
         skillMap[k].a += v.a || 0; skillMap[k].w += v.w || 0;
       });
     }
@@ -2369,6 +2414,21 @@ function applyChrome() {
   document.getElementById('band35').querySelector('.bc-sub').textContent = L().bandSub.g35;
   document.getElementById('chanceLabel').textContent = t.chanceCard;
   document.getElementById('flashLabel').textContent = t.flashCard;
+  /* static section / nav aria labels follow the language too (screen readers in ?lang=ko) */
+  var ariaMap = {
+    'scr-home': t.tabHome, 'scr-quest': t.questTitle, 'scr-topic': t.topicCardTitle, 'scr-flash': t.flashCard,
+    'scr-monsters': t.monTitle, 'scr-rewards': t.rewardsTitle, 'scr-coupon': t.couponTitle, 'scr-chance': t.chanceTitle,
+    'battle': t.battleTitle
+  };
+  Object.keys(ariaMap).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.setAttribute('aria-label', ariaMap[id]);
+  });
+  var nav = document.getElementById('tabbar'); if (nav) nav.setAttribute('aria-label', t.mainNav);
+  var ptabs = document.querySelector('.p-tabs'); if (ptabs) ptabs.setAttribute('aria-label', t.parentSections);
+  var heads = document.querySelectorAll('[data-back]');
+  for (var hi = 0; hi < heads.length; hi++) heads[hi].setAttribute('aria-label', t.backAria);
+  var pTitle = document.getElementById('pTitle'); if (pTitle) pTitle.textContent = t.parentTitle;
 }
 
 function updateTabbar() {
@@ -4095,7 +4155,7 @@ function openCardViewer(id) {
   var it = t.cards.items[id];
   var no = CARD_ORDER.indexOf(id) + 1;
   openKSheet('<div class="pc-big ' + id + '" id="pcBig">' + cardFrameHTML(id, it.name) + '</div>' +
-    '<p class="pc-big-meta"><span>' + esc(t.cards.viewerTag) + ' No. ' + no + '</span><b>' + esc(it.name) + '</b></p>' +
+    '<p class="pc-big-meta"><span>' + esc(t.cards.viewerTag) + ' ' + esc(fmt(t.cards.viewerNo, { n: no })) + '</span><b>' + esc(it.name) + '</b></p>' +
     '<button class="kbtn" type="button" id="pcClose">' + esc(t.cards.close) + '</button>');
   document.getElementById('pcClose').addEventListener('click', function () { sfx('tap'); closeKSheet(); });
   sfx('coin');
@@ -4127,9 +4187,12 @@ function openFlash() {
   showKid('flash', { push: false });
   startFlash();
 }
-function startFlash() {
+/* startFlash() → fresh 60s round with the whole deck (Go Again).
+   startFlash({ deck: [...] }) → fresh 60s round with just those cards (Practice Again / chip restart). */
+function startFlash(opts) {
+  var deck = (opts && Array.isArray(opts.deck) && opts.deck.length) ? opts.deck.slice() : flashDeckFor(App.band);
   var f = {
-    deck: flashDeckFor(App.band), idx: 0, got: 0, again: 0, againCards: [], xp: 0,
+    deck: deck, idx: 0, got: 0, again: 0, againCards: [], xp: 0,
     endAt: Date.now() + FLASH_SECONDS * 1000, timer: null, flipped: false, done: false, reason: ''
   };
   App.flash = f;
@@ -4137,9 +4200,21 @@ function startFlash() {
   document.getElementById('flashSub').textContent = T().flashSub;
   document.getElementById('flashBar').classList.remove('low');
   document.getElementById('flashTimerFill').style.width = '100%';
-  document.getElementById('flashClock').textContent = FLASH_SECONDS + 's';
+  document.getElementById('flashClock').textContent = FLASH_SECONDS + T().secSuffix;
   f.timer = setInterval(tickFlash, 200);
   renderFlash();
+}
+/* restart a fresh 60s round with ONLY the cards the kid marked "Practice Again" in this round.
+   startIdx > 0 rotates the list so the tapped chip is the first card shown. */
+function startAgainRound(startIdx) {
+  var f = App.flash;
+  if (!f || !f.againCards || !f.againCards.length) return false;
+  var cards = f.againCards.slice();
+  var i = Math.max(0, Math.min(cards.length - 1, startIdx || 0));
+  if (i > 0) cards = cards.slice(i).concat(cards.slice(0, i));
+  sfx('tap');
+  startFlash({ deck: cards });
+  return true;
 }
 function stopFlash() {
   if (App.flash && App.flash.timer) clearInterval(App.flash.timer);
@@ -4148,7 +4223,7 @@ function stopFlash() {
 function tickFlash() {
   var f = App.flash; if (!f || f.done) return;
   var left = Math.max(0, f.endAt - Date.now());
-  var el = document.getElementById('flashClock'); if (el) el.textContent = Math.ceil(left / 1000) + 's';
+  var el = document.getElementById('flashClock'); if (el) el.textContent = Math.ceil(left / 1000) + T().secSuffix;
   var fill = document.getElementById('flashTimerFill'); if (fill) fill.style.width = (left / (FLASH_SECONDS * 1000) * 100) + '%';
   var bar = document.getElementById('flashBar'); if (bar) bar.classList.toggle('low', left <= 10000);
   if (left <= 0) endFlash('time');
@@ -4200,7 +4275,7 @@ function flashGrade(ok) {
     saveDaily(d);
     sfx('correct');
   } else {
-    f.again += 1; f.againCards.push(c.front);
+    f.again += 1; f.againCards.push(c);
     sfx('tap');
   }
   f.idx += 1; f.flipped = false;
@@ -4209,25 +4284,41 @@ function flashGrade(ok) {
 function renderFlashSummary() {
   var f = App.flash; var t = T();
   var title = f.reason === 'time' ? t.flashTimeUp : t.flashClear;
-  var againHtml = f.againCards.length
+  var missed = f.againCards.length;
+  var againHtml = missed
     ? '<div><p class="res-note" style="margin-bottom:6px">' + esc(t.flashPracticeTitle) + '</p><div class="fc-again-list">' +
-      f.againCards.slice(0, 12).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div></div>'
+      f.againCards.slice(0, 12).map(function (c, i) {
+        return '<button class="chip fc-again-chip" type="button" data-again-i="' + i + '" aria-label="' + esc(fmt(t.flashAgainChipAria, { card: c.front })) + '">' + esc(c.front) + '</button>';
+      }).join('') + '</div>' +
+      '<button class="kbtn kbtn--amber kbtn--big fc-practice-btn" id="btnPracticeAgain" type="button">' + ic('i-refresh') + '<span>' + esc(fmt(t.flashAgainBtn, { n: missed })) + '</span></button></div>'
     : '';
+  /* the "To practice" count box is itself a restart button when there is at least 1 missed card */
+  var againStat = missed
+    ? '<button class="res-stat res-stat--btn" id="btnStatAgain" type="button" aria-label="' + esc(fmt(t.flashAgainStatAria, { n: missed })) + '"><b>' + f.again + '</b><span>' + esc(t.flashAgainLb) + '</span></button>'
+    : '<div class="res-stat"><b>' + f.again + '</b><span>' + esc(t.flashAgainLb) + '</span></div>';
   document.getElementById('flashBody').innerHTML =
     '<div class="result"><div class="result-card flash-summary">' +
       '<h2>' + esc(title) + '</h2>' +
       '<div class="res-stats">' +
         '<div class="res-stat"><b>' + f.got + '</b><span>' + esc(t.flashGotLb) + '</span></div>' +
-        '<div class="res-stat"><b>' + f.again + '</b><span>' + esc(t.flashAgainLb) + '</span></div>' +
+        againStat +
         '<div class="res-stat"><b>' + f.xp + '</b><span>' + esc(t.flashXpLb) + '</span></div>' +
       '</div>' + againHtml +
       '<div class="res-actions">' +
-        '<button class="kbtn kbtn--amber kbtn--big" id="btnFlashGoAgain" type="button">' + ic('i-refresh') + esc(t.flashGoAgain) + '</button>' +
+        '<button class="kbtn kbtn--big" id="btnFlashGoAgain" type="button">' + ic('i-refresh') + esc(t.flashGoAgain) + '</button>' +
         '<button class="kbtn kbtn--big" id="btnFlashDone" type="button">' + esc(t.flashDone) + '</button>' +
       '</div>' +
     '</div></div>';
   document.getElementById('btnFlashGoAgain').addEventListener('click', function () { sfx('tap'); startFlash(); });
   document.getElementById('btnFlashDone').addEventListener('click', function () { sfx('tap'); stopFlash(); goHome(); });
+  var statBtn = document.getElementById('btnStatAgain');
+  if (statBtn) statBtn.addEventListener('click', function () { startAgainRound(0); });
+  var bigBtn = document.getElementById('btnPracticeAgain');
+  if (bigBtn) bigBtn.addEventListener('click', function () { startAgainRound(0); });
+  var againChips = document.querySelectorAll('#flashBody .fc-again-chip');
+  for (var ai = 0; ai < againChips.length; ai++) againChips[ai].addEventListener('click', function () {
+    startAgainRound(parseInt(this.getAttribute('data-again-i'), 10) || 0);
+  });
 }
 
 /* ---------------------------------------------------------- MISTAKE MONSTERS */
@@ -4520,8 +4611,12 @@ function renderChance() {
     if (c.status === 'ok') { status = fmt(t.chanceOk, { p: p }); cls = 'ok'; icon = 'i-check'; }
     else if (c.status === 'later') { status = fmt(t.chanceLater, { p: p }); cls = 'later'; icon = 'i-clock'; }
     else { status = fmt(t.chanceWaiting, { p: p }); cls = 'pending'; icon = 'i-clock'; }
-    return '<div class="req-item ' + cls + '" data-req="' + esc(c.id) + '" data-status="' + esc(c.status) + '">' + ic(c.icon) +
-      '<div class="req-main">' + esc(status) + '<small>' + esc(chanceChipDef(c.chip).label) + ' · ' + esc(fmtTime(c.ts)) + '</small></div>' + ic(icon) + '</div>';
+    var chipLbl = chanceChipDef(c.chip).label;
+    return '<div class="req-item ' + cls + '" data-req="' + esc(c.id) + '" data-status="' + esc(c.status) + '">' +
+      '<div class="req-head">' + ic(c.icon) +
+      '<div class="req-main">' + esc(status) + '<small>' + esc(chipLbl) + ' · ' + esc(fmtTime(c.ts)) + '</small></div>' + ic(icon) + '</div>' +
+      '<button class="req-share" type="button" data-share-req="' + esc(c.id) + '" aria-label="' + esc(t.shareAria + ' · ' + chipLbl) + '">' + ic('i-share') + '<span>' + esc(t.shareBtn) + '</span></button>' +
+    '</div>';
   }).join('') : '<div class="empty">' + esc(t.chanceEmpty) + '</div>';
   document.getElementById('chanceBody').innerHTML =
     '<div style="display:flex;flex-direction:column;gap:10px">' +
@@ -4541,6 +4636,61 @@ function renderChance() {
     toast(fmt(t.chanceSent, { p: parentLabel(App.chanceParent), n: chanceLeft() }));
     renderChance();
   });
+  var shb = document.querySelectorAll('#chanceBody [data-share-req]');
+  for (var s2 = 0; s2 < shb.length; s2++) shb[s2].addEventListener('click', function () {
+    sfx('tap'); shareChanceRequest(this.getAttribute('data-share-req'));
+  });
+}
+
+/* ---------------------------------------------------------- SHARE AN ASK (COPPA-safe)
+   Runs ONLY inside a tap on the Share button — never on load and never in the background.
+   navigator.share → the phone's own share sheet (KakaoTalk / Messages).
+   No navigator.share (or it fails) → a copy sheet: readonly textarea + execCommand('copy'). */
+function chanceShareText(rec) {
+  var t = T();
+  return fmt(t.shareMsg, { name: activeKid().name, chip: chanceChipDef(rec.chip).label });
+}
+function shareChanceRequest(id) {
+  var rec = StorageService.get(KEYS.chance(id), null);
+  if (!rec) return false;
+  var msg = chanceShareText(rec);
+  var t = T();
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      var pr = navigator.share({ title: t.shareTitle, text: msg });
+      if (pr && typeof pr.catch === 'function') pr.catch(function (err) {
+        if (err && err.name === 'AbortError') return;   /* the grown-up closed the share sheet — nothing was sent */
+        openShareCopySheet(msg);
+      });
+      return true;
+    } catch (e) { /* blocked or not allowed here → copy sheet below */ }
+  }
+  openShareCopySheet(msg);
+  return false;
+}
+function openShareCopySheet(msg) {
+  var t = T();
+  openKSheet('<h3>' + esc(t.shareTitle) + '</h3>' +
+    '<p>' + esc(t.shareHint) + '</p>' +
+    '<textarea class="share-text" id="shareText" readonly rows="4" aria-label="' + esc(t.shareCopyLabel) + '">' + esc(msg) + '</textarea>' +
+    '<p class="share-status" id="shareStatus" role="status"></p>' +
+    '<div class="sheet-row"><button class="kbtn" type="button" id="shareClose">' + esc(t.close) + '</button>' +
+    '<button class="kbtn kbtn--mint" type="button" id="shareCopy">' + ic('i-copy') + '<span>' + esc(t.shareCopy) + '</span></button></div>');
+  document.getElementById('shareClose').addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+  document.getElementById('shareCopy').addEventListener('click', function () { sfx('tap'); copyShareText(); });
+}
+function copyShareText() {
+  var ta = document.getElementById('shareText'); var st = document.getElementById('shareStatus');
+  if (!ta) return false;
+  var ok = false;
+  try {
+    ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  if (st) { st.textContent = ok ? T().shareCopied : T().shareManual; st.style.color = ok ? '#2F855A' : '#556173'; }
+  if (ok) toast(T().shareCopied);
+  return ok;
 }
 
 /* ============================================================
@@ -4577,10 +4727,11 @@ function newGateNumbers() {
   return { a: a, b: b, ans: a * b };
 }
 function gateKeypadHTML() {
+  var t = T();
   var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
   return keys.map(function (k) {
-    if (k === 'del') return '<button class="key key--del" type="button" data-k="del" aria-label="Delete">⌫</button>';
-    if (k === 'ok') return '<button class="key key--ok" type="button" data-k="ok" aria-label="OK">✓</button>';
+    if (k === 'del') return '<button class="key key--del" type="button" data-k="del" aria-label="' + esc(t.keyDel) + '">⌫</button>';
+    if (k === 'ok') return '<button class="key key--ok" type="button" data-k="ok" aria-label="' + esc(t.keyOk) + '">✓</button>';
     return '<button class="key" type="button" data-k="' + k + '">' + k + '</button>';
   }).join('');
 }

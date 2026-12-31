@@ -21,6 +21,8 @@
 - 학년 밴드: **Grades 1–2**(6~8세) · **Grades 3–5**(8~11세)
 - 분량: 내장 문제 72문항 + **수학 동적 무한 생성기 14종**(Grades 1–2 6종 · Grades 3–5 8종) + 1분 플래시카드 52장 + 몬스터 12종 (전부 단일 파일에 내장)
 - **3단계 퀘스트 루프 (미국 K-5 맞춤)**: ① **`Today's Quest · 10 Qs`** (필수 — 스트릭 유지 · 첫 정답 +5 코인 · 완료 시 `Quest Complete! ✓`) → ② **`Bonus Mix · 10 Qs`** (전 과목 랜덤: 새 무한 수학 3 + ELA 3 + Science 2 + Fun Facts 2, 오늘의 퀘스트와 중복 0 — 하루 첫 완료에 **+25 보너스 코인 · +30 XP** + `BONUS MIX CLEAR!` 축하 오버레이, 재도전은 XP만) → ③ **`Pick Your Topic`** (둘 다 `2/2` 완료 시 해금! `Math · Reading · Science · Fun Facts` 중 아이가 골라 **5문제** 바로 시작 — 연습·XP 전용, 수학은 무한 생성 `More Math ∞`)
+- **Ask a Grown-Up(어른 찬스) 공유 버튼**: 부탁을 보내면 최근 요청 카드에 **`Share`(`공유`)** 버튼이 생깁니다 — 누르면 `navigator.share`로 카톡·문자 공유창이 열리고(미지원 기기에서는 같은 문구를 `execCommand('copy')`로 복사하는 시트), **사용자가 버튼을 누를 때만** 동작하며 자동 전송·외부 요청은 없습니다(COPPA 안전)
+- **1분 플래시카드 `다시 연습` 재시작**: 요약 화면에서 `다시 연습`(Practice Again)으로 넘긴 카드만 모아 새 60초 라운드를 바로 시작 — `다시 연습` 숫자 박스 자체가 버튼(`다시 연습 · N장` / `Practice Missed · N`), 미니 카드 칩을 누르면 그 카드부터 시작. 하단 `한 번 더`(Go Again)는 전체 덱 재시작 그대로
 - **K-cute 수집 요소 (100% 독창 2D SVG · 상표 0%)**: 🐾 **Pet Charms(펫 소품 6종)** — `Star Clip`(기본) · `Peach Blossom`(Today's Quest) · `Bungeoppang Charm`(Bonus Mix) · `Rice Cake Buddy`(몬스터 격파) · `Lucky Pouch`(첫 보상 교환) · `Crescent Crown`(3일 스트릭/주제 라운드) → 홈 펫 위에 착용, 펫 옆 **`Charms`** 버튼 피커에서 잠금 조건 확인·즉시 착용 · ✨ **Photo Cards(포토카드 6종)** — 퀘스트 클리어·보너스 믹스·몬스터 격파·쿠폰·3일 스트릭·주제 라운드로 자동 해금되는 반짝이 파스텔 카드, 미획득은 실루엣+조건 표시, 탭하면 **확대 보기 + shimmer 반짝임**. `Rewards` 탭과 `Charms` 모달의 `My Cards` 탭 2열 그리드
 - 프로필: 다자녀 **최대 3명**(`Kid 1·Kid 2·Kid 3`, 실명 없이 별명·이모지·색상·학년) — 아이별 진행 데이터 완전 분리(`shu:k1:*` …)
 
@@ -28,7 +30,7 @@
 
 | 탭 | 내용 |
 |---|---|
-| **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응 · 소품 착용 · 옆에 `Charms` 버튼), **3단계 루프**: ① `Today's Quest · 10 Qs` CTA → ② `Bonus Mix · 10 Qs` → ③ `Pick Your Topic`(2/2 해금), **Ask a Grown-Up**, 1-Min Flashcards |
+| **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응 · 소품 착용 · 옆에 `Charms` 버튼), **3단계 루프**: ① `Today's Quest · 10 Qs` CTA → ② `Bonus Mix · 10 Qs` → ③ `Pick Your Topic`(2/2 해금), **Ask a Grown-Up**(보낸 요청 카드에 `Share`/`공유` 버튼), 1-Min Flashcards(요약 화면에서 `다시 연습` 누른 카드만 60초 재시작) |
 | **Monsters** | Mistake Monsters 도감 12종(미발견 실루엣 → 격파), 2번 맞히면 격파, 도감 카드에 `DEFEATED` 도장 |
 | **Rewards** | 부모가 정한 보상 티켓(주간 한도), 코인으로 교환 → Digital Coupon(코드) → 사용 처리, **My Cards** 2열 포토카드 도감(탭하면 확대 + shimmer) |
 | **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). **Rewards** 탭에 `Give Bonus Coins`(아이 선택 · 1~500 코인 · 빠른 칩 +10/+25/+50/+100 · 사유 · 최근 5줄 이력 → 아이 Home에 보너스 배너)와 `Add Custom Reward`(이름·코인·주간 한도 1~20 → 아이 Rewards 티켓으로 즉시 교환·쿠폰, 최대 10개·직접 만든 보상만 삭제). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
@@ -67,6 +69,8 @@
    - **단일 HTML 파일**: 외부 스크립트·스타일·폰트·이미지·`fetch`·`XMLHttpRequest` 0건. 라이브 페이지의 네트워크 요청은 문서 자체 1건뿐
    - **계정·서버 없음**: 모든 진행 상황은 브라우저 `localStorage`(접두사 `shu:`)에만 저장. 이메일·전화번호·이름·위치·카메라·마이크 수집 없음(COPPA 지향 설계)
    - `alert / confirm / prompt` 미사용(모든 확인은 페이지 내 시트/모달), 클립보드 API 미사용
+  - **공유는 오직 사용자 탭**: `Ask a Grown-Up`의 `Share` 버튼을 누를 때만 기기 공유창(`navigator.share`) 또는 문구 복사 시트(`execCommand('copy')`)가 열립니다. 페이지 로드·요청 저장 시 자동 전송 없음, 공유해도 네트워크 요청 0건
+  - `?lang=ko` 한국어 모드는 탭·버튼·학년 밴드(`1~2학년`·`3~5학년`)·시간 단위(`60초`)·스크린리더용 `aria-label`·취약 유형 이름까지 전 화면 한국어(영문 잔여 0건)
    - 부모 화면은 화이트 에디토리얼(네이비·세이지·tabular-nums), 아이 화면은 크림 배경 + 2px 잉크 보더 + 플랫 오프셋 섀도
    - 접근성: 터치 타깃 48px 이상, 포커스 링, `aria-selected`/`aria-pressed`/`aria-live` 상태 반영
 
