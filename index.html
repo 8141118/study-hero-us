@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ic.solid{fill:currentColor}
 
 /* ============================================================ KID SHELL */
-.kid{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
+.kid{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom))}
 .screen{display:flex;flex-direction:column;gap:14px;animation:screenIn .22s ease-out}
 @keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -83,9 +83,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .band-chip[aria-pressed="true"]{background:var(--k-amber)}
 .band-chip:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
 
-.pet-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:214px;padding-top:26px}
+.pet-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:184px;padding-top:12px}
 .pet-ground{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:220px;height:42px;border-radius:50%;background:var(--k-bg2)}
-.pet-btn{position:relative;width:200px;height:200px;min-width:48px;border:0;background:transparent;padding:0;display:block;cursor:pointer}
+.pet-btn{position:relative;width:170px;height:170px;min-width:48px;border:0;background:transparent;padding:0;display:block;cursor:pointer}
 .pet-wrap{width:100%;height:100%;display:block}
 .pet-svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 100%}
 .pet-svg .pet-body{transform-box:fill-box;transform-origin:50% 100%;animation:petBreath 2.8s ease-in-out infinite}
@@ -112,7 +112,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .reply .ic{flex:none}
 .reply span{flex:1;min-width:0}
 .mini-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:102px;padding:12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh);text-align:left;font-family:var(--k-font);font-weight:700;color:var(--k-ink)}
+.mini-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:94px;padding:12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh);text-align:left;font-family:var(--k-font);font-weight:700;color:var(--k-ink)}
 .mini-card:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
 .mini-ico{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--k-ink)}
 .mini-txt{font-size:15px;line-height:1.15}
@@ -492,6 +492,120 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .p-bonus-rsn{flex:1;min-width:0;overflow-wrap:anywhere}
 .p-bonus-item small{color:var(--p-muted);font-size:12px}
 .reply.bonus{background:#FFF3D6}
+
+/* ============================================================ 3-STEP QUEST LOOP (home) */
+#scr-home{gap:12px}
+#replyBanner:empty,#bonusBanner:empty{display:none}
+.step-stack{display:flex;flex-direction:column;gap:10px}
+.step-card{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh);font-family:var(--k-font);font-weight:700;color:var(--k-ink);text-align:left}
+.step-card:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
+.step-ic{width:44px;height:44px;min-width:44px;border-radius:14px;border:2px solid var(--k-ink);display:flex;align-items:center;justify-content:center;background:var(--k-bg2);flex:none}
+.step-ic .ic{width:24px;height:24px}
+.step-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.step-title{font-size:17px;line-height:1.15}
+.step-sub{font-size:13px;font-weight:600;line-height:1.25;opacity:.78}
+.step-go{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.step-go .ic{width:20px;height:20px}
+.step-card.mix .step-ic{background:var(--k-amber)}
+.step-card.mix.is-done .step-ic{background:var(--k-mint)}
+.step-card.is-done .step-go{color:#17694A}
+.step-card.topic.is-locked{background:var(--k-bg2)}
+.step-card.topic.is-locked .step-ic{background:var(--k-paper)}
+.step-card.topic.is-locked .step-sub{opacity:.72}
+.step-card.topic.is-locked .step-go{display:none}
+.step-card.topic.is-open{background:var(--k-mint)}
+.step-card.topic.is-open .step-ic{background:var(--k-amber)}
+.step-card.topic.is-open .step-sub{opacity:.92}
+
+/* topic picker */
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh);font-family:var(--k-font);font-weight:700;color:var(--k-ink);text-align:left}
+.topic-card:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
+.topic-ico{width:48px;height:48px;border-radius:14px;border:2px solid var(--k-ink);display:flex;align-items:center;justify-content:center}
+.topic-ico .ic{width:26px;height:26px}
+.topic-card.math .topic-ico{background:#FFE9B8}
+.topic-card.ela .topic-ico{background:#FFD9D9}
+.topic-card.science .topic-ico{background:#D9F3E7}
+.topic-card.fun .topic-ico{background:#DCEBFF}
+.topic-name{font-size:19px;line-height:1.15}
+.topic-desc{font-size:13px;font-weight:600;line-height:1.25;opacity:.78}
+.topic-tag{margin-top:auto;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-bg);font-size:12.5px;font-weight:700;white-space:nowrap}
+.celebrate.mix .cel-banner{background:var(--k-mint)}
+
+/* ============================================================ K-CUTE COLLECTION (pet charms + photo cards) */
+.pet-charm{position:absolute;top:18px;left:50%;margin-left:24px;width:44px;height:44px;pointer-events:none;z-index:2;animation:charmBob 2.6s ease-in-out infinite}
+.pet-charm svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes charmBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+.charm-btn{position:absolute;right:0;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:3px;min-height:48px;min-width:48px;padding:0 9px 0 5px;border:var(--k-line);border-radius:999px;background:var(--k-paper);box-shadow:0 3px 0 var(--k-ink);font-family:var(--k-font);font-weight:700;font-size:12.5px;color:var(--k-ink);white-space:nowrap}
+.charm-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.charm-btn-ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.charm-btn-ico svg{width:24px;height:24px;display:block}
+.sheet-panel{max-height:90vh;overflow-y:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 10px;border:var(--k-line);border-radius:14px;background:var(--k-paper);font-family:var(--k-font);font-weight:700;font-size:15px;color:var(--k-ink);box-shadow:0 3px 0 var(--k-ink)}
+.seg-btn .ic{width:18px;height:18px}
+.seg-btn em{font-style:normal;font-size:12px;font-weight:700;padding:1px 6px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-bg2)}
+.seg-btn.on{background:var(--k-amber)}
+.seg-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.charm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.charm-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:118px;padding:8px 4px;border:var(--k-line);border-radius:16px;background:var(--k-paper);box-shadow:0 3px 0 var(--k-ink);font-family:var(--k-font);font-weight:700;color:var(--k-ink);text-align:center;min-width:0}
+.charm-item.owned:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.charm-item.worn{background:#FFF3D6;box-shadow:0 3px 0 var(--k-ink),0 0 0 2px var(--k-amber)}
+.charm-tile{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid var(--k-ink);border-radius:14px;background:var(--k-bg2);flex:none}
+.charm-tile svg{width:42px;height:42px;display:block}
+.charm-item.locked .charm-tile svg{filter:brightness(0);opacity:.18}
+.charm-name{font-size:13px;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+.charm-state{font-size:11px;font-weight:600;line-height:1.2;opacity:.78;max-width:100%;overflow-wrap:anywhere}
+.charm-item.worn .charm-state{color:#17694A;opacity:1}
+.pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc-card{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:transparent;font-family:var(--k-font);font-weight:700;color:var(--k-ink);text-align:center;min-width:0}
+.pc-card.owned:active{transform:translateY(2px)}
+.pc-card.owned:active .pc-frame{box-shadow:0 1px 0 var(--k-ink)}
+.pc-frame{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:10px 8px 12px;border:2px solid var(--k-ink);border-radius:18px;box-shadow:0 4px 0 var(--k-ink);overflow:hidden;background:#FFF3D6}
+.pc-card.quest .pc-frame{background:#D9F3E7}
+.pc-card.mix .pc-frame{background:#FFE9B8}
+.pc-card.monster .pc-frame{background:#EFEBFF}
+.pc-card.coupon .pc-frame{background:#FFE0E0}
+.pc-card.streak .pc-frame{background:#DCEBFF}
+.pc-card.topic .pc-frame{background:#E2F7F5}
+.pc-card.locked .pc-frame{background:var(--k-bg2)}
+.pc-art{width:86px;height:86px;display:block;pointer-events:none}
+.pc-art svg{width:100%;height:100%;display:block}
+.pc-card.locked .pc-art svg{filter:brightness(0);opacity:.14}
+.pc-name{font-size:13.5px;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-cond{font-size:11.5px;font-weight:600;line-height:1.25;opacity:.75;padding:0 2px}
+.pc-holo{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex;border-top:2px solid var(--k-ink)}
+.pc-holo i{flex:1 1 0}
+.pc-holo i:nth-child(1){background:#34C78A}
+.pc-holo i:nth-child(2){background:#FFB830}
+.pc-holo i:nth-child(3){background:#FF8FB1}
+.pc-holo i:nth-child(4){background:#4A9DFF}
+.pc-card.locked .pc-holo{opacity:.2}
+.pc-shine{position:absolute;top:-30%;left:-70%;width:22%;height:160%;background:#FFFFFF;opacity:0;transform:rotate(18deg);pointer-events:none}
+.pc-sparks i{position:absolute;width:10px;height:10px;background:#FFFFFF;border:1.6px solid #1E2433;transform:rotate(45deg);opacity:.9;border-radius:2px}
+.pc-sparks i:nth-child(1){top:8px;left:8px}
+.pc-sparks i:nth-child(2){top:14px;right:10px;width:7px;height:7px}
+.pc-sparks i:nth-child(3){bottom:22px;left:10px;width:7px;height:7px}
+.pc-sparks i:nth-child(4){top:44%;right:6px;width:6px;height:6px}
+.pc-card.locked .pc-sparks{display:none}
+.pc-card.owned .pc-sparks i{animation:pcTwinkle 2.4s ease-in-out infinite}
+.pc-card.owned .pc-sparks i:nth-child(2){animation-delay:.6s}
+.pc-card.owned .pc-sparks i:nth-child(3){animation-delay:1.2s}
+.pc-card.owned .pc-sparks i:nth-child(4){animation-delay:1.8s}
+@keyframes pcTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.pc-big{display:flex;justify-content:center;padding:6px 0 2px}
+.pc-big .pc-frame{max-width:240px;width:78%;padding:16px 12px 20px;border-radius:24px;border-width:3px;box-shadow:0 6px 0 #1E2433}
+.pc-big .pc-art{width:150px;height:150px}
+.pc-big .pc-name{font-size:19px}
+.pc-big .pc-holo{height:10px}
+.pc-big .pc-shine{animation:pcShine 2.6s ease-in-out infinite}
+.pc-big .pc-sparks i{animation:pcTwinkle 1.8s ease-in-out infinite;width:14px;height:14px}
+.pc-big .pc-sparks i:nth-child(2){animation-delay:.4s}
+.pc-big .pc-sparks i:nth-child(3){animation-delay:.9s}
+.pc-big .pc-sparks i:nth-child(4){animation-delay:1.3s}
+@keyframes pcShine{0%{left:-70%;opacity:0}15%{opacity:.6}45%{left:120%;opacity:0}100%{left:120%;opacity:0}}
+.pc-big-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:15px;font-weight:700}
+.pc-big-meta span{font-size:12px;font-weight:700;padding:3px 10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-amber)}
 </style>
 </head>
 <body class="kid-body">
@@ -517,6 +631,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.3 2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 17l-5.4 2.9 1.1-6L3.2 9.7l6.1-.8z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.4c2 0 3.2 1 4.2 2.6l1.6 2.8c1 1.6 2.2 2.6 4.2 2.6H20"/><path d="M4 17h3.4c1.6 0 2.7-.6 3.6-1.6"/><path d="M13.2 8.6c.9-1 2-1.6 3.6-1.6H20"/><path d="m17.6 4.4 2.6 2.6-2.6 2.6M17.6 12.4l2.6 2.6-2.6 2.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 1.9"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8 5.4 13.6h5.4L10 21.2l7.8-10.8h-5.4z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.4-7.2-9.5A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.2 2.5c0 5.1-7.2 9.5-7.2 9.5z"/></symbol>
@@ -568,11 +683,25 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
       <div class="pet-ground" aria-hidden="true"></div>
       <div class="pet-bubble" id="petBubble" hidden></div>
       <button class="pet-btn" id="petBtn" type="button" aria-label="Pet"><span class="pet-wrap" id="petWrap"></span></button>
+      <span class="pet-charm" id="petCharm" aria-hidden="true"></span>
+      <button class="charm-btn" id="btnCharms" type="button" aria-label="Charms"><span class="charm-btn-ico" id="charmBtnIco" aria-hidden="true"></span><span id="charmBtnLb"></span></button>
     </div>
     <div class="pet-meta"><span id="petLv"></span><span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span></div>
     <button class="cta" id="btnQuest" type="button"><span class="cta-ic"><svg class="ic solid" aria-hidden="true"><use href="#i-play"></use></svg></span><span id="ctaText"></span></button>
     <div id="replyBanner"></div>
     <div id="bonusBanner"></div>
+    <div class="step-stack" id="stepStack">
+      <button class="step-card mix" id="btnMix" type="button">
+        <span class="step-ic mix-ic" aria-hidden="true"><svg class="ic"><use href="#i-shuffle"></use></svg></span>
+        <span class="step-main"><span class="step-title" id="mixTitle"></span><span class="step-sub" id="mixSub"></span></span>
+        <span class="step-go" id="mixGo" aria-hidden="true"></span>
+      </button>
+      <button class="step-card topic is-locked" id="btnTopic" type="button" aria-disabled="true">
+        <span class="step-ic topic-ic" id="topicIco" aria-hidden="true"></span>
+        <span class="step-main"><span class="step-title" id="topicCardTitle"></span><span class="step-sub" id="topicCardSub"></span></span>
+        <span class="step-go" id="topicGo" aria-hidden="true"></span>
+      </button>
+    </div>
     <div class="mini-row">
       <button class="mini-card" id="btnChance" type="button"><span class="mini-badge" id="chanceBadge">2/2</span><span class="mini-ico" style="background:#FFD9D9"><svg class="ic" aria-hidden="true"><use href="#i-heart"></use></svg></span><span class="mini-txt" id="chanceLabel"></span></button>
       <button class="mini-card" id="btnFlash" type="button"><span class="mini-ico" style="background:#DCEBFF"><svg class="ic" aria-hidden="true"><use href="#i-cards"></use></svg></span><span class="mini-txt" id="flashLabel"></span></button>
@@ -588,6 +717,17 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
     </div>
     <div class="pips" id="pips" aria-hidden="true"></div>
     <div id="questBody"></div>
+  </section>
+
+  <!-- TOPIC PICKER (unlocked at 2/2: Today's Quest + Bonus Mix done today) -->
+  <section class="screen" id="scr-topic" aria-label="Pick Your Topic" hidden>
+    <div class="scr-head">
+      <button class="icon-btn" data-back type="button" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
+      <div class="sh-title"><b id="topicTitle"></b><span class="sh-sub" id="topicSub"></span></div>
+      <div class="pill pill-mini" id="topicCount">2/2</div>
+    </div>
+    <p class="hint" id="topicHint"></p>
+    <div class="topic-grid" id="topicGrid"></div>
   </section>
 
   <!-- 1-MIN FLASHCARDS -->
@@ -622,6 +762,8 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
     <div class="tk-list" id="rewardList"></div>
     <h2 class="sect-title" id="couponsTitle"></h2>
     <div class="cp-list" id="couponList"></div>
+    <h2 class="sect-title" id="cardsTitle"></h2>
+    <div class="pc-grid" id="cardGrid"></div>
   </section>
 
   <!-- DIGITAL COUPON -->
@@ -754,6 +896,44 @@ const LOCALE_CONFIG = {
       resFirstTry: 'First-try correct', resCoins: 'Coins earned', resProofs: 'Work photos',
       resPracticeNote: 'Practice gives no quest coins.', resPracticeBadge: 'Practice · no quest coins',
       btnPractice: 'Practice Again', btnHome: 'Back Home',
+      mixTitle: 'Bonus Mix · 10 Qs', mixReward: '+{c} coins · +{x} XP', mixDoneSub: 'Mix Complete! ✓',
+      mixResultTitle: 'Bonus Mix Complete!', mixResultSub: '+{c} bonus coins · +{x} Bonus XP!',
+      mixRetryBadge: 'Practice · today’s bonus already claimed', mixRetryNote: 'Practice gives XP only — no bonus coins.',
+      mixNextNote: 'Come back tomorrow for +25 more!', mixAgain: 'Play Mix Again',
+      mixStatCoins: 'Bonus coins', mixStatXp: 'Bonus XP', celMix: 'BONUS MIX CLEAR!',
+      topicCardTitle: 'Pick Your Topic', topicLockedSub: 'Complete both quests to unlock ({n}/2)',
+      topicUnlockedSub: 'Unlocked! 🎉', topicLockedToast: 'Finish Today’s Quest + Bonus Mix to unlock!',
+      topicPickHint: 'Choose a subject for a quick 5-question round. Practice earns XP, not coins.',
+      topicLockedHint: 'Complete Today’s Quest and Bonus Mix to open this.',
+      topicRoundTitle: '{s} · 5 Qs', topicResultTitle: 'Round Complete!', topicResultSub: 'You finished 5 questions!',
+      topicResultNote: 'Practice gives XP only — no coins.', topicAnother: 'Pick Another Topic', topicMoreMath: 'More Math ∞',
+      topicXpLb: 'XP earned', topicTag: '5 Qs', topicTagMath: '5 Qs · Endless',
+      topicDescs: { math: 'Fresh problems every time', ela: 'Words & reading', science: 'How the world works', fun: 'Cool facts & puzzles' },
+      charms: {
+        btn: 'Charms', title: 'Pet Charms', sub: 'Dress up your pet with cute little charms.',
+        wear: 'Tap to wear', worn: 'Worn ✓', close: 'Close', tabCharms: 'Charms', tabCards: 'My Cards',
+        lockedTag: 'Locked', wearToast: '{n} is on your pet!', newUnlock: 'New unlock: {list}!',
+        items: {
+          star: { name: 'Star Clip', how: 'Starter charm' },
+          blossom: { name: 'Peach Blossom', how: 'Finish Today’s Quest' },
+          bungeo: { name: 'Bungeoppang Charm', how: 'Finish Bonus Mix' },
+          tteok: { name: 'Rice Cake Buddy', how: 'Defeat a Mistake Monster' },
+          pouch: { name: 'Lucky Pouch', how: 'Redeem your first reward' },
+          moon: { name: 'Crescent Crown', how: '3-day streak or finish a Topic round' }
+        }
+      },
+      cards: {
+        title: 'My Cards', sectionTitle: 'My Cards', sub: 'Collect sparkly Photo Cards as you learn!',
+        viewerTag: 'Photo Card', close: 'Close', lockedName: '???', count: '{n}/6',
+        items: {
+          quest: { name: 'Quest Clear', how: 'Finish Today’s Quest' },
+          mix: { name: 'Bonus Mix Star', how: 'Finish Bonus Mix' },
+          monster: { name: 'Monster Slayer', how: 'Defeat a Mistake Monster' },
+          coupon: { name: 'Coupon Star', how: 'Redeem your first reward' },
+          streak: { name: '3-Day Streak', how: 'Keep a 3-day streak' },
+          topic: { name: 'Topic Explorer', how: 'Finish a Pick Your Topic round' }
+        }
+      },
       flashTap: 'Tap to flip', flashGotIt: 'Got It!', flashAgain: 'Practice Again',
       flashTimeUp: "Time's up!", flashClear: 'Deck complete!',
       flashGotLb: 'Got It', flashAgainLb: 'To practice', flashXpLb: 'XP earned',
@@ -904,6 +1084,44 @@ const LOCALE_CONFIG = {
       resFirstTry: '첫 시도 정답', resCoins: '모은 코인', resProofs: '풀이 사진',
       resPracticeNote: '연습은 퀘스트 코인 없이 진행돼요.', resPracticeBadge: '연습 · 퀘스트 코인 없음',
       btnPractice: '연습 다시 하기', btnHome: '홈으로',
+      mixTitle: '랜덤 믹스 · 10문제', mixReward: '+{c} 코인 · +{x} XP', mixDoneSub: '믹스 완료! ✓',
+      mixResultTitle: '랜덤 믹스 완료!', mixResultSub: '+{c} 보너스 코인 · +{x} 보너스 XP!',
+      mixRetryBadge: '연습 · 오늘 보너스는 이미 받았어요', mixRetryNote: '연습은 XP만 쌓여요. 보너스 코인은 없어요.',
+      mixNextNote: '내일 다시 하면 +25 코인을 또 받아요!', mixAgain: '믹스 한 번 더',
+      mixStatCoins: '보너스 코인', mixStatXp: '보너스 XP', celMix: '랜덤 믹스 클리어!',
+      topicCardTitle: '자유 주제 선택', topicLockedSub: '오늘의 퀘스트 + 랜덤 믹스 완료 시 열려요 ({n}/2)',
+      topicUnlockedSub: '열렸어요! 🎉', topicLockedToast: '오늘의 퀘스트와 랜덤 믹스를 모두 끝내면 열려요!',
+      topicPickHint: '과목을 고르면 5문제가 바로 시작돼요. 연습이라 XP만 쌓여요.',
+      topicLockedHint: '오늘의 퀘스트와 랜덤 믹스를 모두 끝내면 열려요.',
+      topicRoundTitle: '{s} · 5문제', topicResultTitle: '라운드 완료!', topicResultSub: '5문제를 모두 풀었어요!',
+      topicResultNote: '연습 라운드는 XP만 쌓여요. 코인은 없어요.', topicAnother: '다른 주제 고르기', topicMoreMath: '수학 더 풀기 ∞',
+      topicXpLb: '쌓인 XP', topicTag: '5문제', topicTagMath: '5문제 · 무한',
+      topicDescs: { math: '매번 새로 만드는 문제', ela: '단어와 읽기', science: '과학의 원리', fun: '신기한 상식과 퍼즐' },
+      charms: {
+        btn: '소품', title: '펫 소품', sub: '펫에게 귀여운 소품을 달아 주세요.',
+        wear: '눌러서 착용', worn: '착용 중 ✓', close: '닫기', tabCharms: '소품', tabCards: '내 카드',
+        lockedTag: '잠김', wearToast: '{n}을(를) 착용했어요!', newUnlock: '새로 열렸어요: {list}!',
+        items: {
+          star: { name: '별 클립', how: '기본 소품' },
+          blossom: { name: '복숭아 꽃', how: '오늘의 퀘스트를 끝내면 열려요' },
+          bungeo: { name: '붕어빵 참', how: '랜덤 믹스를 끝내면 열려요' },
+          tteok: { name: '떡 친구', how: '실수 몬스터를 격파하면 열려요' },
+          pouch: { name: '행운 복주머니', how: '첫 보상을 교환하면 열려요' },
+          moon: { name: '초승달 왕관', how: '3일 연속 출석 또는 자유 주제 라운드를 끝내면 열려요' }
+        }
+      },
+      cards: {
+        title: '내 카드', sectionTitle: '내 카드', sub: '공부할수록 반짝이는 포토카드를 모아요!',
+        viewerTag: '포토카드', close: '닫기', lockedName: '???', count: '{n}/6',
+        items: {
+          quest: { name: '퀘스트 클리어', how: '오늘의 퀘스트를 끝내면 열려요' },
+          mix: { name: '랜덤 믹스 스타', how: '랜덤 믹스를 끝내면 열려요' },
+          monster: { name: '몬스터 슬레이어', how: '실수 몬스터를 격파하면 열려요' },
+          coupon: { name: '쿠폰 스타', how: '첫 보상을 교환하면 열려요' },
+          streak: { name: '3일 연속 출석', how: '3일 연속으로 출석하면 열려요' },
+          topic: { name: '주제 탐험가', how: '자유 주제 라운드를 끝내면 열려요' }
+        }
+      },
       flashTap: '탭해서 뒤집기', flashGotIt: '알겠어!', flashAgain: '다시 연습',
       flashTimeUp: '시간 종료!', flashClear: '카드 완성!',
       flashGotLb: '알겠어', flashAgainLb: '다시 연습', flashXpLb: '얻은 XP',
@@ -1130,6 +1348,7 @@ const KEYS = {
   settings: 'settings', coins: 'coins', xp: 'xp', streak: 'streak', rewardCfg: 'rewardcfg',
   daily: function (d) { return 'daily:' + d; },
   quest: function (d) { return 'quest:' + d; },
+  mix: function (d) { return 'mix:' + d; },
   monster: function (id) { return 'monster:' + id; },
   chance: function (id) { return 'chance:' + id; },
   redeem: function (id) { return 'redeem:' + id; },
@@ -1242,7 +1461,7 @@ function setCoins(v) { StorageService.set(KEYS.coins, v); }
 function getXp() { var v = StorageService.get(KEYS.xp, 0); return (typeof v === 'number' && isFinite(v)) ? v : 0; }
 function addXp(n) { var v = getXp() + n; StorageService.set(KEYS.xp, v); return v; }
 function emptyDaily(ds) {
-  return { date: ds, answered: 0, correct: 0, firstTry: 0, coinsEarned: 0, proofs: 0, monstersDefeated: 0, bySkill: {}, questDone: false, flashGot: 0, flashXp: 0 };
+  return { date: ds, answered: 0, correct: 0, firstTry: 0, coinsEarned: 0, proofs: 0, monstersDefeated: 0, bySkill: {}, questDone: false, mixDone: false, flashGot: 0, flashXp: 0 };
 }
 function getDaily(ds) {
   var r = StorageService.get(KEYS.daily(ds), null);
@@ -1268,6 +1487,7 @@ function updateStreak() {
     st.lastDay = today();
     StorageService.set(KEYS.streak, st);
   }
+  if ((st.count || 0) >= 3 && typeof onStreakReached === 'function') onStreakReached(st.count);
   return st;
 }
 function currentStreak() {
@@ -1498,6 +1718,7 @@ function hitMonster(sid) {
   m.hp = Math.max(0, (m.maxHp || 2) - m.hits);
   if (m.hp <= 0) { m.hp = 0; m.defeated = true; m.defeatedAt = Date.now(); m.defeatedDay = today(); }
   saveMonster(m);
+  if (m.defeated && typeof onMonsterDefeated === 'function') onMonsterDefeated();
   return m;
 }
 function listMonsterRecords() {
@@ -1566,6 +1787,7 @@ function redeemReward(rewardId) {
     ts: Date.now(), week: weekInfo().weekKey, code: genCode(), used: false, usedAt: 0
   };
   StorageService.set(KEYS.redeem(rec.id), rec);
+  if (typeof onRewardRedeemed === 'function') onRewardRedeemed();
   return { rec: rec };
 }
 function useCoupon(id) {
@@ -2283,6 +2505,31 @@ function renderHome() {
       bb.innerHTML = '';
     }
   }
+  // 3-step loop: STEP 2 Bonus Mix + STEP 3 Pick Your Topic (unlocks when both = 2/2)
+  var dToday = getDaily(today());
+  var mixDone = !!dToday.mixDone;
+  var bm = document.getElementById('btnMix');
+  if (bm) {
+    bm.classList.toggle('is-done', mixDone);
+    document.getElementById('mixTitle').textContent = t.mixTitle;
+    document.getElementById('mixSub').textContent = mixDone ? t.mixDoneSub : fmt(t.mixReward, { c: MIX_COINS, x: MIX_XP });
+    document.getElementById('mixGo').innerHTML = ic(mixDone ? 'i-check' : 'i-right');
+  }
+  var bt = document.getElementById('btnTopic');
+  if (bt) {
+    var prog = (dToday.questDone ? 1 : 0) + (mixDone ? 1 : 0);
+    var isOpen = prog >= 2;
+    bt.classList.toggle('is-locked', !isOpen);
+    bt.classList.toggle('is-open', isOpen);
+    bt.setAttribute('aria-disabled', isOpen ? 'false' : 'true');
+    document.getElementById('topicCardTitle').textContent = t.topicCardTitle;
+    document.getElementById('topicCardSub').textContent = isOpen ? t.topicUnlockedSub : fmt(t.topicLockedSub, { n: prog });
+    document.getElementById('topicIco').innerHTML = ic(isOpen ? 'i-star' : 'i-lock');
+    document.getElementById('topicGo').innerHTML = ic('i-right');
+  }
+  // K-cute collection: pick up milestones already in saved progress (writes only if new) + worn charm
+  if (typeof syncCollection === 'function') syncCollection();
+  if (typeof renderPetCharm === 'function') renderPetCharm();
 }
 
 /* ============================================================
@@ -2330,12 +2577,18 @@ function newQuest(band, round) {
   /* guarantee zero duplicate question ids inside one quest */
   if (qids.some(function (id, i) { return qids.indexOf(id) !== i; })) qids = pickQuestions(band, round, (seed + 1) >>> 0);
   return {
-    date: today(), band: band, round: round, practice: round > 1, seed: seed,
+    date: today(), band: band, mode: 'quest', round: round, practice: round > 1, seed: seed,
     qids: qids, idx: 0, answers: [], done: false,
-    earned: 0, proofCoins: 0, bonusCoins: 0, combo: 0, bestCombo: 0, startedAt: Date.now()
+    earned: 0, proofCoins: 0, bonusCoins: 0, xpEarned: 0, combo: 0, bestCombo: 0, startedAt: Date.now()
   };
 }
-function saveQuest(q) { StorageService.set(KEYS.quest(q.date), q); }
+/* one save entry for every round type: Today's Quest / practice → quest:<date>,
+   Bonus Mix → mix:<date>, Topic round → not stored (practice only) */
+function saveQuest(q) {
+  if (q.mode === 'mix') { saveMix(q); return; }
+  if (q.mode === 'topic') return;
+  StorageService.set(KEYS.quest(q.date), q);
+}
 function loadQuest(band) {
   var q = StorageService.get(KEYS.quest(today()), null);
   if (!q || !Array.isArray(q.qids) || q.qids.length !== QUEST_COUNT) { q = newQuest(band, 1); saveQuest(q); }
@@ -2351,9 +2604,14 @@ function renderQuest() {
   clearTimeout(App.lockTimer); App.locked = false; App.answered = false;
   var q = App.quest; if (!q) { q = loadQuest(App.band); App.quest = q; }
   var t = T();
-  document.getElementById('questTitle').textContent = q.practice ? t.questPractice : t.questTitle;
+  var mode = modeOf(q);
+  var totalQ = q.qids.length;
+  var titleTxt = mode === 'mix' ? t.mixTitle
+    : (mode === 'topic' ? fmt(t.topicRoundTitle, { s: L().subjects[q.topic] || '' })
+      : (q.practice ? t.questPractice : t.questTitle));
+  document.getElementById('questTitle').textContent = titleTxt;
   document.getElementById('questBand').textContent = L().bands[q.band] || '';
-  document.getElementById('questCount').textContent = Math.min(q.idx + 1, QUEST_COUNT) + '/' + QUEST_COUNT;
+  document.getElementById('questCount').textContent = Math.min(q.idx + 1, totalQ) + '/' + totalQ;
   renderPips(q);
   if (q.idx >= q.qids.length) { renderQuestResult(q); return; }
   renderQuestion(q);
@@ -2361,7 +2619,8 @@ function renderQuest() {
 
 function renderPips(q) {
   var html = '';
-  for (var i = 0; i < QUEST_COUNT; i++) {
+  var totalQ = q.qids.length;
+  for (var i = 0; i < totalQ; i++) {
     var cls = '';
     if (i < q.answers.length) cls = q.answers[i].correct ? 'done' : 'miss';
     else if (i === q.idx) cls = 'cur';
@@ -2395,7 +2654,7 @@ function renderQuestion(q) {
     '<div class="q-tools" id="qTools"></div>' +
   '</div><div class="fb" id="feedback"></div>';
   document.getElementById('questBody').innerHTML = html;
-  if (question.math) renderProofTool(question);
+  if (question.math && modeOf(q) === 'quest') renderProofTool(question);
   var rb = document.getElementById('btnRead');
   if (rb) rb.addEventListener('click', function () { sfx('tap'); speakText(readTextFor(question)); });
   var ch = document.querySelectorAll('#choices .choice');
@@ -2470,15 +2729,20 @@ function onChoose(i) {
   clearTimeout(App.lockTimer);
   var correct = (i === question.a);
   var t = T();
+  var mode = modeOf(q);
   var coinGain = 0;
   var monsterNote = null;
   var combo = 0;
   if (correct) {
-    if (!q.practice) { q.earned = (q.earned || 0) + 5; coinGain = 5; grantCoins(5, true); }
+    /* only Today's Quest pays the daily +5 first-try coins; Bonus Mix and Topic rounds are XP-only
+       (Bonus Mix pays its own +25 coins once a day when the whole 10-question mix is finished) */
+    if (mode === 'quest' && !q.practice) { q.earned = (q.earned || 0) + 5; coinGain = 5; grantCoins(5, true); }
     q.combo = (q.combo || 0) + 1;
     q.bestCombo = Math.max(q.bestCombo || 0, q.combo);
     combo = q.combo;
-    addXp(q.practice ? 5 : 10);
+    var gainXp = (mode === 'quest' && !q.practice) ? 10 : 5;
+    addXp(gainXp);
+    q.xpEarned = (q.xpEarned || 0) + gainXp;
     var sid = speciesForQ(question);
     var mrec = getMonster(sid);
     if (mrec && !mrec.defeated) {
@@ -2566,7 +2830,36 @@ function nextQuestion() {
 
 function finishQuest(q) {
   q.done = true; q.finishedAt = Date.now();
+  var mode = modeOf(q);
+  if (mode === 'mix') {
+    var dm = getDaily(today());
+    if (!dm.mixDone) {
+      /* first Bonus Mix of the day → +25 bonus coins, +30 bonus XP, full-screen celebration */
+      dm.mixDone = true; saveDaily(dm);
+      q.rewarded = true;
+      saveQuest(q);
+      grantCoins(MIX_COINS, true);
+      addXp(MIX_XP);
+      sfx('win');
+      renderQuest();
+      celebrateMission('mix');
+      if (typeof announceUnlocks === 'function') announceUnlocks(onMixCleared());
+      return;
+    }
+    /* replay later the same day → practice only: XP, no bonus coins */
+    q.rewarded = false;
+    saveQuest(q);
+    sfx('win');
+    renderQuest();
+    return;
+  }
   saveQuest(q);
+  if (mode === 'topic') {
+    sfx('win');
+    renderQuest();
+    if (typeof announceUnlocks === 'function') announceUnlocks(onTopicCleared());
+    return;
+  }
   if (!q.practice) {
     var d = getDaily(today()); d.questDone = true; saveDaily(d);
     updateStreak();
@@ -2574,35 +2867,68 @@ function finishQuest(q) {
   sfx('win');
   renderQuest();
   celebrateMission('quest');
+  if (!q.practice && typeof announceUnlocks === 'function') announceUnlocks(onQuestCleared());
 }
 
 function renderQuestResult(q) {
   var t = T();
-  document.getElementById('questCount').textContent = QUEST_COUNT + '/' + QUEST_COUNT;
+  var mode = modeOf(q);
+  var totalQ = q.qids.length;
+  document.getElementById('questCount').textContent = totalQ + '/' + totalQ;
   var firstTry = q.answers.filter(function (a) { return a.correct; }).length;
-  var stars = firstTry >= 9 ? 3 : (firstTry >= 6 ? 2 : 1);
-  var total = (q.earned || 0) + (q.proofCoins || 0) + (q.bonusCoins || 0);
+  var stars = firstTry >= totalQ - 1 ? 3 : (firstTry >= Math.ceil(totalQ * 0.6) ? 2 : 1);
   var proofs = q.answers.filter(function (a) { return a.proof; }).length;
   var starHtml = '';
   for (var s = 0; s < 3; s++) starHtml += '<svg class="ic ' + (s < stars ? 'on' : 'off') + '" aria-hidden="true"><use href="#i-star"></use></svg>';
+  var heading, sub, note = '', stats = [], primaryLabel = t.btnPractice, primaryIcon = 'i-refresh';
+  if (mode === 'mix') {
+    heading = t.mixResultTitle;
+    sub = q.rewarded ? fmt(t.mixResultSub, { c: MIX_COINS, x: MIX_XP }) : t.mixRetryBadge;
+    stats = [[firstTry + '/' + totalQ, t.resFirstTry], [String(q.rewarded ? MIX_COINS : 0), t.mixStatCoins], [String(q.rewarded ? MIX_XP : 0), t.mixStatXp]];
+    note = q.rewarded ? t.mixNextNote : t.mixRetryNote;
+    primaryLabel = t.mixAgain;
+  } else if (mode === 'topic') {
+    heading = t.topicResultTitle;
+    sub = t.topicResultSub;
+    stats = [[firstTry + '/' + totalQ, t.resFirstTry], [String(q.xpEarned || 0), t.topicXpLb], ['0', t.resCoins]];
+    note = t.topicResultNote;
+    primaryLabel = q.topic === 'math' ? t.topicMoreMath : t.topicAnother;
+    primaryIcon = q.topic === 'math' ? 'i-bolt' : 'i-grid';
+  } else {
+    var total = (q.earned || 0) + (q.proofCoins || 0) + (q.bonusCoins || 0);
+    heading = t.resultTitle;
+    sub = q.practice ? t.resPracticeBadge : t.resultSub;
+    stats = [[firstTry + '/' + QUEST_COUNT, t.resFirstTry], [String(total), t.resCoins], [String(proofs), t.resProofs]];
+    note = q.practice ? '' : t.resPracticeNote;
+  }
+  var statsHtml = stats.map(function (st) {
+    return '<div class="res-stat"><b>' + esc(st[0]) + '</b><span>' + esc(st[1]) + '</span></div>';
+  }).join('');
   document.getElementById('questBody').innerHTML =
     '<div class="result"><div class="result-card">' +
       '<div class="res-stars" aria-hidden="true" data-stars="' + stars + '">' + starHtml + '</div>' +
-      '<h2>' + esc(t.resultTitle) + '</h2>' +
-      '<p>' + esc(q.practice ? t.resPracticeBadge : t.resultSub) + '</p>' +
-      '<div class="res-stats">' +
-        '<div class="res-stat"><b>' + firstTry + '/' + QUEST_COUNT + '</b><span>' + esc(t.resFirstTry) + '</span></div>' +
-        '<div class="res-stat"><b>' + total + '</b><span>' + esc(t.resCoins) + '</span></div>' +
-        '<div class="res-stat"><b>' + proofs + '</b><span>' + esc(t.resProofs) + '</span></div>' +
-      '</div>' +
-      (q.practice ? '' : '<p class="res-note">' + esc(t.resPracticeNote) + '</p>') +
+      '<h2>' + esc(heading) + '</h2>' +
+      '<p>' + esc(sub) + '</p>' +
+      '<div class="res-stats">' + statsHtml + '</div>' +
+      (note ? '<p class="res-note">' + esc(note) + '</p>' : '') +
       '<div class="res-actions">' +
-        '<button class="kbtn kbtn--amber kbtn--big" id="btnPractice" type="button">' + ic('i-refresh') + esc(t.btnPractice) + '</button>' +
+        '<button class="kbtn kbtn--amber kbtn--big" id="btnPractice" type="button">' + ic(primaryIcon) + esc(primaryLabel) + '</button>' +
         '<button class="kbtn kbtn--big" id="btnResultHome" type="button">' + ic('i-home') + esc(t.btnHome) + '</button>' +
       '</div>' +
     '</div></div>';
   document.getElementById('btnPractice').addEventListener('click', function () {
     sfx('tap');
+    if (mode === 'topic') {
+      if (q.topic === 'math') { App.quest = newTopicRound(q.band, 'math', (q.round || 1) + 1); renderQuest(); }
+      else openTopicPicker();
+      return;
+    }
+    if (mode === 'mix') {
+      var nm = newMix(q.band, (q.round || 1) + 1);
+      saveMix(nm); App.quest = nm;
+      renderQuest();
+      return;
+    }
     var nq = newQuest(q.band, (q.round || 1) + 1);
     nq.practice = true; saveQuest(nq); App.quest = nq;
     renderQuest();
@@ -3245,6 +3571,538 @@ var MathGen = (function () {
 })();
 
 /* ============================================================
+   3-STEP QUEST LOOP (US K-5)
+   STEP 1  Today's Quest · 10 Qs   (unchanged — streak + first-try +5 coins)
+   STEP 2  Bonus Mix · 10 Qs       (all-subject shuffle: 3 fresh MathGen +
+                                    3 ELA + 2 Science + 2 Fun Facts; first finish
+                                    of the day → +25 bonus coins, +30 bonus XP)
+   STEP 3  Pick Your Topic         (unlocks at 2/2 — kid picks Math · Reading ·
+                                    Science · Fun Facts → 5-question practice round)
+   Storage: Bonus Mix lives in the profile key mix:<date> (shu:<kid>:mix:<date>),
+   Topic rounds are practice-only and live in memory (no coins, XP only).
+   ============================================================ */
+const MIX_COUNT = 10;
+const MIX_COINS = 25;
+const MIX_XP = 30;
+const TOPIC_COUNT = 5;
+const TOPIC_ORDER = ['math', 'ela', 'science', 'fun'];
+const MIX_BANK_SLOTS = [['ela', 3], ['science', 2], ['fun', 2]];
+const MIX_MATH_SLOTS = 3;
+
+function modeOf(q) { return (q && (q.mode === 'mix' || q.mode === 'topic')) ? q.mode : 'quest'; }
+function mixDoneToday() { return !!getDaily(today()).mixDone; }
+function questDoneToday() { return !!getDaily(today()).questDone; }
+function topicProgress() { return (questDoneToday() ? 1 : 0) + (mixDoneToday() ? 1 : 0); }
+function topicUnlocked() { return topicProgress() >= 2; }
+
+/* Today's Quest bank slots (ela 3 · science 2 · fun 1) for the active band.
+   When Today's Quest was already opened we read its saved qids; otherwise we
+   rebuild the very same deterministic bank picks (round 1) WITHOUT writing anything. */
+function todayQuestIds(band) {
+  var saved = StorageService.get(KEYS.quest(today()), null);
+  if (saved && Array.isArray(saved.qids) && saved.qids.length) return saved.qids.slice();
+  var rng = mulberry32(hashStr(today() + '|' + band + '|1|shu'));
+  var pools = {};
+  ['ela', 'science', 'fun'].forEach(function (s) {
+    pools[s] = shuffleWith(QUESTION_BANK.filter(function (q) { return q.band === band && q.subject === s; }), rng);
+  });
+  var counts = { ela: 3, science: 2, fun: 1 };
+  var out = [];
+  ['ela', 'science', 'fun'].forEach(function (s) {
+    for (var i = 0; i < counts[s] && i < pools[s].length; i++) out.push(pools[s][i].id);
+  });
+  return out;
+}
+
+/* questions NOT used today first, then the rest — keeps a round as fresh as the bank allows */
+function freshFirst(pool, usedToday, rng, n) {
+  var fresh = shuffleWith(pool.filter(function (q) { return !usedToday[q.id]; }), rng);
+  var rest = shuffleWith(pool.filter(function (q) { return !!usedToday[q.id]; }), rng);
+  return fresh.concat(rest).slice(0, n);
+}
+
+/* STEP 2 — Bonus Mix questions: 3 fresh MathGen + 3 ELA + 2 Science + 2 Fun Facts, shuffled.
+   ELA / Science / Fun Facts used by today's Today's Quest are left out first (min overlap). */
+function pickMixQuestions(band, seed) {
+  var rng = mulberry32(((seed >>> 0) ^ hashStr(today() + '|' + band + '|mix')) >>> 0);
+  var usedToday = {};
+  todayQuestIds(band).forEach(function (id) { usedToday[id] = 1; });
+  var usedQ = {}; var out = [];
+  var kinds = shuffleWith(MathGen.kindsFor(band), rng);
+  for (var m = 0; m < MIX_MATH_SLOTS; m++) {
+    var kind = kinds[m % kinds.length];
+    var mseed = Math.floor(rng() * 4294967295) >>> 0;
+    var id = MathGen.makeId(band, kind, mseed);
+    var guard = 0;
+    while ((usedQ[id] || usedToday[id]) && guard < 60) { mseed = (mseed + 1) >>> 0; id = MathGen.makeId(band, kind, mseed); guard++; }
+    usedQ[id] = 1; out.push(id);
+  }
+  MIX_BANK_SLOTS.forEach(function (pair) {
+    var s = pair[0], n = pair[1];
+    var pool = QUESTION_BANK.filter(function (q) { return q.band === band && q.subject === s && !q.math; });
+    freshFirst(pool, usedToday, rng, n).forEach(function (q) {
+      if (!usedQ[q.id] && out.length < MIX_COUNT) { usedQ[q.id] = 1; out.push(q.id); }
+    });
+  });
+  /* safety fill: the mix is always exactly MIX_COUNT unique questions */
+  if (out.length < MIX_COUNT) {
+    var anyPool = shuffleWith(QUESTION_BANK.filter(function (q) { return q.band === band && !q.math; }), rng);
+    for (var k = 0; k < anyPool.length && out.length < MIX_COUNT; k++) {
+      if (!usedQ[anyPool[k].id]) { usedQ[anyPool[k].id] = 1; out.push(anyPool[k].id); }
+    }
+    var fillGuard = 0;
+    while (out.length < MIX_COUNT && fillGuard < 80) {
+      fillGuard++;
+      var ms2 = Math.floor(rng() * 4294967295) >>> 0;
+      var id2 = MathGen.makeId(band, kinds[out.length % kinds.length], ms2);
+      if (!usedQ[id2]) { usedQ[id2] = 1; out.push(id2); }
+    }
+  }
+  return shuffleWith(out, rng);
+}
+
+function newMix(band, round) {
+  var seed = ((Date.now() & 0xFFFFFFFF) ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  var qids = pickMixQuestions(band, seed);
+  if (qids.length !== MIX_COUNT || qids.some(function (id, i) { return qids.indexOf(id) !== i; })) qids = pickMixQuestions(band, (seed + 1) >>> 0);
+  return {
+    date: today(), band: band, mode: 'mix', round: round || 1, practice: false, seed: seed,
+    qids: qids, idx: 0, answers: [], done: false,
+    earned: 0, proofCoins: 0, bonusCoins: 0, xpEarned: 0, rewarded: false, combo: 0, bestCombo: 0, startedAt: Date.now()
+  };
+}
+function saveMix(m) { StorageService.set(KEYS.mix(m.date), m); }
+function loadMix(band) {
+  var m = StorageService.get(KEYS.mix(today()), null);
+  if (!m || m.mode !== 'mix' || !Array.isArray(m.qids) || m.qids.length !== MIX_COUNT) { m = newMix(band, 1); saveMix(m); }
+  else if (!m.done && (!m.answers || m.answers.length === 0) && m.band !== band) { m = newMix(band, 1); saveMix(m); }
+  return m;
+}
+function openMix() {
+  App.quest = loadMix(App.band);
+  showKid('quest', { push: App.screen !== 'quest' });
+}
+
+/* STEP 3 — topic round questions: Math = 5 fresh MathGen problems (endless),
+   Reading / Science / Fun Facts = 5 bank questions, fresh ones first. */
+function pickTopicQuestions(band, subject, seed) {
+  var rng = mulberry32(((seed >>> 0) ^ hashStr(today() + '|' + band + '|topic|' + subject)) >>> 0);
+  var usedToday = {};
+  todayQuestIds(band).forEach(function (id) { usedToday[id] = 1; });
+  var savedMix = StorageService.get(KEYS.mix(today()), null);
+  if (savedMix && savedMix.band === band && Array.isArray(savedMix.qids)) savedMix.qids.forEach(function (id) { usedToday[id] = 1; });
+  var out = []; var usedQ = {}; var guard = 0;
+  if (subject === 'math') {
+    var kinds = shuffleWith(MathGen.kindsFor(band), rng);
+    for (var i = 0; i < TOPIC_COUNT; i++) {
+      var kind = kinds[i % kinds.length];
+      var mseed = Math.floor(rng() * 4294967295) >>> 0;
+      var id = MathGen.makeId(band, kind, mseed);
+      var g2 = 0;
+      while ((usedQ[id] || usedToday[id]) && g2 < 60) { mseed = (mseed + 1) >>> 0; id = MathGen.makeId(band, kind, mseed); g2++; }
+      usedQ[id] = 1; out.push(id);
+    }
+    return out;
+  }
+  var pool = QUESTION_BANK.filter(function (q) { return q.band === band && q.subject === subject && !q.math; });
+  var picks = freshFirst(pool, usedToday, rng, TOPIC_COUNT);
+  for (var j = 0; j < picks.length; j++) { if (!usedQ[picks[j].id] && out.length < TOPIC_COUNT) { usedQ[picks[j].id] = 1; out.push(picks[j].id); } }
+  while (out.length < TOPIC_COUNT && guard < 60) {
+    guard++;
+    var extra = Math.floor(rng() * 4294967295) >>> 0;
+    var mid = MathGen.makeId(band, MathGen.kindsFor(band)[extra % MathGen.kindsFor(band).length], extra);
+    if (!usedQ[mid]) { usedQ[mid] = 1; out.push(mid); }
+  }
+  return out;
+}
+function newTopicRound(band, subject, round) {
+  var seed = ((Date.now() & 0xFFFFFFFF) ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  var qids = pickTopicQuestions(band, subject, seed);
+  if (qids.length !== TOPIC_COUNT || qids.some(function (id, i) { return qids.indexOf(id) !== i; })) qids = pickTopicQuestions(band, subject, (seed + 1) >>> 0);
+  return {
+    date: today(), band: band, mode: 'topic', topic: subject, round: round || 1, practice: true, seed: seed,
+    qids: qids, idx: 0, answers: [], done: false,
+    earned: 0, proofCoins: 0, bonusCoins: 0, xpEarned: 0, combo: 0, bestCombo: 0, startedAt: Date.now()
+  };
+}
+function startTopicRound(subject) {
+  if (!topicUnlocked()) { toast(T().topicLockedToast); return false; }
+  if (TOPIC_ORDER.indexOf(subject) < 0) return false;
+  App.quest = newTopicRound(App.band, subject, 1);
+  showKid('quest', { push: App.screen !== 'quest' });
+  return true;
+}
+function openTopicPicker() {
+  if (!topicUnlocked()) { toast(T().topicLockedToast); return false; }
+  if (App.screen === 'quest') { App.stack = ['home']; showKid('topic', { push: false }); return true; }
+  showKid('topic', { push: App.screen !== 'topic' });
+  return true;
+}
+function renderTopic() {
+  var t = T();
+  document.getElementById('topicTitle').textContent = t.topicCardTitle;
+  document.getElementById('topicSub').textContent = L().bands[App.band] || '';
+  document.getElementById('topicCount').textContent = '2/2';
+  var grid = document.getElementById('topicGrid');
+  var hint = document.getElementById('topicHint');
+  if (!topicUnlocked()) {
+    hint.textContent = t.topicLockedHint;
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' + esc(fmt(t.topicLockedSub, { n: topicProgress() })) + '</div>';
+    return;
+  }
+  hint.textContent = t.topicPickHint;
+  grid.innerHTML = TOPIC_ORDER.map(function (s) {
+    var tag = s === 'math' ? t.topicTagMath : t.topicTag;
+    return '<button class="topic-card ' + s + '" type="button" data-topic="' + s + '">' +
+      '<span class="topic-ico" aria-hidden="true">' + ic(L().subjectIcons[s]) + '</span>' +
+      '<span class="topic-name">' + esc(L().subjects[s]) + '</span>' +
+      '<span class="topic-desc">' + esc(t.topicDescs[s]) + '</span>' +
+      '<span class="topic-tag">' + esc(tag) + '</span>' +
+    '</button>';
+  }).join('');
+  var btns = grid.querySelectorAll('[data-topic]');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+    sfx('tap');
+    startTopicRound(this.getAttribute('data-topic'));
+  });
+}
+
+/* ============================================================
+   K-CUTE COLLECTION — Pet Charms (소품) + holographic Photo Cards (포토카드)
+   Original flat 2D SVG art (no third-party characters, brands, logos or
+   idol references). Ink border 2px + flat offset shadow, same tone as the
+   rest of Kid Mode.
+
+   Storage (StorageService, per kid profile → backup-code compatible):
+     charm → shu:<kid>:charm   { worn: 'star', owned: ['star', 'blossom', …] }
+     cards → shu:<kid>:cards   { owned: ['quest', 'mix', …] }
+   ============================================================ */
+const CHARM_ORDER = ['star', 'blossom', 'bungeo', 'tteok', 'pouch', 'moon'];
+const CARD_ORDER = ['quest', 'mix', 'monster', 'coupon', 'streak', 'topic'];
+
+const CHARM_ART = {
+  star: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<rect x="27" y="3.5" width="10" height="13" rx="4.5" fill="#DCEBFF" stroke="#1E2433" stroke-width="2.4" transform="rotate(18 32 10)"/>' +
+    '<path d="M24 6l5.5 11.2 12.4 1.8-9 8.8 2.1 12.3L24 34.2l-11 5.9 2.1-12.3-9-8.8 12.4-1.8z" fill="#FFB830" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<circle cx="18.5" cy="21" r="2.4" fill="#FFF" opacity=".85"/>' +
+    '<circle cx="41" cy="38" r="3.2" fill="#FFE27A" stroke="#1E2433" stroke-width="1.8"/>' +
+  '</svg>',
+  blossom: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<circle cx="24" cy="12.5" r="8" fill="#FFB3CC" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="34.9" cy="20.4" r="8" fill="#FF9DBB" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="30.8" cy="33.3" r="8" fill="#FFB3CC" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="17.2" cy="33.3" r="8" fill="#FF9DBB" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="13.1" cy="20.4" r="8" fill="#FFB3CC" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="24" cy="24" r="5.4" fill="#FFE27A" stroke="#1E2433" stroke-width="2.4"/>' +
+  '</svg>',
+  bungeo: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M39.5 24 L46.5 17.5 L44.5 24 L46.5 30.5 Z" fill="#E9A955" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<path d="M6.5 24 Q8.5 13.5 23 12.5 Q36.5 12 40 20 Q42 24 40 28 Q36.5 36 23 35.5 Q8.5 34.5 6.5 24 Z" fill="#E9A955" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<circle cx="15" cy="21" r="2.4" fill="#1E2433"/>' +
+    '<path d="M10.5 28 Q14 30.5 17.5 28" fill="none" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M22 21 Q25 24 28 21 M26 28.5 Q29 31.5 32 28.5" fill="none" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/>' +
+  '</svg>',
+  tteok: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M24 13 Q25 7 31 5.5 Q31 11 24 13 Z" fill="#34C78A" stroke="#1E2433" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<ellipse cx="24" cy="27" rx="16.5" ry="15" fill="#FFF4E0" stroke="#1E2433" stroke-width="2.6"/>' +
+    '<circle cx="17" cy="24" r="2.3" fill="#1E2433"/><circle cx="31" cy="24" r="2.3" fill="#1E2433"/>' +
+    '<circle cx="12.5" cy="29.5" r="3.6" fill="#FF8FB1" opacity=".85"/><circle cx="35.5" cy="29.5" r="3.6" fill="#FF8FB1" opacity=".85"/>' +
+    '<path d="M20 30.5 Q24 34 28 30.5" fill="none" stroke="#1E2433" stroke-width="2.4" stroke-linecap="round"/>' +
+  '</svg>',
+  pouch: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M24 15 Q20 7 14 5.5" fill="none" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M24 15 Q28 7 34 5.5" fill="none" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M13.5 18.5 Q10 25 11.5 32.5 Q13 42 24 42 Q35 42 36.5 32.5 Q38 25 34.5 18.5 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<path d="M14.5 19 Q19 14 24 16 Q29 14 33.5 19 Q29 22 24 20 Q19 22 14.5 19 Z" fill="#FFB830" stroke="#1E2433" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M17 26.5 Q17.5 23 20.5 21.8" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
+  '</svg>',
+  moon: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M29 6.5 A17.5 17.5 0 1 0 29 41.5 A13.5 13.5 0 1 1 29 6.5 Z" fill="#FFB830" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<path d="M36 10.5 l2 4.2 4.4 0.6 -3.2 3 0.8 4.4 -4 -2.1 -4 2.1 0.8-4.4 -3.2-3 4.4-0.6z" fill="#FFF1D0" stroke="#1E2433" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<path d="M40 25.5 l1.2 2.5 2.7 0.3 -2 1.8 0.5 2.7 -2.4-1.3 -2.4 1.3 0.5-2.7 -2-1.8 2.7-0.3z" fill="#FFE27A" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>' +
+  '</svg>'
+};
+
+const CARD_ART = {
+  quest: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M50 11 l4 9 -8 0z" fill="#FFE9B8"/><path d="M89 50 l-9 4 0-8z" fill="#FFE9B8"/><path d="M11 50 l9 4 0-8z" fill="#FFE9B8"/>' +
+    '<rect x="39" y="24" width="6" height="52" rx="3" fill="#FFF9F0" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M45 29 L76 39 L45 49 Z" fill="#34C78A" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="m60 36 1.4 2.9 3.2 0.4 -2.4 2.2 0.6 3.2 -2.8-1.5 -2.8 1.5 0.6-3.2 -2.4-2.2 3.2-0.4z" fill="#FFB830" stroke="#1E2433" stroke-width="1.8" stroke-linejoin="round"/>' +
+  '</svg>',
+  mix: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<use href="#i-shuffle" x="25" y="25" width="50" height="50" fill="none" stroke="#1E2433" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="23" cy="25" r="5" fill="#FFB830" stroke="#1E2433" stroke-width="2.6"/>' +
+    '<circle cx="77" cy="75" r="5" fill="#34C78A" stroke="#1E2433" stroke-width="2.6"/>' +
+    '<circle cx="77" cy="27" r="4" fill="#FF8FB1" stroke="#1E2433" stroke-width="2.4"/>' +
+    '<circle cx="23" cy="73" r="4" fill="#4A9DFF" stroke="#1E2433" stroke-width="2.4"/>' +
+  '</svg>',
+  monster: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M25 41 L17 23 L37 35 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M75 41 L83 23 L63 35 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M22 48 Q22 31 50 31 Q78 31 78 48 V60 Q78 80 50 80 Q22 80 22 60 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<circle cx="39" cy="52" r="9" fill="#FFF" stroke="#1E2433" stroke-width="3"/><circle cx="41" cy="54" r="4" fill="#1E2433"/>' +
+    '<circle cx="61" cy="52" r="9" fill="#FFF" stroke="#1E2433" stroke-width="3"/><circle cx="63" cy="54" r="4" fill="#1E2433"/>' +
+    '<path d="M40 68 Q50 76 60 68" fill="none" stroke="#1E2433" stroke-width="3.2" stroke-linecap="round"/>' +
+  '</svg>',
+  coupon: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M24 32 H76 a6 6 0 0 1 6 6 v3 a5.5 5.5 0 0 0 0 11 v3 a6 6 0 0 1 -6 6 H24 a6 6 0 0 1 -6 -6 v-3 a5.5 5.5 0 0 0 0 -11 v-3 a6 6 0 0 1 6 -6 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M64 33 V74" stroke="#1E2433" stroke-width="2.6" stroke-dasharray="4 5"/>' +
+    '<path d="M38 40 l3.4 7 7.8 1.1 -5.7 5.5 1.4 7.8 -6.9-3.6 -6.9 3.6 1.4-7.8 -5.7-5.5 7.8-1.1z" fill="#FFF1D0" stroke="#1E2433" stroke-width="2.4" stroke-linejoin="round"/>' +
+  '</svg>',
+  streak: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M50 19 Q60 31 68 41 Q78 51 72 65 Q66 81 50 81 Q34 81 28 65 Q22 51 32 39 Q36 45 40 41 Q42 29 50 19 Z" fill="#FFB830" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M50 53 Q56 59 54 67 Q52 73 48 72 Q42 70 44 63 Q46 57 50 53 Z" fill="#FFE27A" stroke="#1E2433" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<circle cx="72" cy="70" r="15" fill="#4A9DFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="72" y="77" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">3</text>' +
+  '</svg>',
+  topic: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="50" cy="50" r="33" fill="#E2F7F5" stroke="#1E2433" stroke-width="2.8"/>' +
+    '<path d="M50 17 L57 43 L83 50 L57 57 L50 83 L43 57 L17 50 L43 43 Z" fill="#2EC4B6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<circle cx="50" cy="50" r="6.5" fill="#FFB830" stroke="#1E2433" stroke-width="2.8"/>' +
+  '</svg>'
+};
+
+/* ---------- state (per kid profile via StorageService) ---------- */
+function charmState() {
+  var r = StorageService.get('charm', null);
+  var owned = (r && Array.isArray(r.owned)) ? r.owned.filter(function (id) { return CHARM_ORDER.indexOf(id) >= 0; }) : [];
+  if (owned.indexOf('star') < 0) owned.unshift('star');
+  var worn = (r && owned.indexOf(r.worn) >= 0) ? r.worn : 'star';
+  return { worn: worn, owned: owned };
+}
+function saveCharmState(st) { StorageService.set('charm', { worn: st.worn, owned: st.owned.slice() }); }
+function cardsState() {
+  var r = StorageService.get('cards', null);
+  var owned = (r && Array.isArray(r.owned)) ? r.owned.filter(function (id) { return CARD_ORDER.indexOf(id) >= 0; }) : [];
+  return { owned: owned };
+}
+function saveCardsState(st) { StorageService.set('cards', { owned: st.owned.slice() }); }
+
+function grantCharm(id) {
+  if (CHARM_ORDER.indexOf(id) < 0) return false;
+  var st = charmState();
+  if (st.owned.indexOf(id) >= 0) return false;
+  st.owned.push(id);
+  saveCharmState(st);
+  return true;
+}
+function grantCard(id) {
+  if (CARD_ORDER.indexOf(id) < 0) return false;
+  var st = cardsState();
+  if (st.owned.indexOf(id) >= 0) return false;
+  st.owned.push(id);
+  saveCardsState(st);
+  return true;
+}
+
+/* ---------- milestone hooks (called by the quest / monster / reward code) ---------- */
+function onQuestCleared() {
+  var got = [];
+  if (grantCharm('blossom')) got.push('charm:blossom');
+  if (grantCard('quest')) got.push('card:quest');
+  return got;
+}
+function onMixCleared() {
+  var got = [];
+  if (grantCharm('bungeo')) got.push('charm:bungeo');
+  if (grantCard('mix')) got.push('card:mix');
+  return got;
+}
+function onMonsterDefeated() {
+  var got = [];
+  if (grantCharm('tteok')) got.push('charm:tteok');
+  if (grantCard('monster')) got.push('card:monster');
+  return got;
+}
+function onRewardRedeemed() {
+  var got = [];
+  if (grantCharm('pouch')) got.push('charm:pouch');
+  if (grantCard('coupon')) got.push('card:coupon');
+  if (typeof announceUnlocks === 'function') announceUnlocks(got);
+  return got;
+}
+function onTopicCleared() {
+  var got = [];
+  if (grantCharm('moon')) got.push('charm:moon');
+  if (grantCard('topic')) got.push('card:topic');
+  return got;
+}
+function onStreakReached(count) {
+  var got = [];
+  if (count >= 3) {
+    if (grantCharm('moon')) got.push('charm:moon');
+    if (grantCard('streak')) got.push('card:streak');
+  }
+  return got;
+}
+function unlockLabel(token) {
+  var p = String(token).split(':');
+  var t = T();
+  if (p[0] === 'charm') return (t.charms.items[p[1]] || { name: p[1] }).name;
+  return (t.cards.items[p[1]] || { name: p[1] }).name;
+}
+function announceUnlocks(got) {
+  if (!got || !got.length) return;
+  var names = got.map(unlockLabel);
+  toast(fmt(T().charms.newUnlock, { list: names.join(' · ') }));
+}
+/* pick up milestones that are already in saved progress (older builds, restored backups).
+   Silent, and writes nothing unless something is newly unlocked — a fresh kid stays clean. */
+function syncCollection() {
+  var keys = StorageService.keys();
+  var anyQuest = false, anyMix = false, anyDef = false, anyRedeem = false;
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('daily:') === 0) {
+      var d = StorageService.get(k, null);
+      if (d && d.questDone) anyQuest = true;
+      if (d && d.mixDone) anyMix = true;
+    } else if (k.indexOf('monster:') === 0) {
+      var m = StorageService.get(k, null);
+      if (m && m.defeated) anyDef = true;
+    } else if (k.indexOf('redeem:') === 0) {
+      anyRedeem = true;
+    }
+  }
+  var streak = StorageService.get(KEYS.streak, null) || {};
+  if (anyQuest || streak.lastDay) {
+    grantCharm('blossom'); grantCard('quest');
+  }
+  if (anyMix) {
+    grantCharm('bungeo'); grantCard('mix');
+  }
+  if (anyDef) {
+    grantCharm('tteok'); grantCard('monster');
+  }
+  if (anyRedeem) {
+    grantCharm('pouch'); grantCard('coupon');
+  }
+  if ((streak.count || 0) >= 3) {
+    grantCharm('moon'); grantCard('streak');
+  }
+}
+
+/* ---------- home: worn charm + Charms button ---------- */
+function renderPetCharm() {
+  var t = T();
+  var st = charmState();
+  var pc = document.getElementById('petCharm');
+  if (pc) pc.innerHTML = CHARM_ART[st.worn] || '';
+  var lb = document.getElementById('charmBtnLb');
+  if (lb) lb.textContent = t.charms.btn;
+  var bi = document.getElementById('charmBtnIco');
+  if (bi) bi.innerHTML = CHARM_ART[st.worn] || '';
+  var bb = document.getElementById('btnCharms');
+  if (bb) bb.setAttribute('aria-label', t.charms.title);
+}
+function wearCharm(id) {
+  var st = charmState();
+  if (st.owned.indexOf(id) < 0) return false;
+  st.worn = id; saveCharmState(st);
+  sfx('coin');
+  toast(fmt(T().charms.wearToast, { n: T().charms.items[id].name }));
+  renderHome();
+  openKSheet(collectionSheetHTML()); bindCollection();
+  return true;
+}
+
+/* ---------- collection sheet (Charms | My Cards) ---------- */
+function charmItemsHTML(cs) {
+  var t = T();
+  return CHARM_ORDER.map(function (id) {
+    var it = t.charms.items[id];
+    var owned = cs.owned.indexOf(id) >= 0;
+    var worn = cs.worn === id;
+    var state = owned ? (worn ? t.charms.worn : t.charms.wear) : it.how;
+    return '<button class="charm-item' + (owned ? ' owned' : ' locked') + (worn ? ' worn' : '') + '" type="button" data-charm="' + id + '" aria-pressed="' + (worn ? 'true' : 'false') + '" data-owned="' + (owned ? '1' : '0') + '"' + (owned ? '' : ' disabled') + '>' +
+      '<span class="charm-tile" aria-hidden="true">' + CHARM_ART[id] + '</span>' +
+      '<span class="charm-name">' + esc(it.name) + '</span>' +
+      '<span class="charm-state">' + esc(state) + '</span>' +
+    '</button>';
+  }).join('');
+}
+function cardFrameHTML(id, name) {
+  return '<span class="pc-frame">' +
+    '<span class="pc-art" aria-hidden="true">' + (CARD_ART[id] || '') + '</span>' +
+    '<span class="pc-holo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<span class="pc-shine" aria-hidden="true"></span>' +
+    '<span class="pc-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<span class="pc-name">' + esc(name) + '</span>' +
+  '</span>';
+}
+function cardItemsHTML(ks) {
+  var t = T();
+  return CARD_ORDER.map(function (id) {
+    var it = t.cards.items[id];
+    var owned = ks.owned.indexOf(id) >= 0;
+    return '<button class="pc-card ' + id + (owned ? ' owned' : ' locked') + '" type="button" data-card="' + id + '"' + (owned ? '' : ' disabled') + '>' +
+      cardFrameHTML(id, owned ? it.name : t.cards.lockedName) +
+      (owned ? '' : '<span class="pc-cond">' + esc(it.how) + '</span>') +
+    '</button>';
+  }).join('');
+}
+function collectionSheetHTML() {
+  var t = T();
+  var cs = charmState(); var ks = cardsState();
+  var tab = App.colTab === 'cards' ? 'cards' : 'charms';
+  var seg = '<div class="seg" role="tablist">' +
+    '<button class="seg-btn' + (tab === 'charms' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'charms' ? 'true' : 'false') + '" data-seg="charms">' + ic('i-star') + '<span>' + esc(t.charms.tabCharms) + '</span><em>' + cs.owned.length + '/6</em></button>' +
+    '<button class="seg-btn' + (tab === 'cards' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'cards' ? 'true' : 'false') + '" data-seg="cards">' + ic('i-cards') + '<span>' + esc(t.charms.tabCards) + '</span><em>' + ks.owned.length + '/6</em></button>' +
+  '</div>';
+  var body = tab === 'charms'
+    ? '<div class="charm-grid" id="charmGrid">' + charmItemsHTML(cs) + '</div>'
+    : '<div class="pc-grid" id="cardsGridSheet">' + cardItemsHTML(ks) + '</div>';
+  return '<h3>' + esc(t.charms.title) + '</h3><p>' + esc(t.charms.sub) + '</p>' + seg +
+    '<div id="colBody">' + body + '</div>' +
+    '<button class="kbtn" type="button" id="colClose">' + esc(t.charms.close) + '</button>';
+}
+function bindCollection() {
+  var seg = document.querySelectorAll('#kSheetPanel [data-seg]');
+  for (var i = 0; i < seg.length; i++) seg[i].addEventListener('click', function () {
+    sfx('tap'); App.colTab = this.getAttribute('data-seg');
+    openKSheet(collectionSheetHTML()); bindCollection();
+  });
+  var ch = document.querySelectorAll('#kSheetPanel [data-charm]');
+  for (var j = 0; j < ch.length; j++) ch[j].addEventListener('click', function () {
+    if (this.disabled) return;
+    sfx('tap'); wearCharm(this.getAttribute('data-charm'));
+  });
+  var cd = document.querySelectorAll('#kSheetPanel #colBody [data-card]');
+  for (var k = 0; k < cd.length; k++) cd[k].addEventListener('click', function () {
+    if (this.disabled) return;
+    sfx('tap'); openCardViewer(this.getAttribute('data-card'));
+  });
+  var cl = document.getElementById('colClose');
+  if (cl) cl.addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+}
+function openCollection(tab) {
+  App.colTab = (tab === 'cards') ? 'cards' : 'charms';
+  sfx('tap');
+  openKSheet(collectionSheetHTML());
+  bindCollection();
+}
+function openCardViewer(id) {
+  var t = T();
+  var ks = cardsState();
+  if (ks.owned.indexOf(id) < 0 || CARD_ORDER.indexOf(id) < 0) return false;
+  var it = t.cards.items[id];
+  var no = CARD_ORDER.indexOf(id) + 1;
+  openKSheet('<div class="pc-big ' + id + '" id="pcBig">' + cardFrameHTML(id, it.name) + '</div>' +
+    '<p class="pc-big-meta"><span>' + esc(t.cards.viewerTag) + ' No. ' + no + '</span><b>' + esc(it.name) + '</b></p>' +
+    '<button class="kbtn" type="button" id="pcClose">' + esc(t.cards.close) + '</button>');
+  document.getElementById('pcClose').addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+  sfx('coin');
+  return true;
+}
+
+/* ============================================================
    KID — 1-MIN FLASHCARDS · MISTAKE MONSTERS (battle) ·
    REWARDS (tickets + Digital Coupon) · MOM & DAD CHANCE
    ============================================================ */
@@ -3568,6 +4426,16 @@ function renderRewards() {
   document.getElementById('rewardList').innerHTML = html;
   var rbtns = document.querySelectorAll('#rewardList [data-redeem]');
   for (var i = 0; i < rbtns.length; i++) rbtns[i].addEventListener('click', function () { sfx('tap'); confirmRedeem(this.getAttribute('data-redeem')); });
+
+  /* K-cute Photo Cards (2-column collection grid under My Coupons) */
+  var ksNow = cardsState();
+  document.getElementById('cardsTitle').textContent = t.cards.sectionTitle + ' · ' + fmt(t.cards.count, { n: ksNow.owned.length });
+  document.getElementById('cardGrid').innerHTML = cardItemsHTML(ksNow);
+  var cbtns2 = document.querySelectorAll('#cardGrid [data-card]');
+  for (var g = 0; g < cbtns2.length; g++) cbtns2[g].addEventListener('click', function () {
+    if (this.disabled) return;
+    sfx('tap'); openCardViewer(this.getAttribute('data-card'));
+  });
 
   document.getElementById('couponsTitle').textContent = t.myCoupons;
   var cps = allRedeems();
@@ -4434,7 +5302,7 @@ function doResetAll() {
   document.documentElement.lang = L().htmlLang;
   applyChrome();
   App.screen = 'home';
-  ['home', 'quest', 'flash', 'monsters', 'rewards', 'coupon', 'chance'].forEach(function (n) {
+  ['home', 'quest', 'flash', 'monsters', 'rewards', 'coupon', 'chance', 'topic'].forEach(function (n) {
     var el = document.getElementById('scr-' + n); if (el) el.hidden = (n !== 'home');
   });
   window.scrollTo(0, 0);
@@ -4497,8 +5365,8 @@ var CEL_COLORS = ['#FFB830', '#34C78A', '#FF6B6B', '#4A9DFF', '#8B7CF6', '#FF8FB
 function celebrateMission(kind, opts) {
   opts = opts || {};
   var t = T();
-  var titles = { quest: t.celQuest, monster: t.celMonster, coupon: t.celCoupon };
-  var voices = { quest: 'woohoo', monster: 'awesome', coupon: 'woohoo' };
+  var titles = { quest: t.celQuest, monster: t.celMonster, coupon: t.celCoupon, mix: t.celMix };
+  var voices = { quest: 'woohoo', monster: 'awesome', coupon: 'woohoo', mix: 'awesome' };
   var msg = opts.title || titles[kind] || t.celQuest;
   var old = document.getElementById('celebrate');
   if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -4641,6 +5509,7 @@ function renderScreen(name) {
   else if (name === 'rewards') renderRewards();
   else if (name === 'coupon') renderCoupon();
   else if (name === 'chance') renderChance();
+  else if (name === 'topic') renderTopic();
   /* 'flash' is rendered by startFlash() */
 }
 function showKid(name, opts) {
@@ -4651,7 +5520,7 @@ function showKid(name, opts) {
   else if (opts.push === true && App.screen && App.screen !== name) App.stack.push(App.screen);
   hideParentScreens();
   App.screen = name;
-  ['home', 'quest', 'flash', 'monsters', 'rewards', 'coupon', 'chance'].forEach(function (n) {
+  ['home', 'quest', 'flash', 'monsters', 'rewards', 'coupon', 'chance', 'topic'].forEach(function (n) {
     var el = document.getElementById('scr-' + n); if (el) el.hidden = (n !== name);
   });
   window.scrollTo(0, 0);
@@ -4682,6 +5551,14 @@ function bindStatic() {
   document.getElementById('btnQuest').addEventListener('click', function () { sfx('tap'); openQuest(); });
   document.getElementById('btnChance').addEventListener('click', function () { sfx('tap'); showKid('chance', { push: true }); });
   document.getElementById('btnFlash').addEventListener('click', function () { sfx('tap'); openFlash(); });
+  document.getElementById('btnMix').addEventListener('click', function () { sfx('tap'); openMix(); });
+  document.getElementById('btnTopic').addEventListener('click', function () {
+    sfx('tap');
+    if (topicUnlocked()) { openTopicPicker(); return; }
+    shakeEl(document.getElementById('btnTopic'));
+    toast(T().topicLockedToast);
+  });
+  document.getElementById('btnCharms').addEventListener('click', function () { openCollection('charms'); });
 
   var tabs = document.querySelectorAll('#tabbar .tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener('click', function () {
