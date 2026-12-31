@@ -402,6 +402,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pmodal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .pmodal-panel .gate-q{font-size:26px;padding:6px 0}
 
+/* ============================================================ KID PROFILES (home chips) */
+.kid-bar{display:flex;align-items:center;gap:8px;min-width:0}
+.kid-bar.multi .kid-chip{flex:1 1 0;min-width:0}
+.kid-chip{display:flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:4px 12px 4px 6px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);font-family:var(--k-font);font-weight:700;font-size:14px;line-height:1.1;color:var(--k-ink);box-shadow:0 3px 0 var(--k-ink);text-align:left}
+button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.kid-chip.is-active{background:var(--k-amber)}
+.kid-chip .kid-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--k-ink);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none;overflow:hidden}
+.kid-chip .kid-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kid-bar.solo .kid-chip{padding-right:14px}
+
+/* parent: kid profile editor */
+.p-kid{padding:12px 0;border-bottom:1px solid var(--p-line);display:flex;flex-direction:column;gap:8px}
+.p-kid:last-of-type{border-bottom:0}
+.p-kid-head{display:flex;align-items:flex-end;gap:8px}
+.p-kid-av{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--p-line);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
+.p-kid-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.p-lb{font-size:12px;color:var(--p-muted);font-weight:600;flex:0 0 100%}
+.p-pill{min-height:48px;min-width:48px;padding:0 12px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);color:var(--p-navy);font-family:var(--p-font);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.p-pill.on{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
+.p-opt{width:48px;height:48px;min-width:48px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);font-size:22px;line-height:1;cursor:pointer;padding:0}
+.p-opt.on{border-color:var(--p-navy);box-shadow:0 0 0 2px var(--p-navy)}
+.p-swatch{width:48px;height:48px;min-width:48px;border:1px solid var(--p-line);border-radius:10px;cursor:pointer;padding:0}
+.p-swatch.on{box-shadow:0 0 0 2px #fff inset,0 0 0 2px var(--p-navy)}
+.p-kid-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-kid-now{font-size:13px;font-weight:600;color:var(--p-sage);min-height:48px;display:inline-flex;align-items:center}
+.p-bk-actions{display:flex;flex-wrap:wrap;gap:8px}
+.p-code{min-height:132px;font-size:12px;word-break:break-all;white-space:pre-wrap}
+.p-bk-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--p-text)}
+
 /* ============================================================ WIDE (tablet / desktop) */
 /* ============================================================ GAME FEEL */
 /* celebrate overlay: flat ink-border stars + confetti + banner */
@@ -467,6 +496,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.2h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -506,6 +538,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
   <!-- HOME -->
   <section class="screen" id="scr-home" aria-label="Home" hidden>
+    <div class="kid-bar" id="kidBar" role="group" aria-label="Kid profiles"></div>
     <div class="home-top">
       <div class="hud">
         <div class="pill pill-coin" id="hudCoins"><svg class="ic" aria-hidden="true"><use href="#i-coin"></use></svg><span>0</span></div>
@@ -586,8 +619,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <div id="couponBody"></div>
   </section>
 
-  <!-- MOM & DAD CHANCE -->
-  <section class="screen" id="scr-chance" aria-label="Mom and Dad Chance" hidden>
+  <!-- ASK A GROWN-UP (kid request cards answered in Parent Mode) -->
+  <section class="screen" id="scr-chance" aria-label="Ask a Grown-Up" hidden>
     <div class="scr-head">
       <button class="icon-btn" data-back type="button" aria-label="Back"><svg class="ic" aria-hidden="true"><use href="#i-back"></use></svg></button>
       <div class="sh-title"><b id="chTitle"></b></div>
@@ -635,7 +668,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const QUESTION_BANK = [{"id":"g12-m-01","band":"g12","subject":"math","skill":"Addition to 20","q":"7 + 8 = ?","choices":["13","14","15","16"],"a":2,"math":true,"explain":"Make 10 first: 7 + 3 = 10, then 10 + 5 = 15.","read":"What is 7 plus 8?"},{"id":"g12-m-02","band":"g12","subject":"math","skill":"Subtraction to 20","q":"14 − 6 = ?","choices":["6","7","8","9"],"a":2,"math":true,"explain":"Count back from 14: 13, 12, 11, 10, 9, 8, 7, 6 → 8.","read":"What is 14 minus 6?"},{"id":"g12-m-03","band":"g12","subject":"math","skill":"Addition to 20","q":"9 + 4 = ?","choices":["11","12","13","14"],"a":2,"math":true,"explain":"9 + 1 = 10, and 10 + 3 = 13.","read":"What is 9 plus 4?"},{"id":"g12-m-04","band":"g12","subject":"math","skill":"Subtraction to 20","q":"16 − 9 = ?","choices":["6","7","8","9"],"a":1,"math":true,"explain":"Think: 9 + 7 = 16, so 16 − 9 = 7.","read":"What is 16 minus 9?"},{"id":"g12-m-05","band":"g12","subject":"math","skill":"3-number addition","q":"6 + 6 + 4 = ?","choices":["14","15","16","18"],"a":2,"math":true,"explain":"6 + 4 = 10, then 10 + 6 = 16.","read":"What is 6 plus 6 plus 4?"},{"id":"g12-m-06","band":"g12","subject":"math","skill":"Repeated addition","q":"5 + 5 + 5 = ?","choices":["10","15","20","25"],"a":1,"math":true,"explain":"Three groups of 5 make 15 — that is 3 × 5.","read":"What is 5 plus 5 plus 5?"},{"id":"g12-m-07","band":"g12","subject":"math","skill":"Place value (tens & ones)","q":"3 tens and 4 ones = ?","choices":["7","34","43","304"],"a":1,"math":true,"explain":"3 tens = 30. 30 + 4 = 34.","read":"What number is 3 tens and 4 ones?"},{"id":"g12-m-08","band":"g12","subject":"math","skill":"10 more","q":"What is 10 more than 47?","choices":["37","57","58","147"],"a":1,"math":true,"explain":"Adding 10 changes the tens digit: 4 tens + 1 ten = 5 tens → 57.","read":"What is 10 more than 47?"},{"id":"g12-m-09","band":"g12","subject":"math","skill":"Intro multiplication","q":"4 × 2 = ?","choices":["6","8","10","12"],"a":1,"math":true,"explain":"4 × 2 means 4 + 4, or 2 groups of 4 → 8.","read":"What is 4 times 2?"},{"id":"g12-m-10","band":"g12","subject":"math","skill":"Halving","q":"What is half of 12?","choices":["4","5","6","8"],"a":2,"math":true,"explain":"Share 12 into 2 equal groups: 6 and 6.","read":"What is half of 12?"},{"id":"g12-m-11","band":"g12","subject":"math","skill":"Addition to 100","q":"25 + 20 = ?","choices":["35","40","45","55"],"a":2,"math":true,"explain":"2 tens + 2 tens = 4 tens → 40, plus the 5 ones → 45.","read":"What is 25 plus 20?"},{"id":"g12-m-12","band":"g12","subject":"math","skill":"Subtraction tens","q":"60 − 30 = ?","choices":["20","30","40","90"],"a":1,"math":true,"explain":"6 tens − 3 tens = 3 tens → 30.","read":"What is 60 minus 30?"},{"id":"g12-m-13","band":"g12","subject":"math","skill":"Comparing numbers","q":"Which number is greater: 48 or 84?","choices":["48","84","They are equal","Cannot tell"],"a":1,"math":true,"explain":"Compare the tens first: 8 tens is more than 4 tens, so 84 is greater.","read":"Which number is greater: 48 or 84?"},{"id":"g12-m-14","band":"g12","subject":"math","skill":"Money (quarters)","q":"How many cents are in 2 quarters?","choices":["25","50","75","100"],"a":1,"math":true,"explain":"One quarter is 25 cents. 25 + 25 = 50 cents.","read":"How many cents are in 2 quarters?"},{"id":"g12-e-01","band":"g12","subject":"ela","skill":"Nouns","q":"Which word is a noun? \"The dog runs fast.\"","choices":["runs","dog","fast","the"],"a":1,"explain":"A noun names a person, place, or thing. \"Dog\" is the thing."},{"id":"g12-e-02","band":"g12","subject":"ela","skill":"Rhyming words","q":"Which word rhymes with \"cat\"?","choices":["hat","sun","dog","pen"],"a":0,"explain":"\"Cat\" and \"hat\" end with the same -at sound."},{"id":"g12-e-03","band":"g12","subject":"ela","skill":"Plural nouns","q":"One fox, two ___","choices":["foxs","foxes","foxies","fox"],"a":1,"explain":"Words ending in -x add -es to make the plural: two foxes."},{"id":"g12-e-04","band":"g12","subject":"ela","skill":"Complete sentences","q":"Which one is a complete sentence?","choices":["The sun is hot.","Running very fast","In the park","Blue and big"],"a":0,"explain":"A complete sentence has a subject and a verb: \"The sun is hot.\""},{"id":"g12-e-05","band":"g12","subject":"ela","skill":"Opposites","q":"What is the opposite of \"happy\"?","choices":["glad","sad","tired","loud"],"a":1,"explain":"Happy and sad are opposites."},{"id":"g12-e-06","band":"g12","subject":"ela","skill":"Verbs","q":"Which word is a verb? \"Birds sing in the morning.\"","choices":["Birds","sing","morning","the"],"a":1,"explain":"A verb is an action word. \"Sing\" is what the birds do."},{"id":"g12-e-07","band":"g12","subject":"ela","skill":"Long vowel sounds","q":"Which word has the long \"a\" sound?","choices":["cake","cat","cap","can"],"a":0,"explain":"\"Cake\" has the long a sound — say the letter name A."},{"id":"g12-e-08","band":"g12","subject":"ela","skill":"Prefixes","q":"What does the prefix \"un-\" mean in \"unhappy\"?","choices":["very","not","again","before"],"a":1,"explain":"\"Un-\" means not. Unhappy means not happy."},{"id":"g12-e-09","band":"g12","subject":"ela","skill":"End punctuation","q":"Which punctuation mark ends a question?","choices":[".","!","?",","],"a":2,"explain":"A question mark (?) goes at the end of a question."},{"id":"g12-s-01","band":"g12","subject":"science","skill":"Animals","q":"Which of these animals is a mammal?","choices":["frog","dog","fish","snake"],"a":1,"explain":"Mammals have fur or hair and feed their babies milk. Dogs are mammals."},{"id":"g12-s-02","band":"g12","subject":"science","skill":"Plants","q":"What do plants need to make their own food?","choices":["sunlight","darkness","sand","wind"],"a":0,"explain":"Plants use sunlight, water, and air to make food."},{"id":"g12-s-03","band":"g12","subject":"science","skill":"States of matter","q":"What is water called when it freezes?","choices":["ice","steam","rain","fog"],"a":0,"explain":"When water freezes, it turns into solid ice."},{"id":"g12-s-04","band":"g12","subject":"science","skill":"Five senses","q":"Which body part do you use to smell?","choices":["ears","nose","hands","eyes"],"a":1,"explain":"Your nose is the body part for the sense of smell."},{"id":"g12-s-05","band":"g12","subject":"science","skill":"Insects","q":"How many legs does an insect have?","choices":["4","6","8","10"],"a":1,"explain":"Insects like ants and bees always have six legs."},{"id":"g12-s-06","band":"g12","subject":"science","skill":"Space","q":"What is the closest star to Earth?","choices":["the Moon","the Sun","Mars","Polaris"],"a":1,"explain":"The Sun is a star, and it is the closest star to Earth."},{"id":"g12-s-07","band":"g12","subject":"science","skill":"Life cycles","q":"What is a baby frog called?","choices":["tadpole","cub","kitten","chick"],"a":0,"explain":"Frogs start life as tadpoles that live in water."},{"id":"g12-f-01","band":"g12","subject":"fun","skill":"Calendar","q":"How many days are in a week?","choices":["5","6","7","8"],"a":2,"explain":"A week has 7 days, from Sunday to Saturday."},{"id":"g12-f-02","band":"g12","subject":"fun","skill":"Colors","q":"What color do you get when you mix blue and yellow?","choices":["green","purple","orange","pink"],"a":0,"explain":"Blue and yellow paint mix to make green."},{"id":"g12-f-03","band":"g12","subject":"fun","skill":"Rainbow","q":"How many colors are in a rainbow?","choices":["3","5","7","10"],"a":2,"explain":"A rainbow shows 7 colors: red, orange, yellow, green, blue, indigo, violet."},{"id":"g12-f-04","band":"g12","subject":"fun","skill":"Months","q":"Which month comes right after March?","choices":["February","April","May","June"],"a":1,"explain":"The months go March, April, May…"},{"id":"g12-f-05","band":"g12","subject":"fun","skill":"Continents","q":"How many continents are there on Earth?","choices":["5","6","7","8"],"a":2,"explain":"There are 7 continents: Africa, Antarctica, Asia, Australia, Europe, North America, South America."},{"id":"g12-f-06","band":"g12","subject":"fun","skill":"Shapes","q":"Which shape has exactly 3 sides?","choices":["circle","triangle","square","hexagon"],"a":1,"explain":"A triangle has 3 sides and 3 corners."},{"id":"g35-m-01","band":"g35","subject":"math","skill":"Multiplication facts","q":"6 × 7 = ?","choices":["36","40","42","48"],"a":2,"math":true,"explain":"6 × 7 = 6 × 5 + 6 × 2 = 30 + 12 = 42.","read":"What is 6 times 7?"},{"id":"g35-m-02","band":"g35","subject":"math","skill":"Division facts","q":"144 ÷ 12 = ?","choices":["10","11","12","14"],"a":2,"math":true,"explain":"12 × 12 = 144, so 144 ÷ 12 = 12.","read":"What is 144 divided by 12?"},{"id":"g35-m-03","band":"g35","subject":"math","skill":"Adding fractions","q":"3/4 + 1/4 = ?","choices":["1","4/8","3/8","1/2"],"a":0,"math":true,"explain":"The denominators match, so add the tops: 3 + 1 = 4. 4/4 = 1.","read":"What is three fourths plus one fourth?"},{"id":"g35-m-04","band":"g35","subject":"math","skill":"Decimals & fractions","q":"Which fraction is equal to 0.5?","choices":["1/5","1/2","5/1","1/4"],"a":1,"math":true,"explain":"0.5 means 5 tenths, which simplifies to 1/2.","read":"Which fraction is equal to zero point five?"},{"id":"g35-m-05","band":"g35","subject":"math","skill":"Fraction of a number","q":"What is 2/3 of 18?","choices":["6","9","12","15"],"a":2,"math":true,"explain":"18 ÷ 3 = 6, then 6 × 2 = 12.","read":"What is two thirds of 18?"},{"id":"g35-m-06","band":"g35","subject":"math","skill":"Area","q":"A rectangle is 8 cm long and 5 cm wide. What is its area?","choices":["13 cm²","26 cm²","40 cm²","45 cm²"],"a":2,"math":true,"explain":"Area of a rectangle = length × width = 8 × 5 = 40 cm².","read":"A rectangle is 8 centimeters long and 5 centimeters wide. What is its area?"},{"id":"g35-m-07","band":"g35","subject":"math","skill":"Division facts","q":"45 ÷ 5 = ?","choices":["7","8","9","10"],"a":2,"math":true,"explain":"5 × 9 = 45, so 45 ÷ 5 = 9.","read":"What is 45 divided by 5?"},{"id":"g35-m-08","band":"g35","subject":"math","skill":"Decimals","q":"0.25 + 0.5 = ?","choices":["0.30","0.55","0.75","0.80"],"a":2,"math":true,"explain":"Line up the decimals: 0.25 + 0.50 = 0.75.","read":"What is zero point two five plus zero point five?"},{"id":"g35-m-09","band":"g35","subject":"math","skill":"Rounding","q":"What is 3,482 rounded to the nearest hundred?","choices":["3,400","3,480","3,500","4,000"],"a":2,"math":true,"explain":"The tens digit is 8, so round the hundreds digit up: 3,500.","read":"What is 3,482 rounded to the nearest hundred?"},{"id":"g35-m-10","band":"g35","subject":"math","skill":"Order of operations","q":"9 × 8 − 10 = ?","choices":["54","62","70","72"],"a":1,"math":true,"explain":"Multiply first: 9 × 8 = 72, then 72 − 10 = 62.","read":"What is 9 times 8 minus 10?"},{"id":"g35-m-11","band":"g35","subject":"math","skill":"Equivalent fractions","q":"Which fraction is equivalent to 2/3?","choices":["4/6","3/4","2/6","5/6"],"a":0,"math":true,"explain":"Multiply top and bottom by 2: 2/3 = 4/6.","read":"Which fraction is equivalent to two thirds?"},{"id":"g35-m-12","band":"g35","subject":"math","skill":"Perimeter","q":"A square has sides of 7 cm. What is its perimeter?","choices":["14 cm","21 cm","28 cm","49 cm"],"a":2,"math":true,"explain":"A square has 4 equal sides: 7 × 4 = 28 cm.","read":"A square has sides of 7 centimeters. What is its perimeter?"},{"id":"g35-m-13","band":"g35","subject":"math","skill":"Adding fractions","q":"1/2 + 1/4 = ?","choices":["2/6","3/4","1/6","2/4"],"a":1,"math":true,"explain":"1/2 = 2/4, and 2/4 + 1/4 = 3/4.","read":"What is one half plus one fourth?"},{"id":"g35-m-14","band":"g35","subject":"math","skill":"Multiplication","q":"25 × 4 = ?","choices":["80","90","100","125"],"a":2,"math":true,"explain":"25 × 4 = 100 — four quarters make a whole.","read":"What is 25 times 4?"},{"id":"g35-e-01","band":"g35","subject":"ela","skill":"Main idea","q":"Bees visit flowers. They collect nectar. They carry pollen from flower to flower. What is the main idea?","choices":["Bees are afraid of flowers.","Bees help flowers make seeds.","Bees sleep all day.","Bees only eat honey."],"a":1,"explain":"All three sentences are about bees moving pollen, which helps flowers make seeds."},{"id":"g35-e-02","band":"g35","subject":"ela","skill":"Adjectives","q":"Which word is an adjective? \"The tiny turtle hid.\"","choices":["tiny","turtle","hid","The"],"a":0,"explain":"An adjective describes a noun. \"Tiny\" describes the turtle."},{"id":"g35-e-03","band":"g35","subject":"ela","skill":"Synonyms","q":"Which word is a synonym for \"quick\"?","choices":["slow","fast","quiet","loud"],"a":1,"explain":"Synonyms are words with the same meaning. Quick and fast mean the same."},{"id":"g35-e-04","band":"g35","subject":"ela","skill":"Antonyms","q":"What is an antonym for \"ancient\"?","choices":["old","modern","big","heavy"],"a":1,"explain":"An antonym means the opposite. Ancient means very old, so the opposite is modern."},{"id":"g35-e-05","band":"g35","subject":"ela","skill":"Prefixes","q":"What does the prefix \"re-\" mean in \"rewrite\"?","choices":["again","not","before","under"],"a":0,"explain":"\"Re-\" means again. To rewrite is to write it again."},{"id":"g35-e-06","band":"g35","subject":"ela","skill":"Conjunctions","q":"Which word is a conjunction? \"I wanted to play, but it rained.\"","choices":["wanted","play","but","rained"],"a":2,"explain":"A conjunction joins ideas. \"But\" joins the two parts of the sentence."},{"id":"g35-e-07","band":"g35","subject":"ela","skill":"Spelling & apostrophes","q":"Which sentence is written correctly?","choices":["I can't wait to go!","I cant wait to go!","I cant' wait to go!","I ca’nt wait to go!"],"a":0,"explain":"\"Can't\" puts the apostrophe where the letter \"o\" was taken out of \"cannot\"."},{"id":"g35-e-08","band":"g35","subject":"ela","skill":"Suffixes","q":"What does the suffix \"-ful\" mean in \"careful\"?","choices":["without care","full of care","before care","one who cares"],"a":1,"explain":"\"-Ful\" means full of. Careful means full of care."},{"id":"g35-e-09","band":"g35","subject":"ela","skill":"Cause & effect","q":"The sidewalk was icy, so Mia walked slowly. Why did Mia walk slowly?","choices":["She was sleepy.","The sidewalk was icy.","She was late.","She lost her shoe."],"a":1,"explain":"The word \"so\" shows the effect: Mia walked slowly because the sidewalk was icy."},{"id":"g35-s-01","band":"g35","subject":"science","skill":"Planets","q":"Which planet is closest to the Sun?","choices":["Venus","Mercury","Earth","Mars"],"a":1,"explain":"Mercury is the first planet from the Sun."},{"id":"g35-s-02","band":"g35","subject":"science","skill":"Forces","q":"What force pulls objects toward Earth?","choices":["magnetism","gravity","friction","electricity"],"a":1,"explain":"Gravity is the force that pulls objects toward the center of Earth."},{"id":"g35-s-03","band":"g35","subject":"science","skill":"Chemistry basics","q":"What is the chemical formula for water?","choices":["CO₂","H₂O","O₂","NaCl"],"a":1,"explain":"Water is made of 2 hydrogen atoms and 1 oxygen atom: H₂O."},{"id":"g35-s-04","band":"g35","subject":"science","skill":"Plant parts","q":"Which part of a plant takes in water from the soil?","choices":["roots","leaves","flower","stem"],"a":0,"explain":"Roots soak up water and nutrients from the soil."},{"id":"g35-s-05","band":"g35","subject":"science","skill":"Energy sources","q":"Which of these is a renewable energy source?","choices":["coal","oil","solar power","natural gas"],"a":2,"explain":"Sunlight is renewable — it does not run out like coal or oil."},{"id":"g35-s-06","band":"g35","subject":"science","skill":"Photosynthesis","q":"What is the process called when plants make their own food?","choices":["erosion","photosynthesis","evaporation","digestion"],"a":1,"explain":"Plants use sunlight, water, and carbon dioxide in photosynthesis."},{"id":"g35-s-07","band":"g35","subject":"science","skill":"States of matter","q":"Which state of matter has a definite shape and a definite volume?","choices":["solid","liquid","gas","steam"],"a":0,"explain":"A solid keeps its own shape and volume."},{"id":"g35-f-01","band":"g35","subject":"fun","skill":"US history","q":"Who wrote the Declaration of Independence?","choices":["George Washington","Thomas Jefferson","Abraham Lincoln","Benjamin Franklin"],"a":1,"explain":"Thomas Jefferson wrote the Declaration of Independence in 1776."},{"id":"g35-f-02","band":"g35","subject":"fun","skill":"US geography","q":"How many states are in the United States?","choices":["48","49","50","52"],"a":2,"explain":"There are 50 states in the United States."},{"id":"g35-f-03","band":"g35","subject":"fun","skill":"Oceans","q":"What is the largest ocean on Earth?","choices":["Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean"],"a":3,"explain":"The Pacific Ocean is the largest and deepest ocean."},{"id":"g35-f-04","band":"g35","subject":"fun","skill":"Time","q":"How many minutes are in one hour?","choices":["30","45","60","100"],"a":2,"explain":"One hour has 60 minutes."},{"id":"g35-f-05","band":"g35","subject":"fun","skill":"US capital","q":"What is the capital of the United States?","choices":["New York City","Washington, D.C.","Los Angeles","Chicago"],"a":1,"explain":"Washington, D.C. is the capital of the United States."},{"id":"g35-f-06","band":"g35","subject":"fun","skill":"US states","q":"Which is the largest US state by area?","choices":["Texas","California","Alaska","Montana"],"a":2,"explain":"Alaska is the largest US state by area."}];
+const QUESTION_BANK = [{"id":"g12-m-01","band":"g12","subject":"math","skill":"Addition to 20","q":"7 + 8 = ?","choices":["13","14","15","16"],"a":2,"math":true,"explain":"Make 10 first: 7 + 3 = 10, then 10 + 5 = 15.","read":"What is 7 plus 8?"},{"id":"g12-m-02","band":"g12","subject":"math","skill":"Subtraction to 20","q":"14 − 6 = ?","choices":["6","7","8","9"],"a":2,"math":true,"explain":"Count back from 14: 13, 12, 11, 10, 9, 8, 7, 6 → 8.","read":"What is 14 minus 6?"},{"id":"g12-m-03","band":"g12","subject":"math","skill":"Addition to 20","q":"9 + 4 = ?","choices":["11","12","13","14"],"a":2,"math":true,"explain":"9 + 1 = 10, and 10 + 3 = 13.","read":"What is 9 plus 4?"},{"id":"g12-m-04","band":"g12","subject":"math","skill":"Subtraction to 20","q":"16 − 9 = ?","choices":["6","7","8","9"],"a":1,"math":true,"explain":"Think: 9 + 7 = 16, so 16 − 9 = 7.","read":"What is 16 minus 9?"},{"id":"g12-m-05","band":"g12","subject":"math","skill":"3-number addition","q":"6 + 6 + 4 = ?","choices":["14","15","16","18"],"a":2,"math":true,"explain":"6 + 4 = 10, then 10 + 6 = 16.","read":"What is 6 plus 6 plus 4?"},{"id":"g12-m-06","band":"g12","subject":"math","skill":"Repeated addition","q":"5 + 5 + 5 = ?","choices":["10","15","20","25"],"a":1,"math":true,"explain":"Three groups of 5 make 15 — that is 3 × 5.","read":"What is 5 plus 5 plus 5?"},{"id":"g12-m-07","band":"g12","subject":"math","skill":"Place value (tens & ones)","q":"3 tens and 4 ones = ?","choices":["7","34","43","304"],"a":1,"math":true,"explain":"3 tens = 30. 30 + 4 = 34.","read":"What number is 3 tens and 4 ones?"},{"id":"g12-m-08","band":"g12","subject":"math","skill":"10 more","q":"What is 10 more than 47?","choices":["37","57","58","147"],"a":1,"math":true,"explain":"Adding 10 changes the tens digit: 4 tens + 1 ten = 5 tens → 57.","read":"What is 10 more than 47?"},{"id":"g12-m-09","band":"g12","subject":"math","skill":"Intro multiplication","q":"4 × 2 = ?","choices":["6","8","10","12"],"a":1,"math":true,"explain":"4 × 2 means 4 + 4, or 2 groups of 4 → 8.","read":"What is 4 times 2?"},{"id":"g12-m-10","band":"g12","subject":"math","skill":"Halving","q":"What is half of 12?","choices":["4","5","6","8"],"a":2,"math":true,"explain":"Share 12 into 2 equal groups: 6 and 6.","read":"What is half of 12?"},{"id":"g12-m-11","band":"g12","subject":"math","skill":"Addition to 100","q":"25 + 20 = ?","choices":["35","40","45","55"],"a":2,"math":true,"explain":"2 tens + 2 tens = 4 tens → 40, plus the 5 ones → 45.","read":"What is 25 plus 20?"},{"id":"g12-m-12","band":"g12","subject":"math","skill":"Subtraction tens","q":"60 − 30 = ?","choices":["20","30","40","90"],"a":1,"math":true,"explain":"6 tens − 3 tens = 3 tens → 30.","read":"What is 60 minus 30?"},{"id":"g12-m-13","band":"g12","subject":"math","skill":"Comparing numbers","q":"Which number is greater: 48 or 84?","choices":["48","84","They are equal","Cannot tell"],"a":1,"math":true,"explain":"Compare the tens first: 8 tens is more than 4 tens, so 84 is greater.","read":"Which number is greater: 48 or 84?"},{"id":"g12-m-14","band":"g12","subject":"math","skill":"Money (quarters)","q":"How many cents are in 2 quarters?","choices":["25","50","75","100"],"a":1,"math":true,"explain":"One quarter is 25 cents. 25 + 25 = 50 cents.","read":"How many cents are in 2 quarters?"},{"id":"g12-e-01","band":"g12","subject":"ela","skill":"Nouns","q":"Which word is a noun? \"The dog runs fast.\"","choices":["runs","dog","fast","the"],"a":1,"explain":"A noun names a person, place, or thing. \"Dog\" is the thing."},{"id":"g12-e-02","band":"g12","subject":"ela","skill":"Rhyming words","q":"Which word rhymes with \"cat\"?","choices":["hat","sun","dog","pen"],"a":0,"explain":"\"Cat\" and \"hat\" end with the same -at sound."},{"id":"g12-e-03","band":"g12","subject":"ela","skill":"Plural nouns","q":"One fox, two ___","choices":["foxs","foxes","foxies","fox"],"a":1,"explain":"Words ending in -x add -es to make the plural: two foxes."},{"id":"g12-e-04","band":"g12","subject":"ela","skill":"Complete sentences","q":"Which one is a complete sentence?","choices":["The sun is hot.","Running very fast","In the park","Blue and big"],"a":0,"explain":"A complete sentence has a subject and a verb: \"The sun is hot.\""},{"id":"g12-e-05","band":"g12","subject":"ela","skill":"Opposites","q":"What is the opposite of \"happy\"?","choices":["glad","sad","tired","loud"],"a":1,"explain":"Happy and sad are opposites."},{"id":"g12-e-06","band":"g12","subject":"ela","skill":"Verbs","q":"Which word is a verb? \"Birds sing in the morning.\"","choices":["Birds","sing","morning","the"],"a":1,"explain":"A verb is an action word. \"Sing\" is what the birds do."},{"id":"g12-e-07","band":"g12","subject":"ela","skill":"Long vowel sounds","q":"Which word has the long \"a\" sound?","choices":["cake","cat","cap","can"],"a":0,"explain":"\"Cake\" has the long a sound — say the letter name A."},{"id":"g12-e-08","band":"g12","subject":"ela","skill":"Prefixes","q":"What does the prefix \"un-\" mean in \"unhappy\"?","choices":["very","not","again","before"],"a":1,"explain":"\"Un-\" means not. Unhappy means not happy."},{"id":"g12-e-09","band":"g12","subject":"ela","skill":"End punctuation","q":"Which punctuation mark ends a question?","choices":[".","!","?",","],"a":2,"explain":"A question mark (?) goes at the end of a question."},{"id":"g12-s-01","band":"g12","subject":"science","skill":"Animals","q":"Which of these animals is a mammal?","choices":["frog","dog","fish","snake"],"a":1,"explain":"Mammals have fur or hair and feed their babies milk. Dogs are mammals."},{"id":"g12-s-02","band":"g12","subject":"science","skill":"Plants","q":"What do plants need to make their own food?","choices":["sunlight","darkness","sand","wind"],"a":0,"explain":"Plants use sunlight, water, and air to make food."},{"id":"g12-s-03","band":"g12","subject":"science","skill":"States of matter","q":"What is water called when it freezes?","choices":["ice","steam","rain","fog"],"a":0,"explain":"When water freezes, it turns into solid ice."},{"id":"g12-s-04","band":"g12","subject":"science","skill":"Five senses","q":"Which body part do you use to smell?","choices":["ears","nose","hands","eyes"],"a":1,"explain":"Your nose is the body part for the sense of smell."},{"id":"g12-s-05","band":"g12","subject":"science","skill":"Insects","q":"How many legs does an insect have?","choices":["4","6","8","10"],"a":1,"explain":"Insects like ants and bees always have six legs."},{"id":"g12-s-06","band":"g12","subject":"science","skill":"Space","q":"What is the closest star to Earth?","choices":["the Moon","the Sun","Mars","Polaris"],"a":1,"explain":"The Sun is a star, and it is the closest star to Earth."},{"id":"g12-s-07","band":"g12","subject":"science","skill":"Life cycles","q":"What is a baby frog called?","choices":["tadpole","cub","kitten","chick"],"a":0,"explain":"Frogs start life as tadpoles that live in water."},{"id":"g12-f-01","band":"g12","subject":"fun","skill":"Calendar","q":"How many days are in a week?","choices":["5","6","7","8"],"a":2,"explain":"A week has 7 days, from Sunday to Saturday."},{"id":"g12-f-02","band":"g12","subject":"fun","skill":"Colors","q":"What color do you get when you mix blue and yellow?","choices":["green","purple","orange","pink"],"a":0,"explain":"Blue and yellow paint mix to make green."},{"id":"g12-f-03","band":"g12","subject":"fun","skill":"Rainbow","q":"How many colors are in a rainbow?","choices":["3","5","7","10"],"a":2,"explain":"A rainbow shows 7 colors: red, orange, yellow, green, blue, indigo, violet."},{"id":"g12-f-04","band":"g12","subject":"fun","skill":"Months","q":"Which month comes right after March?","choices":["February","April","May","June"],"a":1,"explain":"The months go March, April, May…"},{"id":"g12-f-05","band":"g12","subject":"fun","skill":"Continents","q":"How many continents are there on Earth?","choices":["5","6","7","8"],"a":2,"explain":"There are 7 continents: Africa, Antarctica, Asia, Australia, Europe, North America, South America."},{"id":"g12-f-06","band":"g12","subject":"fun","skill":"Shapes","q":"Which shape has exactly 3 sides?","choices":["circle","triangle","square","hexagon"],"a":1,"explain":"A triangle has 3 sides and 3 corners."},{"id":"g35-m-01","band":"g35","subject":"math","skill":"Multiplication facts","q":"6 × 7 = ?","choices":["36","40","42","48"],"a":2,"math":true,"explain":"6 × 7 = 6 × 5 + 6 × 2 = 30 + 12 = 42.","read":"What is 6 times 7?"},{"id":"g35-m-02","band":"g35","subject":"math","skill":"Division facts","q":"144 ÷ 12 = ?","choices":["10","11","12","14"],"a":2,"math":true,"explain":"12 × 12 = 144, so 144 ÷ 12 = 12.","read":"What is 144 divided by 12?"},{"id":"g35-m-03","band":"g35","subject":"math","skill":"Adding fractions","q":"3/4 + 1/4 = ?","choices":["1","4/8","3/8","1/2"],"a":0,"math":true,"explain":"The denominators match, so add the tops: 3 + 1 = 4. 4/4 = 1.","read":"What is three fourths plus one fourth?"},{"id":"g35-m-04","band":"g35","subject":"math","skill":"Decimals & fractions","q":"Which fraction is equal to 0.5?","choices":["1/5","1/2","5/1","1/4"],"a":1,"math":true,"explain":"0.5 means 5 tenths, which simplifies to 1/2.","read":"Which fraction is equal to zero point five?"},{"id":"g35-m-05","band":"g35","subject":"math","skill":"Fraction of a number","q":"What is 2/3 of 18?","choices":["6","9","12","15"],"a":2,"math":true,"explain":"18 ÷ 3 = 6, then 6 × 2 = 12.","read":"What is two thirds of 18?"},{"id":"g35-m-06","band":"g35","subject":"math","skill":"Area","q":"A rectangle is 8 inches long and 5 inches wide. What is its area?","choices":["13 sq in","26 sq in","40 sq in","45 sq in"],"a":2,"math":true,"explain":"Area of a rectangle = length × width = 8 × 5 = 40 sq in.","read":"A rectangle is 8 inches long and 5 inches wide. What is its area?"},{"id":"g35-m-07","band":"g35","subject":"math","skill":"Division facts","q":"45 ÷ 5 = ?","choices":["7","8","9","10"],"a":2,"math":true,"explain":"5 × 9 = 45, so 45 ÷ 5 = 9.","read":"What is 45 divided by 5?"},{"id":"g35-m-08","band":"g35","subject":"math","skill":"Decimals","q":"0.25 + 0.5 = ?","choices":["0.30","0.55","0.75","0.80"],"a":2,"math":true,"explain":"Line up the decimals: 0.25 + 0.50 = 0.75.","read":"What is zero point two five plus zero point five?"},{"id":"g35-m-09","band":"g35","subject":"math","skill":"Rounding","q":"What is 3,482 rounded to the nearest hundred?","choices":["3,400","3,480","3,500","4,000"],"a":2,"math":true,"explain":"The tens digit is 8, so round the hundreds digit up: 3,500.","read":"What is 3,482 rounded to the nearest hundred?"},{"id":"g35-m-10","band":"g35","subject":"math","skill":"Order of operations","q":"9 × 8 − 10 = ?","choices":["54","62","70","72"],"a":1,"math":true,"explain":"Multiply first: 9 × 8 = 72, then 72 − 10 = 62.","read":"What is 9 times 8 minus 10?"},{"id":"g35-m-11","band":"g35","subject":"math","skill":"Equivalent fractions","q":"Which fraction is equivalent to 2/3?","choices":["4/6","3/4","2/6","5/6"],"a":0,"math":true,"explain":"Multiply top and bottom by 2: 2/3 = 4/6.","read":"Which fraction is equivalent to two thirds?"},{"id":"g35-m-12","band":"g35","subject":"math","skill":"Perimeter","q":"A square has sides of 7 feet. What is its perimeter?","choices":["14 ft","21 ft","28 ft","49 ft"],"a":2,"math":true,"explain":"A square has 4 equal sides: 7 × 4 = 28 ft.","read":"A square has sides of 7 feet. What is its perimeter?"},{"id":"g35-m-13","band":"g35","subject":"math","skill":"Adding fractions","q":"1/2 + 1/4 = ?","choices":["2/6","3/4","1/6","2/4"],"a":1,"math":true,"explain":"1/2 = 2/4, and 2/4 + 1/4 = 3/4.","read":"What is one half plus one fourth?"},{"id":"g35-m-14","band":"g35","subject":"math","skill":"Multiplication","q":"25 × 4 = ?","choices":["80","90","100","125"],"a":2,"math":true,"explain":"25 × 4 = 100 — four quarters make a whole.","read":"What is 25 times 4?"},{"id":"g35-e-01","band":"g35","subject":"ela","skill":"Main idea","q":"Bees visit flowers. They collect nectar. They carry pollen from flower to flower. What is the main idea?","choices":["Bees are afraid of flowers.","Bees help flowers make seeds.","Bees sleep all day.","Bees only eat honey."],"a":1,"explain":"All three sentences are about bees moving pollen, which helps flowers make seeds."},{"id":"g35-e-02","band":"g35","subject":"ela","skill":"Adjectives","q":"Which word is an adjective? \"The tiny turtle hid.\"","choices":["tiny","turtle","hid","The"],"a":0,"explain":"An adjective describes a noun. \"Tiny\" describes the turtle."},{"id":"g35-e-03","band":"g35","subject":"ela","skill":"Synonyms","q":"Which word is a synonym for \"quick\"?","choices":["slow","fast","quiet","loud"],"a":1,"explain":"Synonyms are words with the same meaning. Quick and fast mean the same."},{"id":"g35-e-04","band":"g35","subject":"ela","skill":"Antonyms","q":"What is an antonym for \"ancient\"?","choices":["old","modern","big","heavy"],"a":1,"explain":"An antonym means the opposite. Ancient means very old, so the opposite is modern."},{"id":"g35-e-05","band":"g35","subject":"ela","skill":"Prefixes","q":"What does the prefix \"re-\" mean in \"rewrite\"?","choices":["again","not","before","under"],"a":0,"explain":"\"Re-\" means again. To rewrite is to write it again."},{"id":"g35-e-06","band":"g35","subject":"ela","skill":"Conjunctions","q":"Which word is a conjunction? \"I wanted to play, but it rained.\"","choices":["wanted","play","but","rained"],"a":2,"explain":"A conjunction joins ideas. \"But\" joins the two parts of the sentence."},{"id":"g35-e-07","band":"g35","subject":"ela","skill":"Spelling & apostrophes","q":"Which sentence is written correctly?","choices":["I can't wait to go!","I cant wait to go!","I cant' wait to go!","I ca’nt wait to go!"],"a":0,"explain":"\"Can't\" puts the apostrophe where the letter \"o\" was taken out of \"cannot\"."},{"id":"g35-e-08","band":"g35","subject":"ela","skill":"Suffixes","q":"What does the suffix \"-ful\" mean in \"careful\"?","choices":["without care","full of care","before care","one who cares"],"a":1,"explain":"\"-Ful\" means full of. Careful means full of care."},{"id":"g35-e-09","band":"g35","subject":"ela","skill":"Cause & effect","q":"The sidewalk was icy, so Mia walked slowly. Why did Mia walk slowly?","choices":["She was sleepy.","The sidewalk was icy.","She was late.","She lost her shoe."],"a":1,"explain":"The word \"so\" shows the effect: Mia walked slowly because the sidewalk was icy."},{"id":"g35-s-01","band":"g35","subject":"science","skill":"Planets","q":"Which planet is closest to the Sun?","choices":["Venus","Mercury","Earth","Mars"],"a":1,"explain":"Mercury is the first planet from the Sun."},{"id":"g35-s-02","band":"g35","subject":"science","skill":"Forces","q":"What force pulls objects toward Earth?","choices":["magnetism","gravity","friction","electricity"],"a":1,"explain":"Gravity is the force that pulls objects toward the center of Earth."},{"id":"g35-s-03","band":"g35","subject":"science","skill":"Chemistry basics","q":"What is the chemical formula for water?","choices":["CO₂","H₂O","O₂","NaCl"],"a":1,"explain":"Water is made of 2 hydrogen atoms and 1 oxygen atom: H₂O."},{"id":"g35-s-04","band":"g35","subject":"science","skill":"Plant parts","q":"Which part of a plant takes in water from the soil?","choices":["roots","leaves","flower","stem"],"a":0,"explain":"Roots soak up water and nutrients from the soil."},{"id":"g35-s-05","band":"g35","subject":"science","skill":"Energy sources","q":"Which of these is a renewable energy source?","choices":["coal","oil","solar power","natural gas"],"a":2,"explain":"Sunlight is renewable — it does not run out like coal or oil."},{"id":"g35-s-06","band":"g35","subject":"science","skill":"Photosynthesis","q":"What is the process called when plants make their own food?","choices":["erosion","photosynthesis","evaporation","digestion"],"a":1,"explain":"Plants use sunlight, water, and carbon dioxide in photosynthesis."},{"id":"g35-s-07","band":"g35","subject":"science","skill":"States of matter","q":"Which state of matter has a definite shape and a definite volume?","choices":["solid","liquid","gas","steam"],"a":0,"explain":"A solid keeps its own shape and volume."},{"id":"g35-f-01","band":"g35","subject":"fun","skill":"US history","q":"Who wrote the Declaration of Independence?","choices":["George Washington","Thomas Jefferson","Abraham Lincoln","Benjamin Franklin"],"a":1,"explain":"Thomas Jefferson wrote the Declaration of Independence in 1776."},{"id":"g35-f-02","band":"g35","subject":"fun","skill":"US geography","q":"How many states are in the United States?","choices":["48","49","50","52"],"a":2,"explain":"There are 50 states in the United States."},{"id":"g35-f-03","band":"g35","subject":"fun","skill":"Oceans","q":"What is the largest ocean on Earth?","choices":["Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean"],"a":3,"explain":"The Pacific Ocean is the largest and deepest ocean."},{"id":"g35-f-04","band":"g35","subject":"fun","skill":"Time","q":"How many minutes are in one hour?","choices":["30","45","60","100"],"a":2,"explain":"One hour has 60 minutes."},{"id":"g35-f-05","band":"g35","subject":"fun","skill":"US capital","q":"What is the capital of the United States?","choices":["New York City","Washington, D.C.","Los Angeles","Chicago"],"a":1,"explain":"Washington, D.C. is the capital of the United States."},{"id":"g35-f-06","band":"g35","subject":"fun","skill":"US states","q":"Which is the largest US state by area?","choices":["Texas","California","Alaska","Montana"],"a":2,"explain":"Alaska is the largest US state by area."}];
 const FLASHCARDS = [{"id":"fc-sw-01","cat":"sight","band":"g12","front":"the","back":"The dog runs fast."},{"id":"fc-sw-02","cat":"sight","band":"g12","front":"said","back":"Mom said, \"Good job!\""},{"id":"fc-sw-03","cat":"sight","band":"g12","front":"come","back":"Come and play!"},{"id":"fc-sw-04","cat":"sight","band":"g12","front":"where","back":"Where is my hat?"},{"id":"fc-sw-05","cat":"sight","band":"g12","front":"little","back":"A little bug crawled by."},{"id":"fc-sw-06","cat":"sight","band":"g12","front":"play","back":"Let's play outside."},{"id":"fc-sw-07","cat":"sight","band":"g12","front":"look","back":"Look at the moon!"},{"id":"fc-sw-08","cat":"sight","band":"g12","front":"want","back":"I want some water."},{"id":"fc-sw-09","cat":"sight","band":"g35","front":"because","back":"I stayed inside because it rained."},{"id":"fc-sw-10","cat":"sight","band":"g35","front":"enough","back":"We have enough cookies for everyone."},{"id":"fc-sw-11","cat":"sight","band":"g35","front":"thought","back":"I thought it was Tuesday."},{"id":"fc-sw-12","cat":"sight","band":"g35","front":"through","back":"The train went through the tunnel."},{"id":"fc-sw-13","cat":"sight","band":"both","front":"friend","back":"My friend helps me."},{"id":"fc-sw-14","cat":"sight","band":"both","front":"water","back":"Drink some water."},{"id":"fc-sw-15","cat":"sight","band":"both","front":"again","back":"Try again!"},{"id":"fc-sw-16","cat":"sight","band":"both","front":"happy","back":"I feel happy today."},{"id":"fc-mf-01","cat":"math","band":"g12","front":"5 + 5 = ?","back":"10"},{"id":"fc-mf-02","cat":"math","band":"g12","front":"10 − 3 = ?","back":"7"},{"id":"fc-mf-03","cat":"math","band":"g12","front":"2 × 5 = ?","back":"10"},{"id":"fc-mf-04","cat":"math","band":"g12","front":"8 + 7 = ?","back":"15"},{"id":"fc-mf-05","cat":"math","band":"g12","front":"Double 6 = ?","back":"12"},{"id":"fc-mf-06","cat":"math","band":"g12","front":"10 more than 30 = ?","back":"40"},{"id":"fc-mf-07","cat":"math","band":"g12","front":"Half of 10 = ?","back":"5"},{"id":"fc-mf-08","cat":"math","band":"g12","front":"9 + 9 = ?","back":"18"},{"id":"fc-mf-09","cat":"math","band":"g35","front":"6 × 8 = ?","back":"48"},{"id":"fc-mf-10","cat":"math","band":"g35","front":"72 ÷ 9 = ?","back":"8"},{"id":"fc-mf-11","cat":"math","band":"g35","front":"1/2 + 1/4 = ?","back":"3/4"},{"id":"fc-mf-12","cat":"math","band":"g35","front":"Write 0.5 as a fraction.","back":"1/2"},{"id":"fc-mf-13","cat":"math","band":"g35","front":"7 × 7 = ?","back":"49"},{"id":"fc-mf-14","cat":"math","band":"g35","front":"100 − 37 = ?","back":"63"},{"id":"fc-mf-15","cat":"math","band":"g35","front":"Round 68 to the nearest ten.","back":"70"},{"id":"fc-mf-16","cat":"math","band":"g35","front":"3/4 of 12 = ?","back":"9"},{"id":"fc-sc-01","cat":"science","band":"g12","front":"What do plants need to grow?","back":"Sunlight and water"},{"id":"fc-sc-02","cat":"science","band":"g12","front":"What do butterflies start life as?","back":"Caterpillars"},{"id":"fc-sc-03","cat":"science","band":"g12","front":"Which season comes after winter?","back":"Spring"},{"id":"fc-sc-04","cat":"science","band":"g12","front":"What is frozen water called?","back":"Ice"},{"id":"fc-sc-05","cat":"science","band":"g12","front":"Which planet do we live on?","back":"Earth"},{"id":"fc-sc-06","cat":"science","band":"g35","front":"What is the center of an atom called?","back":"The nucleus"},{"id":"fc-sc-07","cat":"science","band":"g35","front":"What pulls objects toward Earth?","back":"Gravity"},{"id":"fc-sc-08","cat":"science","band":"g35","front":"What gas do plants take in from the air?","back":"Carbon dioxide"},{"id":"fc-sc-09","cat":"science","band":"g35","front":"What is the largest planet?","back":"Jupiter"},{"id":"fc-sc-10","cat":"science","band":"g35","front":"Which state of matter has no fixed shape or volume?","back":"Gas"},{"id":"fc-sc-11","cat":"science","band":"both","front":"How many legs does an insect have?","back":"Six"},{"id":"fc-sc-12","cat":"science","band":"both","front":"What is the closest star to Earth?","back":"The Sun"},{"id":"fc-fu-01","cat":"fun","band":"g12","front":"How many days are in a week?","back":"7"},{"id":"fc-fu-02","cat":"fun","band":"g12","front":"Which month comes after March?","back":"April"},{"id":"fc-fu-03","cat":"fun","band":"g12","front":"What color is a stop sign?","back":"Red"},{"id":"fc-fu-04","cat":"fun","band":"g35","front":"How many states are in the USA?","back":"50"},{"id":"fc-fu-05","cat":"fun","band":"g35","front":"What is the capital of the USA?","back":"Washington, D.C."},{"id":"fc-fu-06","cat":"fun","band":"g35","front":"What is the largest ocean on Earth?","back":"The Pacific Ocean"},{"id":"fc-fu-07","cat":"fun","band":"both","front":"How many continents are there?","back":"7"},{"id":"fc-fu-08","cat":"fun","band":"both","front":"How many sides does a hexagon have?","back":"6"}];
 /* ============================================================
    LOCALE_CONFIG — every user-facing string, currency label, band
@@ -689,7 +722,7 @@ const LOCALE_CONFIG = {
       soundOn: 'Sound on', soundOff: 'Sound off',
       questTitle: "Today's Quest", questPractice: 'Practice',
       questCta: "Today's Quest · 10 Qs", questCtaDone: 'Quest Complete! ✓',
-      chanceCard: 'Mom / Dad Chance', flashCard: '1-Min Flashcards', flashSub: 'Beat the clock!',
+      chanceCard: 'Ask a Grown-Up', flashCard: '1-Min Flashcards', flashSub: 'Beat the clock!',
       streakAria: '{n}-day streak', petLv: 'Lv {n} · {a}/{b} XP', petAria: 'Pet — tap me',
       petSays: ['Hi there!', 'You rock!', "Let's go!", 'High five!', 'Ready?'],
       thinkFirst: 'Think first…', pickHint: 'Pick your answer!',
@@ -721,12 +754,12 @@ const LOCALE_CONFIG = {
       limitReached: 'Weekly limit reached', needMore: 'Need {n} more', redeemBtn: 'Redeem',
       redeemConfirm: 'Redeem for {n} coins?', redeemAfter: "You'll have {n} coins left.",
       redeemYes: 'Redeem', redeemNo: 'Cancel', myCoupons: 'My Coupons', noCoupons: 'No coupons yet',
-      couponTitle: 'Digital Coupon', couponShow: 'Show this to Mom or Dad',
+      couponTitle: 'Digital Coupon', couponShow: 'Show this to a grown-up',
       couponUsedNote: 'Used · Enjoy!', useCoupon: 'Use Coupon', used: 'USED', usedDone: 'Used ✓',
       useConfirmTitle: 'Used it?', useConfirmDesc: 'Tap yes when a grown-up has seen it.',
       useYes: 'Yes, Used!', useNo: 'Not yet', couponUsedToast: 'Coupon used!',
       couponReady: 'Ready to use', back: 'Back',
-      chanceTitle: 'Mom & Dad Chance', chancePick: 'Who do you ask?', chanceChips: 'What do you want?',
+      chanceTitle: 'Ask a Grown-Up', chancePick: 'Who do you ask?', chanceChips: 'What do you want?',
       chanceRule: 'You can ask 2 times a day.', chanceToday: "Today's asks",
       chanceSent: 'Sent to {p}! {n} left today', chanceNone: "That's 2 for today. Try again tomorrow!",
       chanceWaiting: 'Waiting for {p}…', chanceOk: '{p} said OK!', chanceLater: '{p}: Maybe later',
@@ -753,7 +786,34 @@ const LOCALE_CONFIG = {
       gateOk: 'OK', gateBack: 'Back to Kid Mode', gateAnsAria: 'Answer',
       pinSetTitle: 'Set a 4-digit Parent PIN', pinSetDesc: 'Type 4 digits, or keep 1234.', pinKeep: 'Use 1234',
       pinEnterTitle: 'Parent PIN', pinEnterDesc: 'Enter your 4-digit PIN.',
-      reportNone: 'None'
+      reportNone: 'None',
+      kidBarAria: 'Kid profiles',
+      kidsTitle: 'Kid Profiles',
+      kidsDesc: 'Add up to 3 kids. Use a nickname only — no real names needed. Each kid keeps their own coins, XP, streak, quests, monsters, and coupons.',
+      kidName: 'Nickname', kidNamePh: 'Kid 1', kidGrade: 'Grade band', kidAvatar: 'Avatar', kidColor: 'Color',
+      kidSwitch: 'Switch to', kidActive: 'Active now', kidDelete: 'Delete', kidAdd: 'Add a Kid',
+      kidFull: '3 of 3 kid profiles — the maximum.',
+      kidDeleteTitle: 'Delete {name}?',
+      kidDeleteDesc: 'This kid\u2019s coins, XP, streak, quests, monsters, and coupons will be erased. This cannot be undone.',
+      kidDeleted: '{name} deleted.', kidAdded: '{name} added. Tap Save to change the nickname.', kidSaved: 'Nickname saved.',
+      kidSwitched: 'Switched to {name}!', kidErrName: 'Enter a nickname (1\u201314 characters).', kidLast: 'You need at least one kid profile.',
+      bkTitle: 'Backup & Restore',
+      bkDesc: 'Export all kids\u2019 progress, rewards, and settings as one backup code, then paste it to restore on this or another device.',
+      bkExport: 'Export Backup Code', bkImport: 'Import Backup Code',
+      bkExportTitle: 'Export Backup Code',
+      bkExportDesc: 'Copy this code and keep it somewhere safe. It holds every kid profile, coins, XP, streak, quests, monsters, rewards, and settings. Work photos are left out to keep the code short unless you include them.',
+      bkProofOff: 'Include work photos (longer code)', bkProofOn: 'Work photos included',
+      bkCodeLabel: 'Backup code', bkCopy: 'Copy', bkCopyManual: 'Press and hold the code to copy it.',
+      bkImportTitle: 'Import Backup Code',
+      bkImportDesc: 'Paste a backup code you exported earlier. You will see a preview and confirm before anything is replaced.',
+      bkPastePh: 'Paste your backup code here', bkCheck: 'Check Code',
+      bkConfirmTitle: 'Restore this backup?',
+      bkConfirmDesc: 'Backup from {date} · {k} kid profile(s) · {n} records. Restoring replaces ALL data in this app on this device.',
+      bkConfirmYes: 'Restore Now',
+      bkErrFormat: 'That backup code doesn\u2019t look right. Check that you copied the whole code.',
+      bkErrVersion: 'This backup code is from a different version and cannot be restored.',
+      bkErrData: 'This backup code is damaged. Nothing was changed.',
+      bkErrEmpty: 'Paste a backup code first.', bkDone: 'Backup restored!'
     }
   },
   ko: {
@@ -802,7 +862,7 @@ const LOCALE_CONFIG = {
       soundOn: '소리 켜짐', soundOff: '소리 꺼짐',
       questTitle: '오늘의 퀘스트', questPractice: '연습',
       questCta: '오늘의 퀘스트 · 10문제', questCtaDone: '퀘스트 완료! ✓',
-      chanceCard: '엄마·아빠에게 부탁', flashCard: '1분 플래시카드', flashSub: '1분 안에 도전!',
+      chanceCard: '어른 찬스', flashCard: '1분 플래시카드', flashSub: '1분 안에 도전!',
       streakAria: '{n}일 연속', petLv: '레벨 {n} · {a}/{b} XP', petAria: '펫 — 탭해 보세요',
       petSays: ['안녕!', '멋져!', '가자!', '하이파이브!', '준비됐지?'],
       thinkFirst: '잠깐 생각해 봐…', pickHint: '정답을 골라 봐!',
@@ -834,12 +894,12 @@ const LOCALE_CONFIG = {
       limitReached: '주간 한도 도달', needMore: '코인 {n}개 더 필요', redeemBtn: '교환',
       redeemConfirm: '코인 {n}개로 교환할까요?', redeemAfter: '교환하면 코인 {n}개가 남아요.',
       redeemYes: '교환하기', redeemNo: '취소', myCoupons: '내 쿠폰', noCoupons: '아직 쿠폰이 없어요',
-      couponTitle: '디지털 쿠폰', couponShow: '엄마·아빠에게 보여 주세요',
+      couponTitle: '디지털 쿠폰', couponShow: '어른에게 보여 주세요',
       couponUsedNote: '사용 완료 · 즐겨요!', useCoupon: '쿠폰 사용', used: 'USED', usedDone: '사용 완료 ✓',
       useConfirmTitle: '사용했나요?', useConfirmDesc: '어른에게 보여 줬다면 네를 눌러요.',
       useYes: '네, 사용!', useNo: '아직', couponUsedToast: '쿠폰 사용 완료!',
       couponReady: '사용 가능', back: '뒤로',
-      chanceTitle: '엄마·아빠 찬스', chancePick: '누구에게 부탁할까?', chanceChips: '무엇이 필요해?',
+      chanceTitle: '어른 찬스', chancePick: '누구에게 부탁할까?', chanceChips: '무엇이 필요해?',
       chanceRule: '하루에 2번까지 부탁할 수 있어요.', chanceToday: '오늘의 부탁',
       chanceSent: '{p}에게 보냈어요! 오늘 {n}번 남음', chanceNone: '오늘은 2번 다 썼어요. 내일 다시!',
       chanceWaiting: '{p} 대답 기다리는 중…', chanceOk: '{p}: 좋아!', chanceLater: '{p}: 나중에',
@@ -866,7 +926,34 @@ const LOCALE_CONFIG = {
       gateOk: '확인', gateBack: '아이 모드로 돌아가기', gateAnsAria: '답',
       pinSetTitle: '부모님 4자리 PIN 만들기', pinSetDesc: '4자리를 정하거나 1234를 그대로 써요.', pinKeep: '1234 사용',
       pinEnterTitle: '부모님 PIN', pinEnterDesc: '4자리 PIN을 입력하세요.',
-      reportNone: '없음'
+      reportNone: '없음',
+      kidBarAria: '아이 프로필',
+      kidsTitle: '아이 프로필',
+      kidsDesc: '아이를 최대 3명까지 추가할 수 있어요. 실명 없이 별명만 쓰세요. 아이마다 코인·XP·연속일·퀘스트·몬스터·쿠폰이 따로 저장돼요.',
+      kidName: '별명', kidNamePh: '아이 1', kidGrade: '학년', kidAvatar: '아바타', kidColor: '색상',
+      kidSwitch: '전환', kidActive: '사용 중', kidDelete: '삭제', kidAdd: '아이 추가',
+      kidFull: '아이 프로필 3명 중 3명 — 최대예요.',
+      kidDeleteTitle: '{name}을(를) 삭제할까요?',
+      kidDeleteDesc: '이 아이의 코인·XP·연속일·퀘스트·몬스터·쿠폰이 모두 지워져요. 되돌릴 수 없어요.',
+      kidDeleted: '{name} 삭제 완료.', kidAdded: '{name} 추가 완료! 별명은 저장을 눌러 바꿔요.', kidSaved: '별명을 저장했어요.',
+      kidSwitched: '{name}(으)로 전환!', kidErrName: '별명을 1~14자로 입력하세요.', kidLast: '아이 프로필은 최소 1명은 있어야 해요.',
+      bkTitle: '백업·복원',
+      bkDesc: '아이들의 진행·보상·설정을 백업 코드 하나로 내보내고, 이 기기나 다른 기기에서 붙여 넣어 복원하세요.',
+      bkExport: '백업 코드 내보내기', bkImport: '백업 코드 가져오기',
+      bkExportTitle: '백업 코드 내보내기',
+      bkExportDesc: '이 코드를 복사해 안전하게 보관하세요. 아이 프로필·코인·XP·연속일·퀘스트·몬스터·보상·설정이 모두 들어 있어요. 코드가 길어지지 않도록 풀이 사진은 체크하지 않으면 빠져요.',
+      bkProofOff: '풀이 사진 포함 (코드가 길어져요)', bkProofOn: '풀이 사진 포함됨',
+      bkCodeLabel: '백업 코드', bkCopy: '복사', bkCopyManual: '코드를 길게 눌러 복사하세요.',
+      bkImportTitle: '백업 코드 가져오기',
+      bkImportDesc: '앞서 내보낸 백업 코드를 붙여 넣으세요. 덮어쓰기 전에 미리보기와 확인 단계가 있어요.',
+      bkPastePh: '백업 코드를 붙여 넣으세요', bkCheck: '코드 확인',
+      bkConfirmTitle: '이 백업으로 복원할까요?',
+      bkConfirmDesc: '{date} 백업 · 아이 프로필 {k}명 · 기록 {n}개. 복원하면 이 기기의 이 앱 데이터가 모두 바뀌어요.',
+      bkConfirmYes: '복원하기',
+      bkErrFormat: '백업 코드가 올바르지 않아요. 코드 전체를 복사했는지 확인하세요.',
+      bkErrVersion: '다른 버전의 백업 코드라 복원할 수 없어요.',
+      bkErrData: '백업 코드가 손상됐어요. 아무것도 바뀌지 않았어요.',
+      bkErrEmpty: '백업 코드를 먼저 붙여 넣으세요.', bkDone: '백업 복원 완료!'
     }
   }
 };
@@ -874,42 +961,50 @@ const LOCALE_CONFIG = {
 /* ============================================================
    StorageService — every localStorage touch goes through here.
    Namespace prefix "shu:" keeps this app's data apart from the
-   Korean Study Hero ("sh:"). Swapping the backend for Capacitor
-   Preferences later only means replacing _ls() / the get/set body.
+   Korean Study Hero ("sh:").
+
+   Multi-kid profiles: kid progress lives in a per-profile namespace
+   (shu:k1:*, shu:k2:*, shu:k3:*), selected by shu:active_kid
+   (default "k1"). Shared app keys (settings, kids registry,
+   active_kid, rewardcfg) stay at shu:<key>. Older single-kid keys
+   (shu:coins, shu:daily:* …) are moved once into shu:k1:* by init().
    ============================================================ */
 const StorageService = {
   prefix: 'shu:',
+  activeKid: 'k1',
+  GLOBAL: { settings: 1, kids: 1, active_kid: 1, rewardcfg: 1 },
   _mem: {},
   _ls: function () {
     try { return window.localStorage; } catch (e) { return null; }
   },
-  get: function (key, fallback) {
-    var fb = (fallback === undefined) ? null : fallback;
+  isGlobal: function (key) { return !!this.GLOBAL[key]; },
+  _full: function (key) { return this.isGlobal(key) ? key : (this.activeKid + ':' + key); },
+  _rawGet: function (logicalKey) {
     var raw;
     try {
       var ls = this._ls();
-      raw = ls ? ls.getItem(this.prefix + key) : this._mem[key];
-    } catch (e) { raw = this._mem[key]; }
-    if (raw === null || raw === undefined) return fb;
-    try { return JSON.parse(raw); } catch (e) { return fb; }
+      raw = ls ? ls.getItem(this.prefix + logicalKey) : this._mem[logicalKey];
+    } catch (e) { raw = this._mem[logicalKey]; }
+    if (raw === null || raw === undefined) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
   },
-  set: function (key, value) {
+  _rawSet: function (logicalKey, value) {
     var raw;
     try { raw = JSON.stringify(value); } catch (e) { return false; }
     try {
       var ls = this._ls();
-      if (ls) ls.setItem(this.prefix + key, raw); else this._mem[key] = raw;
+      if (ls) ls.setItem(this.prefix + logicalKey, raw); else this._mem[logicalKey] = raw;
       return true;
-    } catch (e) { this._mem[key] = raw; return false; }
+    } catch (e) { this._mem[logicalKey] = raw; return false; }
   },
-  remove: function (key) {
+  _rawRemove: function (logicalKey) {
     try {
       var ls = this._ls();
-      if (ls) ls.removeItem(this.prefix + key);
+      if (ls) ls.removeItem(this.prefix + logicalKey);
     } catch (e) { /* ignore */ }
-    delete this._mem[key];
+    delete this._mem[logicalKey];
   },
-  keys: function () {
+  _rawKeys: function () {
     var out = [];
     try {
       var ls = this._ls();
@@ -924,10 +1019,61 @@ const StorageService = {
     } catch (e) { /* ignore */ }
     return out;
   },
+  get: function (key, fallback) {
+    var v = this._rawGet(this._full(key));
+    if (v === null || v === undefined) return (fallback === undefined) ? null : fallback;
+    return v;
+  },
+  set: function (key, value) { return this._rawSet(this._full(key), value); },
+  remove: function (key) { this._rawRemove(this._full(key)); },
+  /* logical keys of the ACTIVE kid profile (coins, xp, daily:*, quest:*, …) */
+  keys: function () {
+    var p = this.activeKid + ':';
+    var out = [];
+    var all = this._rawKeys();
+    for (var i = 0; i < all.length; i++) if (all[i].indexOf(p) === 0) out.push(all[i].slice(p.length));
+    return out;
+  },
+  /* every logical key in the shu: namespace, shared + all profiles */
+  keysAll: function () { return this._rawKeys(); },
+  rawGet: function (logicalKey) { return this._rawGet(logicalKey); },
+  rawSet: function (logicalKey, value) { return this._rawSet(logicalKey, value); },
+  rawRemove: function (logicalKey) { this._rawRemove(logicalKey); },
+  setActiveKid: function (id) { this.activeKid = id; this._rawSet('active_kid', id); },
+  clearProfile: function (id) {
+    var pre = id + ':';
+    var all = this._rawKeys();
+    for (var i = 0; i < all.length; i++) if (all[i].indexOf(pre) === 0) this._rawRemove(all[i]);
+  },
   clearNamespace: function () {
-    var ks = this.keys();
-    for (var i = 0; i < ks.length; i++) this.remove(ks[i]);
+    var all = this._rawKeys();
+    for (var i = 0; i < all.length; i++) this._rawRemove(all[i]);
     this._mem = {};
+    this.activeKid = 'k1';
+  },
+  /* boot: one-time move of pre-profile keys (shu:coins, shu:daily:… → shu:k1:…), then read active kid */
+  init: function () {
+    var all = this._rawKeys();
+    var legacy = [];
+    for (var i = 0; i < all.length; i++) {
+      var k = all[i];
+      if (this.GLOBAL[k]) continue;
+      if (/^k[123]:/.test(k)) continue;
+      legacy.push(k);
+    }
+    if (legacy.length) {
+      for (var j = 0; j < legacy.length; j++) {
+        var v = this._rawGet(legacy[j]);
+        if (v !== null) this._rawSet('k1:' + legacy[j], v);
+        this._rawRemove(legacy[j]);
+      }
+      var st = this._rawGet('settings');
+      var band = (st && st.band === 'g35') ? 'g35' : 'g12';
+      if (!this._rawGet('kids')) this._rawSet('kids', [{ id: 'k1', name: 'Kid 1', emoji: '\uD83E\uDD8A', color: '#4A9DFF', band: band }]);
+      if (!this._rawGet('active_kid')) this._rawSet('active_kid', 'k1');
+    }
+    var active = this._rawGet('active_kid');
+    this.activeKid = (active === 'k1' || active === 'k2' || active === 'k3') ? active : 'k1';
   }
 };
 
@@ -972,7 +1118,11 @@ FLASHCARDS.forEach(function (c) { FCMAP[c.id] = c; });
 
 function L() { return LOCALE_CONFIG[App.lang] || LOCALE_CONFIG.en; }
 function T() { return L().t; }
-function qById(id) { return QMAP[id] || null; }
+function qById(id) {
+  if (QMAP[id]) return QMAP[id];
+  /* dynamic math questions (id = gen-<band>-<kind>-<seed>) are rebuilt from their id */
+  return (typeof MathGen !== 'undefined' && MathGen && MathGen.byId) ? MathGen.byId(id) : null;
+}
 function fmt(tpl, map) { var s = String(tpl); Object.keys(map || {}).forEach(function (k) { s = s.split('{' + k + '}').join(String(map[k])); }); return s; }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -1006,6 +1156,11 @@ function fmtTime(ts) {
   var d = new Date(ts); var h = d.getHours(); var m = pad2(d.getMinutes());
   if (App.lang === 'ko') return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + m;
   return ((h % 12) || 12) + ':' + m + (h < 12 ? ' AM' : ' PM');
+}
+function fmtDateTime(ts) {
+  var d = new Date(ts);
+  if (App.lang === 'ko') return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  return L().months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' ' + fmtTime(ts);
 }
 
 /* ---------- seeded rng ---------- */
@@ -1568,6 +1723,345 @@ function buildReportText() {
 }
 
 /* ============================================================
+   PROFILES + BACKUP
+   1) Multi-kid profiles (max 3) on top of StorageService:
+      kid progress lives in shu:k1:* / shu:k2:* / shu:k3:*,
+      selected by shu:active_kid (default k1).
+   2) Export / Import backup code:
+      JSON → UTF-8 → LZW → base64 (one copy-paste string).
+      Work photos (k1:proof:*) are left out unless asked,
+      so the code stays short.
+   ============================================================ */
+const MAX_KIDS = 3;
+const KID_IDS = ['k1', 'k2', 'k3'];
+const KID_EMOJIS = ['🦊', '🐼', '🐯', '🐸', '🦄', '🐙'];
+const KID_COLORS = ['#4A9DFF', '#34C78A', '#FFB830', '#FF6B6B', '#8B7CF6', '#2EC4B6'];
+
+function normalizeKid(k, idx) {
+  var id = (k && KID_IDS.indexOf(k.id) >= 0) ? k.id : KID_IDS[idx || 0];
+  var name = String((k && k.name) || '').trim().slice(0, 14) || ('Kid ' + (KID_IDS.indexOf(id) + 1));
+  var emoji = (k && typeof k.emoji === 'string' && k.emoji.length >= 1 && k.emoji.length <= 8) ? k.emoji : KID_EMOJIS[(idx || 0) % KID_EMOJIS.length];
+  var color = (k && typeof k.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(k.color)) ? k.color : KID_COLORS[(idx || 0) % KID_COLORS.length];
+  var band = (k && k.band === 'g35') ? 'g35' : 'g12';
+  return { id: id, name: name, emoji: emoji, color: color, band: band };
+}
+function defaultKids() {
+  var st = null;
+  try { st = StorageService.get('settings', null); } catch (e) { st = null; }
+  var band = (st && st.band === 'g35') ? 'g35' : 'g12';
+  return [{ id: 'k1', name: 'Kid 1', emoji: KID_EMOJIS[0], color: KID_COLORS[0], band: band }];
+}
+function getKids() {
+  var arr = StorageService.get('kids', null);
+  if (!Array.isArray(arr) || !arr.length) return defaultKids();
+  var seen = {}; var out = [];
+  for (var i = 0; i < arr.length && out.length < MAX_KIDS; i++) {
+    var k = normalizeKid(arr[i], out.length);
+    if (seen[k.id]) continue;
+    seen[k.id] = 1; out.push(k);
+  }
+  return out.length ? out : defaultKids();
+}
+function saveKids(arr) { StorageService.set('kids', arr.slice(0, MAX_KIDS)); }
+function kidById(id) {
+  var kids = getKids();
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === id) return kids[i];
+  return null;
+}
+function activeKid() {
+  var kids = getKids();
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === StorageService.activeKid) return kids[i];
+  return kids[0];
+}
+function kidAvatarHTML(k) {
+  return '<span class="kid-av" style="background:' + esc(k.color) + '" aria-hidden="true">' + esc(k.emoji) + '</span>';
+}
+function setActiveKidBand(band) {
+  var kids = getKids(); var id = StorageService.activeKid; var changed = false;
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === id && kids[i].band !== band) { kids[i].band = band; changed = true; }
+  if (changed) saveKids(kids);
+}
+/* one-tap switch: changes the active namespace and drops the last kid's transient screen state */
+function switchKid(id) {
+  var target = kidById(id);
+  if (!target) return false;
+  if (StorageService.activeKid === id) return false;
+  if (App.screen === 'flash' && App.flash && typeof stopFlash === 'function') stopFlash();
+  if (App.lockTimer) { try { clearTimeout(App.lockTimer); } catch (e) { /* ignore */ } }
+  App.locked = false; App.answered = false;
+  StorageService.setActiveKid(id);
+  App.band = (target.band === 'g35') ? 'g35' : 'g12';
+  var s = getSettings(); s.band = App.band; saveSettings(s);
+  App.quest = null; App.flash = null; App.battle = null; App.couponId = null;
+  App.stack = []; App._hudCoinsPrev = null;
+  return true;
+}
+function addKid() {
+  var kids = getKids();
+  if (kids.length >= MAX_KIDS) return null;
+  var id = null;
+  for (var i = 0; i < KID_IDS.length; i++) {
+    var used = false;
+    for (var j = 0; j < kids.length; j++) if (kids[j].id === KID_IDS[i]) used = true;
+    if (!used) { id = KID_IDS[i]; break; }
+  }
+  if (!id) return null;
+  var usedE = kids.map(function (k) { return k.emoji; });
+  var emoji = KID_EMOJIS.filter(function (e) { return usedE.indexOf(e) < 0; })[0] || KID_EMOJIS[0];
+  var usedC = kids.map(function (k) { return k.color; });
+  var color = KID_COLORS.filter(function (c) { return usedC.indexOf(c) < 0; })[0] || KID_COLORS[0];
+  var kid = { id: id, name: 'Kid ' + (KID_IDS.indexOf(id) + 1), emoji: emoji, color: color, band: 'g12' };
+  kids.push(kid);
+  saveKids(kids);
+  return kid;
+}
+function updateKid(id, patch) {
+  var kids = getKids(); var found = null;
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === id) found = kids[i];
+  if (!found) return null;
+  Object.keys(patch || {}).forEach(function (k) { found[k] = patch[k]; });
+  found = normalizeKid(found, KID_IDS.indexOf(id));
+  for (var j = 0; j < kids.length; j++) if (kids[j].id === id) kids[j] = found;
+  saveKids(kids);
+  if (id === StorageService.activeKid) {
+    App.band = found.band;
+    var s = getSettings(); s.band = App.band; saveSettings(s);
+  }
+  return found;
+}
+function deleteKid(id) {
+  var kids = getKids();
+  if (kids.length <= 1) return { err: 'last' };
+  var exists = false;
+  for (var i = 0; i < kids.length; i++) if (kids[i].id === id) exists = true;
+  if (!exists) return { err: 'none' };
+  StorageService.clearProfile(id);
+  kids = kids.filter(function (k) { return k.id !== id; });
+  saveKids(kids);
+  if (StorageService.activeKid === id) {
+    StorageService.setActiveKid(kids[0].id);
+    App.band = (kids[0].band === 'g35') ? 'g35' : 'g12';
+    var s = getSettings(); s.band = App.band; saveSettings(s);
+    App.quest = null; App.flash = null; App.battle = null; App.couponId = null;
+    App.stack = []; App._hudCoinsPrev = null;
+  }
+  return { ok: true };
+}
+
+/* ---------------------------------------------------------- backup code */
+const BACKUP_PREFIX = 'SHU-US-BACKUP-2.';
+const BACKUP_APP = 'studyhero-us';
+const BACKUP_VERSION = 2;
+
+function utf8ToBytes(str) {
+  var out = [];
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+    else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+      var c2 = str.charCodeAt(i + 1);
+      var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+      out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      i++;
+    } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+  }
+  return out;
+}
+function bytesToUtf8(b) {
+  var out = ''; var i = 0;
+  while (i < b.length) {
+    var c = b[i++];
+    if (c < 0x80) out += String.fromCharCode(c);
+    else if (c < 0xE0) out += String.fromCharCode(((c & 31) << 6) | (b[i++] & 63));
+    else if (c < 0xF0) out += String.fromCharCode(((c & 15) << 12) | ((b[i++] & 63) << 6) | (b[i++] & 63));
+    else {
+      var cp = ((c & 7) << 18) | ((b[i++] & 63) << 12) | ((b[i++] & 63) << 6) | (b[i++] & 63);
+      cp -= 0x10000;
+      out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023));
+    }
+  }
+  return out;
+}
+function lzwEncodeBytes(bytes) {
+  var dict = {}; var next = 257; var w = ''; var codes = [];
+  function reset() { dict = {}; for (var i = 0; i < 256; i++) dict[String.fromCharCode(i)] = i; next = 257; }
+  reset();
+  for (var j = 0; j < bytes.length; j++) {
+    var ch = String.fromCharCode(bytes[j]);
+    var wc = w + ch;
+    if (dict.hasOwnProperty(wc)) { w = wc; continue; }
+    codes.push(dict[w]);
+    if (next >= 60000) { codes.push(256); reset(); w = ch; }
+    else { dict[wc] = next++; w = ch; }
+  }
+  if (w !== '') codes.push(dict[w]);
+  return codes;
+}
+function lzwDecodeCodes(codes) {
+  if (!codes.length || codes.length > 400000) throw new Error('bad');
+  var dict = {}; var next = 257; var prev = null; var out = []; var total = 0;
+  function reset() { dict = {}; for (var i = 0; i < 256; i++) dict[i] = String.fromCharCode(i); next = 257; }
+  reset();
+  for (var i = 0; i < codes.length; i++) {
+    var k = codes[i];
+    if (k === 256) { reset(); prev = null; continue; }
+    var entry;
+    if (k < 256) entry = String.fromCharCode(k);
+    else if (k < next && dict.hasOwnProperty(k)) entry = dict[k];
+    else if (k === next && prev !== null) entry = prev + prev.charAt(0);
+    else throw new Error('bad code');
+    out.push(entry); total += entry.length;
+    if (total > 4000000) throw new Error('too big');
+    if (prev !== null && next < 60000) { dict[next] = prev + entry.charAt(0); next++; }
+    prev = entry;
+  }
+  return out.join('');
+}
+function bytesToB64(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function b64ToBytes(str) {
+  var bin = atob(str);
+  var out = [];
+  for (var i = 0; i < bin.length; i++) out.push(bin.charCodeAt(i));
+  return out;
+}
+
+function buildBackupObject(includeProof) {
+  var data = {};
+  var keys = StorageService.keysAll().sort();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (!includeProof && /^k[123]:proof:/.test(k)) continue;
+    var v = StorageService.rawGet(k);
+    if (v === null) continue;
+    data[k] = v;
+  }
+  /* always ship a complete snapshot, even if some defaults were never written */
+  if (!data.kids) data.kids = getKids();
+  if (!data.settings) data.settings = getSettings();
+  if (!data.active_kid) data.active_kid = StorageService.activeKid;
+  if (!data.rewardcfg) data.rewardcfg = L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+  return { app: BACKUP_APP, v: BACKUP_VERSION, ts: Date.now(), data: data };
+}
+function exportBackupCode(includeProof) {
+  var obj = buildBackupObject(includeProof);
+  var json = JSON.stringify(obj);
+  var codes = lzwEncodeBytes(utf8ToBytes(json));
+  var packed = [];
+  for (var i = 0; i < codes.length; i++) packed.push((codes[i] >> 8) & 255, codes[i] & 255);
+  return BACKUP_PREFIX + bytesToB64(packed);
+}
+function sanitizeBackupData(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  var keys = Object.keys(data);
+  if (!keys.length || keys.length > 4000) return null;
+  var out = {};
+  var kids = null, active = null, settings = null, rewardcfg = null;
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (!/^(settings|kids|active_kid|rewardcfg|k[123]:[A-Za-z0-9:_-]+)$/.test(k)) return null;
+    var v = data[k];
+    try { if (JSON.stringify(v).length > 500000) return null; } catch (e) { return null; }
+    if (k === 'settings') {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+      settings = {
+        lang: v.lang === 'ko' ? 'ko' : 'en',
+        band: v.band === 'g35' ? 'g35' : 'g12',
+        sound: v.sound !== false,
+        pin: (typeof v.pin === 'string' && /^\d{4}$/.test(v.pin)) ? v.pin : '1234',
+        parentSetup: v.parentSetup === true
+      };
+      out[k] = settings;
+    } else if (k === 'kids') {
+      if (!Array.isArray(v) || v.length < 1 || v.length > MAX_KIDS) return null;
+      kids = []; var seen = {};
+      for (var j = 0; j < v.length; j++) {
+        var kk = v[j];
+        if (!kk || typeof kk !== 'object' || KID_IDS.indexOf(kk.id) < 0 || seen[kk.id]) return null;
+        var nm = String(kk.name == null ? '' : kk.name).trim();
+        if (!nm || nm.length > 14) return null;
+        seen[kk.id] = 1;
+        kids.push({
+          id: kk.id, name: nm,
+          emoji: (typeof kk.emoji === 'string' && kk.emoji.length >= 1 && kk.emoji.length <= 8) ? kk.emoji : KID_EMOJIS[0],
+          color: (typeof kk.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(kk.color)) ? kk.color : KID_COLORS[0],
+          band: kk.band === 'g35' ? 'g35' : 'g12'
+        });
+      }
+      out[k] = kids;
+    } else if (k === 'active_kid') {
+      if (KID_IDS.indexOf(v) < 0) return null;
+      active = v;
+    } else if (k === 'rewardcfg') {
+      if (!Array.isArray(v) || v.length < 1 || v.length > 12) return null;
+      rewardcfg = [];
+      for (var r = 0; r < v.length; r++) {
+        var rw = v[r];
+        if (!rw || typeof rw !== 'object' || typeof rw.id !== 'string' || typeof rw.name !== 'string') return null;
+        if (typeof rw.coins !== 'number' || !isFinite(rw.coins) || rw.coins < 1 || rw.coins > 9999) return null;
+        if (typeof rw.limit !== 'number' || !isFinite(rw.limit) || rw.limit < 1 || rw.limit > 9) return null;
+        rewardcfg.push({
+          id: String(rw.id).slice(0, 24), name: String(rw.name).slice(0, 28),
+          coins: Math.round(rw.coins), limit: Math.round(rw.limit),
+          color: (typeof rw.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(rw.color)) ? rw.color : '#4A9DFF',
+          icon: (typeof rw.icon === 'string' && /^i-[a-z]+$/.test(rw.icon)) ? rw.icon : 'i-gift'
+        });
+      }
+      out[k] = rewardcfg;
+    } else {
+      out[k] = v;   /* k1:*, k2:*, k3:* profile data */
+    }
+  }
+  if (!Array.isArray(out.kids) || !settings || !rewardcfg) return null;
+  if (!active || !out.kids.some(function (x) { return x.id === active; })) active = out.kids[0].id;
+  out.active_kid = active;
+  return out;
+}
+function parseBackupCode(raw) {
+  var t = T();
+  var code = String(raw == null ? '' : raw).replace(/\s+/g, '');
+  if (!code) return { ok: false, err: t.bkErrEmpty };
+  if (code.indexOf('SHU-US-BACKUP-') !== 0) return { ok: false, err: t.bkErrFormat };
+  if (code.indexOf(BACKUP_PREFIX) !== 0) return { ok: false, err: t.bkErrVersion };
+  var b64 = code.slice(BACKUP_PREFIX.length);
+  if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64) || b64.length % 4 !== 0) return { ok: false, err: t.bkErrFormat };
+  var obj;
+  try {
+    var bytes = b64ToBytes(b64);
+    if (bytes.length % 2 !== 0 || bytes.length > 6000000) return { ok: false, err: t.bkErrFormat };
+    var codes = [];
+    for (var i = 0; i < bytes.length; i += 2) codes.push((bytes[i] << 8) | bytes[i + 1]);
+    var bin = lzwDecodeCodes(codes);
+    var textBytes = [];
+    for (var bi = 0; bi < bin.length; bi++) textBytes.push(bin.charCodeAt(bi) & 255);
+    obj = JSON.parse(bytesToUtf8(textBytes));
+  } catch (e) { return { ok: false, err: t.bkErrFormat }; }
+  if (!obj || typeof obj !== 'object' || obj.app !== BACKUP_APP) return { ok: false, err: t.bkErrFormat };
+  if (obj.v !== BACKUP_VERSION) return { ok: false, err: t.bkErrVersion };
+  var clean = sanitizeBackupData(obj.data);
+  if (!clean) return { ok: false, err: t.bkErrData };
+  return { ok: true, data: clean, ts: (typeof obj.ts === 'number' && isFinite(obj.ts)) ? obj.ts : Date.now() };
+}
+function applyBackupData(clean) {
+  StorageService.clearNamespace();
+  var ks = Object.keys(clean);
+  for (var i = 0; i < ks.length; i++) StorageService.rawSet(ks[i], clean[ks[i]]);
+  StorageService.init();
+  App.settings = getSettings();
+  App.lang = App.settings.lang === 'ko' ? 'ko' : 'en';
+  var ak = activeKid();
+  App.band = ak.band === 'g35' ? 'g35' : 'g12';
+  App.quest = null; App.flash = null; App.battle = null; App.couponId = null;
+  App.stack = []; App._hudCoinsPrev = null;
+  try { document.documentElement.lang = L().htmlLang; } catch (e) { /* ignore */ }
+  if (typeof applyChrome === 'function') applyChrome();
+}
+
+/* ============================================================
    KID — HOME (band chips, pet, Today's Quest CTA, Chance,
    1-Min Flashcards, streak / coin HUD, sound toggle)
    ============================================================ */
@@ -1599,9 +2093,41 @@ function setBand(band) {
   if (App.band !== band) {
     App.band = band;
     var s = getSettings(); s.band = band; saveSettings(s);
+    if (typeof setActiveKidBand === 'function') setActiveKidBand(band);
     sfx('tap');
   }
   renderHome();
+}
+
+/* kid profile chips: compact single chip with one kid, one-tap switch with 2–3 kids */
+function renderKidBar() {
+  var bar = document.getElementById('kidBar'); if (!bar) return;
+  var t = T();
+  var kids = getKids(); var activeId = StorageService.activeKid;
+  bar.setAttribute('aria-label', t.kidBarAria || 'Kid profiles');
+  if (kids.length <= 1) {
+    var k = kids[0];
+    bar.className = 'kid-bar solo';
+    bar.innerHTML = '<div class="kid-chip is-solo" data-kid="' + esc(k.id) + '">' + kidAvatarHTML(k) +
+      '<span class="kid-nm">' + esc(k.name) + '</span></div>';
+    return;
+  }
+  bar.className = 'kid-bar multi';
+  bar.innerHTML = kids.map(function (k) {
+    var on = k.id === activeId;
+    return '<button class="kid-chip' + (on ? ' is-active' : '') + '" type="button" data-kid="' + esc(k.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      kidAvatarHTML(k) + '<span class="kid-nm">' + esc(k.name) + '</span></button>';
+  }).join('');
+  var btns = bar.querySelectorAll('button[data-kid]');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+    sfx('tap');
+    var id = this.getAttribute('data-kid');
+    if (switchKid(id)) {
+      closeKSheet();
+      toast(fmt(T().kidSwitched, { name: activeKid().name }));
+      renderHome();
+    }
+  });
 }
 
 function petBoop() {
@@ -1623,6 +2149,7 @@ function petBoop() {
 function renderHome() {
   var t = T();
   var s = getSettings();
+  renderKidBar();
   // HUD
   var coins = getCoins();
   var hc = document.getElementById('hudCoins');
@@ -1685,23 +2212,41 @@ const QUEST_COUNT = 10;
 const LOCK_G12_MS = 2000;
 const LOCK_G35_MS = 1500;
 
-function pickQuestions(band, round) {
+/* Math slots are filled by MathGen — fresh generated problems every quest
+   (session seed + zero duplicates); Reading/Science/Fun Facts come from the
+   fixed bank exactly as before. */
+function pickQuestions(band, round, seed) {
   var rng = mulberry32(hashStr(today() + '|' + band + '|' + round + '|shu'));
   var pools = {};
-  ['math', 'ela', 'science', 'fun'].forEach(function (s) {
+  ['ela', 'science', 'fun'].forEach(function (s) {
     pools[s] = shuffleWith(QUESTION_BANK.filter(function (q) { return q.band === band && q.subject === s; }), rng);
   });
-  var used = {};
+  var mathRng = mulberry32(((seed >>> 0) ^ hashStr(today() + '|' + band + '|' + round + '|math')) >>> 0);
+  var kinds = shuffleWith(MathGen.kindsFor(band), mathRng);
+  var used = {}; var usedQ = {}; var mathIdx = 0;
   return QUEST_ORDER.map(function (s) {
+    if (s === 'math') {
+      var kind = kinds[mathIdx % kinds.length];
+      var mseed = Math.floor(mathRng() * 4294967295) >>> 0;
+      var id = MathGen.makeId(band, kind, mseed);
+      while (usedQ[id]) { mseed = (mseed + 1) >>> 0; id = MathGen.makeId(band, kind, mseed); }
+      usedQ[id] = 1; mathIdx += 1;
+      return id;
+    }
     var i = used[s] || 0; used[s] = i + 1;
     var q = pools[s][i % pools[s].length];
+    usedQ[q.id] = 1;
     return q.id;
   });
 }
 function newQuest(band, round) {
+  var seed = ((Date.now() & 0xFFFFFFFF) ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  var qids = pickQuestions(band, round, seed);
+  /* guarantee zero duplicate question ids inside one quest */
+  if (qids.some(function (id, i) { return qids.indexOf(id) !== i; })) qids = pickQuestions(band, round, (seed + 1) >>> 0);
   return {
-    date: today(), band: band, round: round, practice: round > 1,
-    qids: pickQuestions(band, round), idx: 0, answers: [], done: false,
+    date: today(), band: band, round: round, practice: round > 1, seed: seed,
+    qids: qids, idx: 0, answers: [], done: false,
     earned: 0, proofCoins: 0, bonusCoins: 0, combo: 0, bestCombo: 0, startedAt: Date.now()
   };
 }
@@ -1862,7 +2407,7 @@ function onChoose(i) {
       }
     }
     sfx('correct', combo);
-    if (combo === 5) { setTimeout(function () { sfx('fever'); playVoice('nice'); }, 180); }
+    if (combo === 5) { setTimeout(function () { sfx('fever'); }, 180); }
   } else {
     q.combo = 0;
     var reg = registerMistake(question);
@@ -1979,6 +2524,640 @@ function renderQuestResult(q) {
   });
   document.getElementById('btnResultHome').addEventListener('click', function () { sfx('tap'); goHome(); });
 }
+
+/* ============================================================
+   MATH GEN — dynamic infinite math questions (US K-5).
+   Every question id is self-describing: gen-<band>-<kind>-<seed>
+   so a saved quest or Mistake Monster can rebuild the exact same
+   question after a reload without storing the question body.
+
+   Grades 1–2 kinds : addsub · missing · coins · time · length · pattern
+   Grades 3–5 kinds : mul · div · fracadd · fraccmp · fracsimp ·
+                      decimal · units · areaperim
+   Every generator returns meta (the numbers it used) so the
+   Python verifier can re-compute each answer independently.
+
+   Text follows App.lang: 'en' (US default) or 'ko' (?lang=ko test
+   mode — US coins/units/°F stay, only the wording is Korean).
+   The random draw is identical in both languages, so a question's
+   id, choices order and answer index never change with language.
+   ============================================================ */
+var MathGen = (function () {
+  var WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  var DENOM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 7: 'sevenths', 8: 'eighths', 9: 'ninths', 10: 'tenths', 11: 'elevenths', 12: 'twelfths' };
+  var DENOM1 = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth' };
+  var CACHE = {};
+  var MAX_SEED = 4294967295;
+
+  function ri(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); }
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  function fracWord(n, d) { return WORD[n] + ' ' + (n === 1 ? DENOM1[d] : DENOM[d]); }
+  function joinAnd(list) {
+    if (list.length <= 1) return list.join('');
+    if (list.length === 2) return list[0] + ' and ' + list[1];
+    return list.slice(0, -1).join(', ') + ', and ' + list[list.length - 1];
+  }
+  function pad2n(n) { return (n < 10 ? '0' : '') + n; }
+  function wrongNums(ans, deltas, minV, maxV) {
+    var out = [];
+    for (var i = 0; i < deltas.length; i++) {
+      var v = ans + deltas[i];
+      if (v >= minV && v <= maxV && v !== ans) { var s = String(v); if (out.indexOf(s) < 0) out.push(s); }
+    }
+    return out;
+  }
+  /* unit helpers — en uses US customary words, ko keeps the same US units in Korean */
+  function unitChoices(ko, nums, unit) {
+    return nums.map(function (n) { return unitOne(ko, Number(n), unit); });
+  }
+  function unitOne(ko, n, unit) {
+    if (unit === 'F') return n + '°F';
+    if (unit === 'inches') return ko ? (n + '인치') : (n + ' inches');
+    if (unit === 'feet') return ko ? (n + '피트') : (n + ' feet');
+    if (unit === 'ounces') return ko ? (n + '온스') : (n + ' ounces');
+    return n + ' ' + unit;
+  }
+  function areaSuffix(ko, ua) {
+    if (ko) return '제곱' + (ua === 'in' ? '인치' : '피트');
+    return ' sq ' + ua;
+  }
+  function perimSuffix(ko, ua) {
+    if (ko) return ua === 'in' ? '인치' : '피트';
+    return ' ' + ua;
+  }
+  function lenWord(ko, ua) { return ko ? (ua === 'in' ? '인치' : '피트') : (ua === 'in' ? 'inches' : 'feet'); }
+
+  /* ------------------------------------------------------------ Grades 1–2 */
+  var G12 = {
+    addsub: {
+      make: function (rng, ko) {
+        if (rng() < 0.5) {
+          var a = ri(rng, 2, 12), b = ri(rng, 2, 20 - a), s = a + b;
+          var explain;
+          if (a < 10 && s > 10) explain = ko
+            ? ('먼저 10을 만들어요: ' + a + ' + ' + (10 - a) + ' = 10, 그다음 10 + ' + (s - 10) + ' = ' + s + '.')
+            : ('Make 10 first: ' + a + ' + ' + (10 - a) + ' = 10, then 10 + ' + (s - 10) + ' = ' + s + '.');
+          else explain = ko ? (a + ' + ' + b + ' = ' + s + '예요.') : (a + ' + ' + b + ' = ' + s + '.');
+          return {
+            skill: ko ? '20 이내 덧셈' : 'Addition to 20', q: a + ' + ' + b + ' = ?',
+            read: ko ? (a + ' 더하기 ' + b + '는 얼마일까요?') : ('What is ' + a + ' plus ' + b + '?'),
+            explain: explain, ans: s, wrong: wrongNums(s, [1, -1, 2, -2, 3, -3], 1, 99),
+            meta: { kind: 'addsub', op: '+', x: a, y: b }
+          };
+        }
+        var x = ri(rng, 11, 20), y = ri(rng, 3, 9), ans = x - y;
+        return {
+          skill: ko ? '20 이내 뺄셈' : 'Subtraction to 20', q: x + ' − ' + y + ' = ?',
+          read: ko ? (x + ' 빼기 ' + y + '는 얼마일까요?') : ('What is ' + x + ' minus ' + y + '?'),
+          explain: ko ? (y + ' + ' + ans + ' = ' + x + ', 그래서 ' + x + ' − ' + y + ' = ' + ans + '.')
+            : ('Think: ' + y + ' + ' + ans + ' = ' + x + ', so ' + x + ' − ' + y + ' = ' + ans + '.'),
+          ans: ans, wrong: wrongNums(ans, [1, -1, 2, -2, 3, -3], 1, 99),
+          meta: { kind: 'addsub', op: '-', x: x, y: y }
+        };
+      }
+    },
+    missing: {
+      make: function (rng, ko) {
+        if (rng() < 0.5) {
+          var x = ri(rng, 2, 9), ans = ri(rng, 2, 9), total = x + ans;
+          return {
+            skill: ko ? '빠진 수 구하기' : 'Missing number', q: x + ' + ___ = ' + total,
+            read: ko ? ('빈칸에 들어갈 수는? ' + x + ' 더하기 몇이 ' + total + '일까요?') : ('What number goes in the blank? ' + x + ' plus what equals ' + total + '?'),
+            explain: ko ? ('빈칸을 찾으려면 ' + total + ' − ' + x + ' = ' + ans + '. 그래서 ' + x + ' + ' + ans + ' = ' + total + '예요.')
+              : ('Think: ' + total + ' − ' + x + ' = ' + ans + '. So ' + x + ' + ' + ans + ' = ' + total + '.'),
+            ans: ans, wrong: wrongNums(ans, [1, -1, 2, -2, 3, -3], 1, 20),
+            meta: { kind: 'missing', op: 'add', x: x, total: total }
+          };
+        }
+        var total2 = ri(rng, 10, 20), y2 = ri(rng, 2, Math.min(9, total2 - 2)), blank = total2 - y2;
+        return {
+          skill: ko ? '빠진 수 구하기' : 'Missing number', q: total2 + ' − ___ = ' + y2,
+          read: ko ? ('빈칸에 들어갈 수는? ' + total2 + ' 빼기 몇이 ' + y2 + '일까요?') : ('What number goes in the blank? ' + total2 + ' minus what equals ' + y2 + '?'),
+          explain: ko ? ('빈칸을 찾으려면 ' + total2 + ' − ' + y2 + ' = ' + blank + '예요.') : ('Think: ' + total2 + ' − ' + y2 + ' = ' + blank + '.'),
+          ans: blank, wrong: wrongNums(blank, [1, -1, 2, -2, 3, -3], 1, 20),
+          meta: { kind: 'missing', op: 'sub', total: total2, y: y2 }
+        };
+      }
+    },
+    coins: {
+      make: function (rng, ko) {
+        var defs = [
+          { k: 'quarter', v: 25, one: 'quarter', many: 'quarters', koName: '쿼터(25¢)', max: 2 },
+          { k: 'dime', v: 10, one: 'dime', many: 'dimes', koName: '다임(10¢)', max: 3 },
+          { k: 'nickel', v: 5, one: 'nickel', many: 'nickels', koName: '니켈(5¢)', max: 3 },
+          { k: 'penny', v: 1, one: 'penny', many: 'pennies', koName: '페니(1¢)', max: 4 }
+        ];
+        for (var tries = 0; tries < 40; tries++) {
+          var use = defs.filter(function () { return rng() < 0.62; });
+          if (use.length < 2) continue;
+          if (use.length > 3) use = shuffleWith(use, rng).slice(0, 3);
+          use.sort(function (a, b) { return defs.indexOf(a) - defs.indexOf(b); });
+          var counts = {}, total = 0, labels = [], koLabels = [], expr = [], i, j;
+          for (i = 0; i < use.length; i++) {
+            var d = use[i]; var c = ri(rng, 1, d.max);
+            counts[d.k] = c; total += c * d.v;
+            labels.push(c + ' ' + (c === 1 ? d.one : d.many));
+            koLabels.push(d.koName + ' ' + c + '개');
+            for (j = 0; j < c; j++) expr.push(String(d.v));
+          }
+          if (total < 3 || total > 100) continue;
+          var q = ko
+            ? (koLabels.join(', ') + '가 있어요. 모두 몇 센트(¢)일까요?')
+            : ('How many cents are in ' + joinAnd(labels) + '?');
+          var wrong = [];
+          [total + 5, total - 5, total + 10, total - 10, total + 1, total - 1, total + 25, total - 25].forEach(function (v) {
+            if (v > 0 && v !== total && v <= 200) wrong.push(v + '¢');
+          });
+          return {
+            skill: ko ? '미국 동전' : 'US coins', q: q, read: q, ans: total + '¢', wrong: wrong,
+            explain: ko
+              ? ('동전의 값을 더해요: ' + expr.join(' + ') + ' = ' + total + '¢. (쿼터 25¢, 다임 10¢, 니켈 5¢, 페니 1¢)')
+              : ('A quarter is 25¢, a dime is 10¢, a nickel is 5¢, and a penny is 1¢. Add them: ' + expr.join(' + ') + ' = ' + total + '¢.'),
+            meta: { kind: 'coins', counts: { quarter: counts.quarter || 0, dime: counts.dime || 0, nickel: counts.nickel || 0, penny: counts.penny || 0 } }
+          };
+        }
+        var fbQ = ko ? '다임(10¢) 1개와 니켈(5¢) 1개가 있어요. 모두 몇 센트(¢)일까요?' : 'How many cents are in 1 dime and 1 nickel?';
+        return {
+          skill: ko ? '미국 동전' : 'US coins', q: fbQ, read: fbQ,
+          ans: '15¢', wrong: ['5¢', '20¢', '25¢'],
+          explain: ko ? '다임은 10¢, 니켈은 5¢예요. 10 + 5 = 15¢.' : 'A dime is 10¢ and a nickel is 5¢. 10 + 5 = 15¢.',
+          meta: { kind: 'coins', counts: { quarter: 0, dime: 1, nickel: 1, penny: 0 } }
+        };
+      }
+    },
+    time: {
+      make: function (rng, ko) {
+        var variants = ['read_o', 'read_half', 'plus30', 'plus30_h', 'minus30'];
+        var v = pick(rng, variants);
+        var h = ri(rng, 1, 12);
+        var nextH = (h % 12) + 1;
+        var prevH = h === 1 ? 12 : h - 1;
+        function ft(hh, mins) { return hh + ':' + pad2n(mins); }
+        var ans, wrong, q, explain, m0 = 0, delta = 0;
+        if (v === 'read_o') {
+          q = ko ? ('분침이 12를 가리키고 시침이 ' + h + '를 가리켜요. 몇 시일까요?')
+            : ('The minute hand points to 12 and the hour hand points to ' + h + '. What time is it?');
+          ans = ft(h, 0); m0 = 0; delta = 0;
+          wrong = [ft(h, 30), ft(nextH, 0), ft(prevH, 0)];
+          explain = ko ? ('분침이 12를 가리키면 정각이에요. 시침이 ' + h + '를 가리키니 지금은 ' + ans + '예요.')
+            : ('When the minute hand points to 12, it is o\'clock. The hour hand shows ' + h + ', so the time is ' + ans + '.');
+        } else if (v === 'read_half') {
+          q = ko ? ('분침이 6을 가리키고 시침이 ' + h + '와 ' + nextH + ' 사이에 있어요. 지금은 몇 시 몇 분일까요?')
+            : ('The minute hand points to 6 and the hour hand is halfway between ' + h + ' and ' + nextH + '. What time is it?');
+          ans = ft(h, 30); m0 = 30; delta = 0;
+          wrong = [ft(h, 0), ft(nextH, 30), ft(nextH, 0)];
+          explain = ko ? ('분침이 6을 가리키면 30분, 한 시간의 반이에요. 지금은 ' + ans + '예요.')
+            : ('When the minute hand points to 6, it is half past the hour. The time is ' + ans + '.');
+        } else if (v === 'plus30') {
+          q = ko ? (ft(h, 0) + '이에요. 30분 뒤는 몇 시일까요?')
+            : ('It is ' + ft(h, 0) + '. What time will it be in 30 minutes?');
+          ans = ft(h, 30); m0 = 0; delta = 30;
+          wrong = [ft(nextH, 0), ft(h, 0), ft(prevH, 30)];
+          explain = ko ? (ft(h, 0) + '에서 30분 뒤는 ' + ans + '예요.')
+            : ('30 minutes after ' + ft(h, 0) + ' is ' + ans + '.');
+        } else if (v === 'plus30_h') {
+          q = ko ? (ft(h, 30) + '이에요. 30분 뒤는 몇 시일까요?')
+            : ('It is ' + ft(h, 30) + '. What time will it be in 30 minutes?');
+          ans = ft(nextH, 0); m0 = 30; delta = 30;
+          wrong = [ft(nextH, 30), ft(h, 0), ft(h, 30)];
+          explain = ko ? (ft(h, 30) + '에서 30분 뒤면 다음 시가 돼요: ' + ans + '.')
+            : ('30 minutes after ' + ft(h, 30) + ' makes the next hour: ' + ans + '.');
+        } else {
+          q = ko ? (ft(h, 0) + '이에요. 30분 전은 몇 시였을까요?')
+            : ('It is ' + ft(h, 0) + '. What time was it 30 minutes ago?');
+          ans = ft(prevH, 30); m0 = 0; delta = -30;
+          wrong = [ft(prevH, 0), ft(h, 30), ft(h, 0)];
+          explain = ko ? (ft(h, 0) + '에서 30분 전은 ' + ans + '예요.')
+            : ('30 minutes before ' + ft(h, 0) + ' is ' + ans + '.');
+        }
+        return { skill: ko ? '시계 보기' : 'Telling time', q: q, read: q, explain: explain, ans: ans, wrong: wrong, meta: { kind: 'time', h: h, m: m0, delta: delta } };
+      }
+    },
+    length: {
+      make: function (rng, ko) {
+        var f = ri(rng, 1, 4);
+        var d = ri(rng, 1, 10);
+        var i = f * 12 + (rng() < 0.5 ? -d : d);
+        if (i < 1 || i === f * 12) i = f * 12 + d;
+        var ftVal = f * 12;
+        var askLonger = rng() < 0.5;
+        var ftTxt = ko ? (f + '피트') : (f + (f === 1 ? ' foot' : ' feet'));
+        var inTxt = ko ? (i + '인치') : (i + ' inches');
+        var eqTxt = ko ? '같아요' : 'They are equal';
+        var unTxt = ko ? '알 수 없어요' : 'Cannot tell';
+        var ftLonger = ftVal > i;
+        var correctTxt = askLonger ? (ftLonger ? ftTxt : inTxt) : (ftLonger ? inTxt : ftTxt);
+        var q = ko
+          ? (ftTxt + '와 ' + inTxt + ' 중 어느 것이 더 ' + (askLonger ? '길까요?' : '짧을까요?'))
+          : ('Which is ' + (askLonger ? 'longer' : 'shorter') + ': ' + ftTxt + ' or ' + inTxt + '?');
+        var explain;
+        if (ko) {
+          explain = f === 1
+            ? ('1피트는 12인치예요. 1피트는 12인치이니 더 ' + (askLonger ? '긴' : '짧은') + ' 것은 ' + correctTxt + '예요.')
+            : ('1피트는 12인치예요. ' + f + '피트는 ' + ftVal + '인치이니 더 ' + (askLonger ? '긴' : '짧은') + ' 것은 ' + correctTxt + '예요.');
+        } else {
+          explain = f === 1
+            ? ('1 foot = 12 inches. ' + ftTxt + ' is 12 inches, so the ' + (askLonger ? 'longer' : 'shorter') + ' one is ' + correctTxt + '.')
+            : ('1 foot = 12 inches, so ' + f + ' feet = ' + ftVal + ' inches. The ' + (askLonger ? 'longer' : 'shorter') + ' one is ' + correctTxt + '.');
+        }
+        return {
+          skill: ko ? '길이 비교' : 'Compare lengths', q: q, read: q, explain: explain,
+          ans: correctTxt, wrong: [ftTxt, inTxt, eqTxt, unTxt],
+          meta: { kind: 'length', feet: f, inches: i, ask: askLonger ? 'longer' : 'shorter' }
+        };
+      }
+    },
+    pattern: {
+      make: function (rng, ko) {
+        var step = pick(rng, [2, 3, 4, 5, 10]);
+        var dec = rng() < 0.35;
+        var blankIdx = ri(rng, 1, 4);
+        var seq = [], i;
+        if (!dec) {
+          var start = ri(rng, 1, 20);
+          for (i = 0; i < 5; i++) seq.push(start + step * i);
+        } else {
+          var top = step * 4 + ri(rng, 1, 20);
+          for (i = 0; i < 5; i++) seq.push(top - step * i);
+        }
+        var ans = seq[blankIdx];
+        var shown = seq.map(function (v, ix) { return ix === blankIdx ? '___' : String(v); }).join(', ');
+        var spoken = seq.map(function (v, ix) { return ix === blankIdx ? (ko ? '빈칸' : 'blank') : String(v); }).join(', ');
+        var prev = seq[blankIdx - 1];
+        return {
+          skill: ko ? '수 규칙' : 'Number patterns',
+          q: shown + (ko ? ' — 빈칸에 들어갈 수는 무엇일까요?' : ' — what is the missing number?'),
+          read: ko ? ('규칙을 찾아보세요: ' + spoken + '. 빠진 수는 무엇일까요?') : ('Look at the pattern: ' + spoken + '. What number is missing?'),
+          explain: ko
+            ? ('이 규칙은 매번 ' + step + '씩 ' + (dec ? '빼요' : '더해요') + '. ' + prev + (dec ? ' − ' : ' + ') + step + ' = ' + ans + '.')
+            : ('The pattern ' + (dec ? 'subtracts ' : 'adds ') + step + ' each time. ' + prev + (dec ? ' − ' : ' + ') + step + ' = ' + ans + '.'),
+          ans: ans, wrong: wrongNums(ans, [1, -1, 2, -2, step, -step, 2 * step, -2 * step], 1, 200),
+          meta: { kind: 'pattern', seq: seq, blankIdx: blankIdx, step: step, dir: dec ? -1 : 1 }
+        };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------ Grades 3–5 */
+  var G35 = {
+    mul: {
+      make: function (rng, ko) {
+        var a = ri(rng, 2, 12), b = ri(rng, 2, 12), ans = a * b;
+        var explain = b > 2
+          ? a + ' × ' + b + ' = ' + a + ' × ' + (b - 1) + ' + ' + a + ' = ' + (a * (b - 1)) + ' + ' + a + ' = ' + ans + (ko ? '예요.' : '.')
+          : a + ' × 2 = ' + a + ' + ' + a + ' = ' + ans + (ko ? '예요.' : '.');
+        return {
+          skill: ko ? '곱셈 구구' : 'Multiplication facts', q: a + ' × ' + b + ' = ?',
+          read: ko ? (a + ' 곱하기 ' + b + '는 얼마일까요?') : ('What is ' + a + ' times ' + b + '?'),
+          explain: explain, ans: ans, wrong: wrongNums(ans, [1, -1, a, -a, b, -b, a + b, -(a + b)], 1, 400),
+          meta: { kind: 'mul', x: a, y: b }
+        };
+      }
+    },
+    div: {
+      make: function (rng, ko) {
+        var d = ri(rng, 2, 12), qv = ri(rng, 2, 12), n = d * qv;
+        return {
+          skill: ko ? '나눗셈 구구' : 'Division facts', q: n + ' ÷ ' + d + ' = ?',
+          read: ko ? (n + ' 나누기 ' + d + '는 얼마일까요?') : ('What is ' + n + ' divided by ' + d + '?'),
+          explain: ko ? (d + ' × ' + qv + ' = ' + n + '이니까 ' + n + ' ÷ ' + d + ' = ' + qv + '.')
+            : (d + ' × ' + qv + ' = ' + n + ', so ' + n + ' ÷ ' + d + ' = ' + qv + '.'),
+          ans: qv, wrong: wrongNums(qv, [1, -1, 2, -2, 3, -3, 4, -4, d, -d], 1, 60),
+          meta: { kind: 'div', dividend: n, divisor: d }
+        };
+      }
+    },
+    fracadd: {
+      make: function (rng, ko) {
+        var d = 3, a = 1, b = 1, s = 2, tries;
+        for (tries = 0; tries < 60; tries++) {
+          d = ri(rng, 3, 12);
+          a = ri(rng, 1, d - 2);
+          b = ri(rng, 1, d - a);
+          s = a + b;
+          if (s > d) continue;
+          if (s < d && gcd(s, d) !== 1) continue;
+          break;
+        }
+        var ans = s === d ? '1' : (s + '/' + d);
+        var wrong = [];
+        function add(n, dn) {
+          if (n < 1 || dn < 2) return;
+          if (n > dn) return;                  /* proper fractions only */
+          if (n * d === dn * s) return;        /* never equivalent to the answer */
+          if (s !== d && n === dn) return;     /* no "d/d" distractor for a proper answer */
+          var str = n + '/' + dn;
+          if (str !== ans && wrong.indexOf(str) < 0) wrong.push(str);
+        }
+        if (s === d) {
+          add(a, d); add(b, d); add(d - 1, d);
+          add(d + 1, d + 2); add(d, d + 2); add(d - 2, d);
+          add(d + 2, d + 3); add(1, 2);
+        } else {
+          add(s, d + d); add(s + 1, d); add(s - 1, d); add(s, d + 1);
+          add(d - s, d); add(s + 2, d); add(s, d + 2); add(s + 1, d + 1); add(1, d);
+        }
+        return {
+          skill: ko ? '분수 덧셈' : 'Adding fractions', q: a + '/' + d + ' + ' + b + '/' + d + ' = ?',
+          read: ko ? (d + '분의 ' + a + ' 더하기 ' + d + '분의 ' + b + '. 얼마일까요?')
+            : ('What is ' + fracWord(a, d) + ' plus ' + fracWord(b, d) + '?'),
+          explain: ko
+            ? (s === d
+              ? ('분모가 같으니 분자끼리 더해요: ' + a + ' + ' + b + ' = ' + s + '. ' + s + '/' + d + ' = 1이에요.')
+              : ('분모가 같으니 분자끼리 더해요: ' + a + ' + ' + b + ' = ' + s + '. 답은 ' + s + '/' + d + '예요.'))
+            : (s === d
+              ? ('The denominators match, so add the tops: ' + a + ' + ' + b + ' = ' + s + '. ' + s + '/' + d + ' = 1.')
+              : ('The denominators match, so add the tops: ' + a + ' + ' + b + ' = ' + s + '. The answer is ' + s + '/' + d + '.')),
+          ans: ans, wrong: wrong,
+          meta: { kind: 'fracadd', a: a, b: b, d: d, ansNum: s === d ? 1 : s, ansDen: s === d ? 1 : d }
+        };
+      }
+    },
+    fraccmp: {
+      make: function (rng, ko) {
+        var n1, d1, n2, d2, sameDen = rng() < 0.55;
+        if (sameDen) {
+          d1 = d2 = ri(rng, 3, 12);
+          n1 = ri(rng, 1, d1 - 1);
+          do { n2 = ri(rng, 1, d2 - 1); } while (n2 === n1);
+        } else {
+          n1 = n2 = ri(rng, 1, 3);
+          d1 = ri(rng, n1 + 1, 12);
+          do { d2 = ri(rng, n1 + 1, 12); } while (d2 === d1);
+        }
+        var f1 = n1 + '/' + d1, f2 = n2 + '/' + d2;
+        var f1Greater = n1 * d2 > n2 * d1;
+        var correct = f1Greater ? f1 : f2;
+        return {
+          skill: ko ? '분수 비교' : 'Comparing fractions',
+          q: ko ? ('두 분수 ' + f1 + ', ' + f2 + ' 중 어느 것이 더 클까요?')
+            : ('Which fraction is greater: ' + f1 + ' or ' + f2 + '?'),
+          read: ko ? ('어느 분수가 더 클까요? ' + d1 + '분의 ' + n1 + ' 그리고 ' + d2 + '분의 ' + n2)
+            : ('Which fraction is greater: ' + fracWord(n1, d1) + ' or ' + fracWord(n2, d2) + '?'),
+          explain: ko
+            ? (sameDen
+              ? ('분모가 같으면 분자가 큰 분수가 더 커요. 답은 ' + correct + '예요.')
+              : ('분자가 같으면 분모가 작은 분수가 더 커요. 답은 ' + correct + '예요.'))
+            : (sameDen
+              ? ('With the same denominator, the fraction with the larger numerator is greater: ' + correct + ' is greater.')
+              : ('With the same numerator, the fraction with the smaller denominator has bigger pieces, so ' + correct + ' is greater.')),
+          ans: correct, wrong: [f1, f2, ko ? '같아요' : 'They are equal', ko ? '알 수 없어요' : 'Cannot tell'],
+          meta: { kind: 'fraccmp', n1: n1, d1: d1, n2: n2, d2: d2 }
+        };
+      }
+    },
+    fracsimp: {
+      make: function (rng, ko) {
+        var r = pick(rng, [2, 3, 4, 5, 6]);
+        var k = pick(rng, [2, 2, 3, 4]);
+        var m = ri(rng, 1, r - 1);
+        if (gcd(m, r) !== 1) m = 1;
+        var num = m * k, den = r * k;
+        var ans = m + '/' + r;
+        var wrong = [];
+        function add(n, dn) {
+          if (n < 1 || dn < 2) return;
+          if (n >= dn) return;
+          if (n * r === dn * m) return;         /* never equivalent to the answer */
+          var str = n + '/' + dn;
+          if (str === ans || str === num + '/' + den) return;
+          if (wrong.indexOf(str) < 0) wrong.push(str);
+        }
+        add(m, r + 1); add(m + 1, r); add(m, r + 2); add(m + 2, r + 1);
+        add(m + 1, r + 1); add(num - 1, den); add(num, den - 1); add(m + 1, r + 2);
+        add(m - 1, r); add(m, r - 1);
+        return {
+          skill: ko ? '분수 약분' : 'Simplifying fractions',
+          q: ko ? (num + '/' + den + '의 값을 약분해서 가장 간단하게 나타내면?') : ('Write ' + num + '/' + den + ' in simplest form.'),
+          read: ko ? ('분수 ' + den + '분의 ' + num + ', 약분해 보세요.') : ('Simplify the fraction ' + num + ' over ' + den + '.'),
+          explain: ko
+            ? ('위와 아래를 ' + k + '로 나눠요: ' + num + ' ÷ ' + k + ' = ' + m + ', ' + den + ' ÷ ' + k + ' = ' + r + '. 그래서 ' + num + '/' + den + ' = ' + m + '/' + r + '예요.')
+            : ('Divide the top and the bottom by ' + k + ': ' + num + ' ÷ ' + k + ' = ' + m + ', ' + den + ' ÷ ' + k + ' = ' + r + '. So ' + num + '/' + den + ' = ' + m + '/' + r + '.'),
+          ans: ans, wrong: wrong,
+          meta: { kind: 'fracsimp', num: num, den: den, ansNum: m, ansDen: r }
+        };
+      }
+    },
+    decimal: {
+      make: function (rng, ko) {
+        function dec(c) { return Math.floor(c / 100) + '.' + pad2n(c % 100); }
+        var items = [
+          { en: 'pencil', ko: '연필' }, { en: 'eraser', ko: '지우개' }, { en: 'notebook', ko: '공책' },
+          { en: 'sticker', ko: '스티커' }, { en: 'juice box', ko: '주스 팩' }, { en: 'apple', ko: '사과' },
+          { en: 'crayon', ko: '크레용' }, { en: 'marker', ko: '마커펜' }
+        ];
+        function itemName(it) { return ko ? it.ko : it.en; }
+        var v = pick(rng, ['decadd', 'decsub', 'moneyadd', 'moneysub']);
+        var aC, bC, ansC, q, read, explain;
+        if (v === 'decadd') {
+          aC = ri(rng, 10, 149); bC = ri(rng, 10, 99); ansC = aC + bC;
+          q = dec(aC) + ' + ' + dec(bC) + ' = ?';
+          read = ko ? (dec(aC) + ' 더하기 ' + dec(bC) + '는 얼마일까요?') : ('What is ' + dec(aC) + ' plus ' + dec(bC) + '?');
+          explain = ko ? ('소수점을 맞춰 더해요: ' + dec(aC) + ' + ' + dec(bC) + ' = ' + dec(ansC) + '.')
+            : ('Line up the decimal points: ' + dec(aC) + ' + ' + dec(bC) + ' = ' + dec(ansC) + '.');
+        } else if (v === 'decsub') {
+          aC = ri(rng, 40, 249); bC = ri(rng, 10, aC - 10); ansC = aC - bC;
+          q = dec(aC) + ' − ' + dec(bC) + ' = ?';
+          read = ko ? (dec(aC) + ' 빼기 ' + dec(bC) + '는 얼마일까요?') : ('What is ' + dec(aC) + ' minus ' + dec(bC) + '?');
+          explain = ko ? ('소수점을 맞춰 빼요: ' + dec(aC) + ' − ' + dec(bC) + ' = ' + dec(ansC) + '.')
+            : ('Line up the decimal points: ' + dec(aC) + ' − ' + dec(bC) + ' = ' + dec(ansC) + '.');
+        } else if (v === 'moneyadd') {
+          var i1 = pick(rng, items), i2 = pick(rng, items);
+          while (i2 === i1) i2 = pick(rng, items);
+          aC = ri(rng, 15, 199); bC = ri(rng, 15, 149); ansC = aC + bC;
+          q = ko
+            ? (itemName(i1) + ' 하나는 $' + dec(aC) + ', ' + itemName(i2) + ' 하나는 $' + dec(bC) + '예요. 모두 얼마일까요?')
+            : ('One ' + i1.en + ' costs $' + dec(aC) + ' and one ' + i2.en + ' costs $' + dec(bC) + '. How much do they cost in all?');
+          read = q;
+          explain = ko ? ('$' + dec(aC) + ' + $' + dec(bC) + ' = $' + dec(ansC) + '. 소수점을 맞춰 더해요.')
+            : ('$' + dec(aC) + ' + $' + dec(bC) + ' = $' + dec(ansC) + '. Line up the decimal points and add.');
+        } else {
+          var pay = pick(rng, [500, 1000, 2000]);
+          var price = ri(rng, 50, pay - 50);
+          var item = pick(rng, items);
+          aC = pay; bC = price; ansC = pay - price;
+          q = ko
+            ? ('$' + dec(pay) + ' 지폐로 ' + itemName(item) + ' 하나($' + dec(price) + ')를 샀어요. 거스름돈은 얼마일까요?')
+            : ('You pay with a $' + dec(pay) + ' bill for one ' + item.en + ' that costs $' + dec(price) + '. How much change do you get?');
+          read = q;
+          explain = ko ? ('지폐에서 가격을 빼요: $' + dec(pay) + ' − $' + dec(price) + ' = $' + dec(ansC) + '.')
+            : ('Subtract the price from the bill: $' + dec(pay) + ' − $' + dec(price) + ' = $' + dec(ansC) + '.');
+        }
+        var money = (v === 'moneyadd' || v === 'moneysub');
+        function fmt(c) { return (money ? '$' : '') + dec(c); }
+        var wrong = [];
+        [ansC + 10, ansC - 10, ansC + 1, ansC - 1, ansC + 5, ansC - 5, ansC + 100, ansC - 100].forEach(function (c) {
+          if (c > 0 && c !== ansC) { var s = fmt(c); if (wrong.indexOf(s) < 0) wrong.push(s); }
+        });
+        return {
+          skill: ko ? '소수와 돈 계산' : 'Decimals & money', q: q, read: read, explain: explain, ans: fmt(ansC), wrong: wrong,
+          meta: { kind: 'decimal', variant: v, aC: aC, bC: bC, ansC: ansC }
+        };
+      }
+    },
+    units: {
+      make: function (rng, ko) {
+        var v = pick(rng, ['ft_in', 'yd_ft', 'lb_oz', 'in_ft', 'yd_in', 'temp']);
+        var q, read, explain, ans, wrong, meta = { kind: 'units', variant: v };
+        if (v === 'ft_in') {
+          var n1 = ri(rng, 2, 6), a1 = n1 * 12;
+          q = ko ? (n1 + '피트는 몇 인치일까요?') : ('How many inches are in ' + n1 + ' feet?'); read = q;
+          explain = ko ? ('1피트 = 12인치예요. ' + n1 + ' × 12 = ' + a1 + '인치.') : ('1 foot = 12 inches. Multiply: ' + n1 + ' × 12 = ' + a1 + ' inches.');
+          ans = unitOne(ko, a1, 'inches');
+          wrong = unitChoices(ko, wrongNums(a1, [12, -12, 1, -1, 2, -2, 6, -6], 1, 500).map(Number), 'inches');
+          meta.n = n1;
+        } else if (v === 'yd_ft') {
+          var n2 = ri(rng, 2, 5), a2 = n2 * 3;
+          q = ko ? (n2 + '야드는 몇 피트일까요?') : ('How many feet are in ' + n2 + ' yards?'); read = q;
+          explain = ko ? ('1야드 = 3피트예요. ' + n2 + ' × 3 = ' + a2 + '피트.') : ('1 yard = 3 feet. Multiply: ' + n2 + ' × 3 = ' + a2 + ' feet.');
+          ans = unitOne(ko, a2, 'feet');
+          wrong = unitChoices(ko, wrongNums(a2, [1, -1, 2, -2, 3, -3, 12, -12], 1, 200).map(Number), 'feet');
+          meta.n = n2;
+        } else if (v === 'lb_oz') {
+          var n3 = ri(rng, 2, 5), a3 = n3 * 16;
+          q = ko ? (n3 + '파운드는 몇 온스일까요?') : ('How many ounces are in ' + n3 + ' pounds?'); read = q;
+          explain = ko ? ('1파운드 = 16온스예요. ' + n3 + ' × 16 = ' + a3 + '온스.') : ('1 pound = 16 ounces. Multiply: ' + n3 + ' × 16 = ' + a3 + ' ounces.');
+          ans = unitOne(ko, a3, 'ounces');
+          wrong = unitChoices(ko, wrongNums(a3, [16, -16, 1, -1, 2, -2, 12, -12], 1, 400).map(Number), 'ounces');
+          meta.n = n3;
+        } else if (v === 'in_ft') {
+          var n4 = pick(rng, [24, 36, 48, 60, 72]), a4 = n4 / 12;
+          q = ko ? (n4 + '인치는 몇 피트일까요?') : ('How many feet are in ' + n4 + ' inches?'); read = q;
+          explain = ko ? ('1피트 = 12인치예요. ' + n4 + ' ÷ 12 = ' + a4 + '피트.') : ('1 foot = 12 inches. Divide: ' + n4 + ' ÷ 12 = ' + a4 + ' feet.');
+          ans = unitOne(ko, a4, 'feet');
+          wrong = unitChoices(ko, wrongNums(a4, [1, -1, 2, -2, 3, -3, a4], 1, 100).map(Number), 'feet');
+          meta.n = n4;
+        } else if (v === 'yd_in') {
+          var n5 = ri(rng, 2, 4), a5 = n5 * 36;
+          q = ko ? (n5 + '야드는 몇 인치일까요?') : ('How many inches are in ' + n5 + ' yards?'); read = q;
+          explain = ko ? ('1야드 = 3피트 = 36인치예요. ' + n5 + ' × 36 = ' + a5 + '인치.') : ('1 yard = 3 feet = 36 inches. Multiply: ' + n5 + ' × 36 = ' + a5 + ' inches.');
+          ans = unitOne(ko, a5, 'inches');
+          wrong = unitChoices(ko, wrongNums(a5, [36, -36, 12, -12, 1, -1, 3, -3], 1, 500).map(Number), 'inches');
+          meta.n = n5;
+        } else {
+          var lo = ri(rng, 20, 70), diff = ri(rng, 5, 30), hi = lo + diff;
+          q = ko
+            ? ('최고 기온은 ' + hi + '°F, 최저 기온은 ' + lo + '°F였어요. 최고 기온은 최저 기온보다 몇 °F 더 높을까요?')
+            : ('The high temperature was ' + hi + '°F and the low was ' + lo + '°F. How many degrees warmer was the high?');
+          read = q;
+          explain = ko ? ('최고에서 최저를 빼요: ' + hi + ' − ' + lo + ' = ' + diff + '°F.') : ('Subtract the low from the high: ' + hi + ' − ' + lo + ' = ' + diff + '°F.');
+          ans = unitOne(ko, diff, 'F');
+          wrong = unitChoices(ko, wrongNums(diff, [1, -1, 2, -2, 10, -10, hi + lo, -(hi + lo)], 1, 200).map(Number), 'F');
+          meta.hi = hi; meta.lo = lo;
+        }
+        return { skill: ko ? '미국 단위 환산' : 'US units', q: q, read: read, explain: explain, ans: ans, wrong: wrong, meta: meta };
+      }
+    },
+    areaperim: {
+      make: function (rng, ko) {
+        var shape = rng() < 0.6 ? 'rect' : 'square';
+        var mode = rng() < 0.5 ? 'area' : 'perimeter';
+        var u = rng() < 0.5 ? { word: ko ? '인치' : 'inches', ab: 'in' } : { word: ko ? '피트' : 'feet', ab: 'ft' };
+        var l, w, ansV, q, explain, suf;
+        if (shape === 'rect') {
+          l = ri(rng, 3, 12); w = ri(rng, 2, l - 1);
+          if (mode === 'area') {
+            ansV = l * w; suf = areaSuffix(ko, u.ab);
+            q = ko ? ('가로 ' + l + u.word + ', 세로 ' + w + u.word + '인 직사각형이 있어요. 넓이는 얼마일까요?')
+              : ('A rectangle is ' + l + ' ' + u.word + ' long and ' + w + ' ' + u.word + ' wide. What is its area?');
+            explain = ko
+              ? ('넓이 = 가로 × 세로 = ' + l + ' × ' + w + ' = ' + ansV + areaSuffix(ko, u.ab) + '.')
+              : ('Area = length × width = ' + l + ' × ' + w + ' = ' + ansV + ' sq ' + u.ab + '.');
+          } else {
+            ansV = 2 * (l + w); suf = perimSuffix(ko, u.ab);
+            q = ko ? ('가로 ' + l + u.word + ', 세로 ' + w + u.word + '인 직사각형이 있어요. 둘레는 얼마일까요?')
+              : ('A rectangle is ' + l + ' ' + u.word + ' long and ' + w + ' ' + u.word + ' wide. What is its perimeter?');
+            explain = ko
+              ? ('둘레 = 2 × (가로 + 세로) = 2 × (' + l + ' + ' + w + ') = ' + ansV + perimSuffix(ko, u.ab) + '.')
+              : ('Perimeter = 2 × (length + width) = 2 × (' + l + ' + ' + w + ') = ' + ansV + ' ' + u.ab + '.');
+          }
+        } else {
+          l = w = ri(rng, 3, 12);
+          if (mode === 'area') {
+            ansV = l * l; suf = areaSuffix(ko, u.ab);
+            q = ko ? ('한 변이 ' + l + u.word + '인 정사각형이 있어요. 넓이는 얼마일까요?')
+              : ('A square has sides of ' + l + ' ' + u.word + '. What is its area?');
+            explain = ko
+              ? ('정사각형의 넓이 = 한 변 × 한 변 = ' + l + ' × ' + l + ' = ' + ansV + areaSuffix(ko, u.ab) + '.')
+              : ('Area of a square = side × side = ' + l + ' × ' + l + ' = ' + ansV + ' sq ' + u.ab + '.');
+          } else {
+            ansV = 4 * l; suf = perimSuffix(ko, u.ab);
+            q = ko ? ('한 변이 ' + l + u.word + '인 정사각형이 있어요. 둘레는 얼마일까요?')
+              : ('A square has sides of ' + l + ' ' + u.word + '. What is its perimeter?');
+            explain = ko
+              ? ('정사각형은 네 변의 길이가 같아요: ' + l + ' × 4 = ' + ansV + perimSuffix(ko, u.ab) + '.')
+              : ('A square has 4 equal sides: ' + l + ' × 4 = ' + ansV + ' ' + u.ab + '.');
+          }
+        }
+        var cands;
+        if (mode === 'area') {
+          cands = [shape === 'rect' ? 2 * (l + w) : 4 * l, l + w, ansV + l, ansV - l, ansV + w, ansV - w, ansV + 2, ansV - 2];
+        } else {
+          cands = [l * w, l + w, shape === 'rect' ? (2 * l + w) : (l + 2), shape === 'rect' ? (l + 2 * w) : (2 * l), ansV + 2, ansV - 2, ansV + 4, ansV - 4];
+        }
+        var wrong = [];
+        cands.forEach(function (v) { if (v > 0 && v !== ansV) { var s = v + suf; if (wrong.indexOf(s) < 0) wrong.push(s); } });
+        return {
+          skill: ko ? '넓이와 둘레' : 'Area & perimeter', q: q, read: q, explain: explain, ans: ansV + suf, wrong: wrong,
+          meta: { kind: 'areaperim', shape: shape, mode: mode, l: l, w: w, ua: u.ab }
+        };
+      }
+    }
+  };
+
+  function defsFor(band) { return band === 'g35' ? G35 : G12; }
+  function kindsFor(band) { return Object.keys(defsFor(band)); }
+  function makeId(band, kind, seed) { return 'gen-' + band + '-' + kind + '-' + (seed >>> 0); }
+  function curLang() { return (typeof App !== 'undefined' && App && App.lang === 'ko') ? 'ko' : 'en'; }
+
+  function build(band, kind, seed) {
+    var defs = defsFor(band); var def = defs[kind];
+    if (!def) return null;
+    seed = seed >>> 0;
+    var lang = curLang();
+    var ko = lang === 'ko';
+    var rng = mulberry32((seed ^ 0x9E3779B9) >>> 0);
+    var r;
+    try { r = def.make(rng, ko); } catch (e) { return null; }
+    if (!r || r.ans === undefined || r.ans === null || r.ans === '') return null;
+    var ans = String(r.ans); var wrong = [];
+    (r.wrong || []).forEach(function (w) {
+      if (w === null || w === undefined) return;
+      w = String(w);
+      if (w === ans) return;
+      if (wrong.indexOf(w) >= 0) return;
+      wrong.push(w);
+    });
+    if (wrong.length < 3) return null;
+    var choices = shuffleWith([ans, wrong[0], wrong[1], wrong[2]], rng);
+    var meta = r.meta || {};
+    meta.lang = lang;
+    return {
+      id: makeId(band, kind, seed), band: band, subject: 'math', skill: r.skill,
+      q: r.q, choices: choices, a: choices.indexOf(ans), explain: r.explain, read: r.read,
+      math: true, gen: kind, meta: meta
+    };
+  }
+  function byId(id) {
+    var key = curLang() + '|' + id;
+    if (CACHE[key]) return CACHE[key];
+    var m = /^gen-(g12|g35)-([a-z]+)-(\d+)$/.exec(String(id || ''));
+    if (!m) return null;
+    var q = build(m[1], m[2], parseInt(m[3], 10));
+    if (q) CACHE[key] = q;
+    return q;
+  }
+  function sample(band, kind, n) {
+    var out = [], s;
+    for (s = 1; s <= (n || 100); s++) {
+      var q = byId(makeId(band, kind, s));
+      if (q) out.push(q);
+    }
+    return out;
+  }
+  return { kindsFor: kindsFor, makeId: makeId, byId: byId, sample: sample, build: build, MAX_SEED: MAX_SEED };
+})();
 
 /* ============================================================
    KID — 1-MIN FLASHCARDS · MISTAKE MONSTERS (battle) ·
@@ -2718,7 +3897,8 @@ function bindParentEditor() {
 
 function parentSettingsHTML() {
   var t = T();
-  return '<div class="p-card"><h3>' + esc(t.setLang) + '</h3>' +
+  return profilesCardHTML() + backupCardHTML() +
+    '<div class="p-card"><h3>' + esc(t.setLang) + '</h3>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         '<button class="p-btn ' + (App.lang === 'en' ? 'p-btn--primary' : '') + '" type="button" data-lang="en" aria-pressed="' + (App.lang === 'en' ? 'true' : 'false') + '">English</button>' +
         '<button class="p-btn ' + (App.lang === 'ko' ? 'p-btn--primary' : '') + '" type="button" data-lang="ko" aria-pressed="' + (App.lang === 'ko' ? 'true' : 'false') + '">한국어</button>' +
@@ -2733,6 +3913,64 @@ function parentSettingsHTML() {
       '<button class="p-btn p-btn--danger" type="button" id="btnReset">' + ic('i-trash') + '<span>' + esc(t.resetBtn) + '</span></button></div>' +
     '<div class="p-card"><h3>' + esc(t.aboutTitle) + '</h3><p class="p-muted">' + esc(t.aboutText) + '</p></div>';
 }
+
+/* ---------- Kid profiles card (max 3, nicknames only — COPPA) ---------- */
+function profilesCardHTML() {
+  var t = T(); var kids = getKids(); var activeId = StorageService.activeKid;
+  var html = '<div class="p-card" id="kidsCard"><h3>' + esc(t.kidsTitle) + '</h3>' +
+    '<p class="p-muted" style="margin-bottom:4px">' + esc(t.kidsDesc) + '</p>';
+  kids.forEach(function (k) {
+    var isActive = k.id === activeId;
+    html += '<div class="p-kid" data-kid="' + esc(k.id) + '" data-active="' + (isActive ? '1' : '0') + '">' +
+      '<div class="p-kid-head">' +
+        '<span class="p-kid-av" id="kav-' + esc(k.id) + '" style="background:' + esc(k.color) + '" aria-hidden="true">' + esc(k.emoji) + '</span>' +
+        '<div class="p-field" style="flex:1"><label for="kn-' + esc(k.id) + '">' + esc(t.kidName) + '</label>' +
+          '<input class="p-input" id="kn-' + esc(k.id) + '" type="text" maxlength="14" autocomplete="off" value="' + esc(k.name) + '" placeholder="' + esc(t.kidNamePh) + '"></div>' +
+        '<button class="p-btn p-btn--primary" type="button" data-kid-save="' + esc(k.id) + '">' + esc(t.save) + '</button>' +
+      '</div>' +
+      '<p class="p-err" id="ke-' + esc(k.id) + '" role="alert" style="margin:0"></p>' +
+      '<div class="p-kid-row"><span class="p-lb">' + esc(t.kidGrade) + '</span>' +
+        '<button class="p-pill' + (k.band === 'g12' ? ' on' : '') + '" type="button" data-kid-band="g12" data-kid-id="' + esc(k.id) + '" aria-pressed="' + (k.band === 'g12' ? 'true' : 'false') + '">' + esc(L().bands.g12) + '</button>' +
+        '<button class="p-pill' + (k.band === 'g35' ? ' on' : '') + '" type="button" data-kid-band="g35" data-kid-id="' + esc(k.id) + '" aria-pressed="' + (k.band === 'g35' ? 'true' : 'false') + '">' + esc(L().bands.g35) + '</button>' +
+      '</div>' +
+      '<div class="p-kid-row"><span class="p-lb">' + esc(t.kidAvatar) + '</span>' +
+        KID_EMOJIS.map(function (e) {
+          return '<button class="p-opt' + (k.emoji === e ? ' on' : '') + '" type="button" data-kid-emoji="' + e + '" data-kid-id="' + esc(k.id) + '" aria-pressed="' + (k.emoji === e ? 'true' : 'false') + '" aria-label="' + esc(e) + '">' + e + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="p-kid-row"><span class="p-lb">' + esc(t.kidColor) + '</span>' +
+        KID_COLORS.map(function (c) {
+          return '<button class="p-swatch' + (k.color === c ? ' on' : '') + '" type="button" style="background:' + c + '" data-kid-color="' + c + '" data-kid-id="' + esc(k.id) + '" aria-pressed="' + (k.color === c ? 'true' : 'false') + '" aria-label="' + esc(c) + '"></button>';
+        }).join('') +
+      '</div>' +
+      '<div class="p-kid-acts">' +
+        (isActive
+          ? '<span class="p-kid-now">● ' + esc(t.kidActive) + '</span>'
+          : '<button class="p-btn p-btn--sage" type="button" data-kid-switch="' + esc(k.id) + '">' + esc(t.kidSwitch) + '</button>') +
+        (kids.length > 1 ? '<button class="p-btn p-btn--danger" type="button" data-kid-del="' + esc(k.id) + '">' + ic('i-trash') + '<span>' + esc(t.kidDelete) + '</span></button>' : '') +
+      '</div>' +
+    '</div>';
+  });
+  if (kids.length < MAX_KIDS) {
+    html += '<button class="p-btn p-btn--primary" type="button" id="btnAddKid" style="width:100%;margin-top:4px">' + ic('i-plus') + '<span>' + esc(t.kidAdd) + ' (' + kids.length + '/' + MAX_KIDS + ')</span></button>';
+  } else {
+    html += '<p class="p-muted" style="margin-top:6px">' + esc(t.kidFull) + '</p>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ---------- Backup & Restore card ---------- */
+function backupCardHTML() {
+  var t = T();
+  return '<div class="p-card" id="backupCard"><h3>' + esc(t.bkTitle) + '</h3>' +
+    '<p class="p-muted" style="margin-bottom:10px">' + esc(t.bkDesc) + '</p>' +
+    '<div class="p-bk-actions">' +
+      '<button class="p-btn p-btn--primary" type="button" id="btnExport">' + ic('i-download') + '<span>' + esc(t.bkExport) + '</span></button>' +
+      '<button class="p-btn" type="button" id="btnImport">' + ic('i-upload') + '<span>' + esc(t.bkImport) + '</span></button>' +
+    '</div></div>';
+}
+
 function bindParentSettings() {
   var langs = document.querySelectorAll('#pBody [data-lang]');
   for (var i = 0; i < langs.length; i++) langs[i].addEventListener('click', function () { setLang(this.getAttribute('data-lang')); });
@@ -2746,6 +3984,133 @@ function bindParentSettings() {
   });
   var reset = document.getElementById('btnReset');
   if (reset) reset.addEventListener('click', function () { sfx('tap'); openResetGate(); });
+  bindKidSettings();
+  var ex = document.getElementById('btnExport');
+  if (ex) ex.addEventListener('click', function () { sfx('tap'); openExportModal(); });
+  var im = document.getElementById('btnImport');
+  if (im) im.addEventListener('click', function () { sfx('tap'); openImportModal(); });
+}
+
+function bindKidSettings() {
+  var body = document.getElementById('pBody');
+  var saves = body.querySelectorAll('[data-kid-save]');
+  for (var i = 0; i < saves.length; i++) saves[i].addEventListener('click', function () {
+    var id = this.getAttribute('data-kid-save'); var t = T();
+    var el = document.getElementById('kn-' + id); var err = document.getElementById('ke-' + id);
+    var name = String((el && el.value) || '').trim();
+    if (name.length < 1 || name.length > 14) { if (err) err.textContent = t.kidErrName; sfx('wrong'); return; }
+    updateKid(id, { name: name });
+    sfx('correct'); toast(t.kidSaved); renderParent();
+  });
+  var bands = body.querySelectorAll('[data-kid-band]');
+  for (var b = 0; b < bands.length; b++) bands[b].addEventListener('click', function () {
+    updateKid(this.getAttribute('data-kid-id'), { band: this.getAttribute('data-kid-band') }); sfx('tap'); renderParent();
+  });
+  var emojis = body.querySelectorAll('[data-kid-emoji]');
+  for (var e = 0; e < emojis.length; e++) emojis[e].addEventListener('click', function () {
+    updateKid(this.getAttribute('data-kid-id'), { emoji: this.getAttribute('data-kid-emoji') }); sfx('tap'); renderParent();
+  });
+  var cols = body.querySelectorAll('[data-kid-color]');
+  for (var c = 0; c < cols.length; c++) cols[c].addEventListener('click', function () {
+    updateKid(this.getAttribute('data-kid-id'), { color: this.getAttribute('data-kid-color') }); sfx('tap'); renderParent();
+  });
+  var sws = body.querySelectorAll('[data-kid-switch]');
+  for (var s = 0; s < sws.length; s++) sws[s].addEventListener('click', function () {
+    var id = this.getAttribute('data-kid-switch'); sfx('tap');
+    if (switchKid(id)) { var nm = activeKid().name; exitParentToKid(); toast(fmt(T().kidSwitched, { name: nm })); }
+  });
+  var dels = body.querySelectorAll('[data-kid-del]');
+  for (var d = 0; d < dels.length; d++) dels[d].addEventListener('click', function () {
+    sfx('tap'); openKidDeleteConfirm(this.getAttribute('data-kid-del'));
+  });
+  var add = document.getElementById('btnAddKid');
+  if (add) add.addEventListener('click', function () {
+    var kid = addKid();
+    if (kid) { sfx('correct'); renderParent(); toast(fmt(T().kidAdded, { name: kid.name })); }
+  });
+}
+
+function openKidDeleteConfirm(id) {
+  var t = T(); var k = kidById(id); if (!k) return;
+  if (getKids().length <= 1) { toast(t.kidLast); return; }
+  openPModal('<h2>' + esc(fmt(t.kidDeleteTitle, { name: k.name })) + '</h2><p>' + esc(t.kidDeleteDesc) + '</p>' +
+    '<div class="pmodal-actions"><button class="p-btn" type="button" id="kidDelNo">' + esc(t.close) + '</button>' +
+    '<button class="p-btn p-btn--danger" type="button" id="kidDelYes">' + ic('i-trash') + '<span>' + esc(t.kidDelete) + '</span></button></div>');
+  document.getElementById('kidDelNo').addEventListener('click', function () { closePModal(); });
+  document.getElementById('kidDelYes').addEventListener('click', function () {
+    var res = deleteKid(id); closePModal();
+    if (res && res.ok) { sfx('stamp'); toast(fmt(T().kidDeleted, { name: k.name })); renderParent(); }
+    else if (res && res.err === 'last') toast(t.kidLast);
+  });
+}
+
+/* ---------- Export / Import backup code ---------- */
+function openExportModal() {
+  var t = T();
+  openPModal('<h2>' + esc(t.bkExportTitle) + '</h2><p>' + esc(t.bkExportDesc) + '</p>' +
+    '<button class="p-btn" type="button" id="bkProof" aria-pressed="false" style="align-self:flex-start">' + esc(t.bkProofOff) + '</button>' +
+    '<textarea class="p-report-text p-code" id="bkCode" readonly rows="7" aria-label="' + esc(t.bkCodeLabel) + '"></textarea>' +
+    '<p class="p-err" id="bkStatus" role="status" style="color:#556173"></p>' +
+    '<div class="pmodal-actions"><button class="p-btn" type="button" id="bkClose">' + esc(t.close) + '</button>' +
+    '<button class="p-btn p-btn--primary" type="button" id="bkCopy">' + ic('i-copy') + '<span>' + esc(t.bkCopy) + '</span></button></div>');
+  var inc = false;
+  function refresh() {
+    var ta = document.getElementById('bkCode'); if (!ta) return;
+    ta.value = exportBackupCode(inc);
+  }
+  refresh();
+  document.getElementById('bkProof').addEventListener('click', function () {
+    inc = !inc;
+    this.setAttribute('aria-pressed', inc ? 'true' : 'false');
+    this.textContent = inc ? t.bkProofOn : t.bkProofOff;
+    sfx('tap'); refresh();
+  });
+  document.getElementById('bkClose').addEventListener('click', function () { closePModal(); });
+  document.getElementById('bkCopy').addEventListener('click', function () { tryCopyBackup(); });
+}
+function tryCopyBackup() {
+  var ta = document.getElementById('bkCode'); var st = document.getElementById('bkStatus');
+  if (!ta) return;
+  var ok = false;
+  try {
+    ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  if (st) { st.textContent = ok ? T().copyDone : T().bkCopyManual; st.style.color = ok ? '#2F855A' : '#556173'; }
+}
+function openImportModal() {
+  var t = T();
+  openPModal('<h2>' + esc(t.bkImportTitle) + '</h2><p>' + esc(t.bkImportDesc) + '</p>' +
+    '<textarea class="p-report-text p-code" id="bkIn" rows="6" placeholder="' + esc(t.bkPastePh) + '" aria-label="' + esc(t.bkCodeLabel) + '"></textarea>' +
+    '<p class="p-err" id="bkInErr" role="alert"></p>' +
+    '<div class="pmodal-actions"><button class="p-btn" type="button" id="bkInCancel">' + esc(t.close) + '</button>' +
+    '<button class="p-btn p-btn--primary" type="button" id="bkInCheck">' + esc(t.bkCheck) + '</button></div>');
+  document.getElementById('bkInCancel').addEventListener('click', function () { closePModal(); });
+  document.getElementById('bkInCheck').addEventListener('click', function () {
+    var ta = document.getElementById('bkIn');
+    var r = parseBackupCode(ta ? ta.value : '');
+    if (!r.ok) { document.getElementById('bkInErr').textContent = r.err; sfx('wrong'); return; }
+    sfx('correct');
+    openImportConfirm(r);
+  });
+}
+function openImportConfirm(r) {
+  var t = T();
+  var kidsN = (r.data && Array.isArray(r.data.kids)) ? r.data.kids.length : 1;
+  var recN = Object.keys(r.data || {}).length;
+  openPModal('<h2>' + esc(t.bkConfirmTitle) + '</h2>' +
+    '<p>' + esc(fmt(t.bkConfirmDesc, { date: fmtDateTime(r.ts), k: kidsN, n: recN })) + '</p>' +
+    '<div class="pmodal-actions"><button class="p-btn" type="button" id="bkNo">' + esc(t.close) + '</button>' +
+    '<button class="p-btn p-btn--primary" type="button" id="bkYes">' + esc(t.bkConfirmYes) + '</button></div>');
+  document.getElementById('bkNo').addEventListener('click', function () { closePModal(); });
+  document.getElementById('bkYes').addEventListener('click', function () {
+    applyBackupData(r.data);
+    closePModal();
+    App.parentTab = 'settings';
+    renderParent();
+    toast(T().bkDone);
+  });
 }
 function setLang(lang) {
   if (lang !== 'en' && lang !== 'ko') return;
@@ -2829,8 +4194,8 @@ function doResetAll() {
   StorageService.clearNamespace();
   App.settings = getSettings();
   App.lang = 'en'; App.band = 'g12';
-  App.parentUnlocked = false; App.quest = null; App.flash = null;
-  App.stack = []; App.parentTab = 'summary'; App.couponId = null;
+  App.parentUnlocked = false; App.quest = null; App.flash = null; App.battle = null;
+  App.stack = []; App.parentTab = 'summary'; App.couponId = null; App._hudCoinsPrev = null;
   hideParentScreens();
   document.documentElement.lang = L().htmlLang;
   applyChrome();
@@ -3118,11 +4483,24 @@ function bindStatic() {
   }, false);
 }
 
+/* ?lang=ko / ?lang=en in the URL picks the starting language (saved to settings until changed in Parent → Settings) */
+function urlLangParam() {
+  try {
+    var q = String((window.location && window.location.search) || '');
+    var m = /[?&]lang=(ko|en)(?:&|$)/i.exec(q);
+    return m ? m[1].toLowerCase() : null;
+  } catch (e) { return null; }
+}
+
 function boot() {
+  StorageService.init();   /* one-time legacy → k1 migration + active kid */
   bindStatic();
   App.settings = getSettings();
+  var ql = urlLangParam();
+  if (ql && App.settings.lang !== ql) { App.settings.lang = ql; saveSettings(App.settings); }
   App.lang = App.settings.lang === 'ko' ? 'ko' : 'en';
-  App.band = App.settings.band === 'g35' ? 'g35' : 'g12';
+  var ak = activeKid();
+  App.band = ak.band === 'g35' ? 'g35' : 'g12';
   document.documentElement.lang = L().htmlLang;
   applyChrome();
   App.screen = 'home';

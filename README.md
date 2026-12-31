@@ -2,7 +2,8 @@
 
 **미국 초등 K-5(만 6~11세) 자녀를 둔 가정을 위한 학습 퀘스트 & 보상 미니앱 — 공개 의견 수렴용 프로토타입**
 
-- 라이브 데모: https://8141118.github.io/study-hero-us/
+- 라이브 데모(미국판, English 기본): https://8141118.github.io/study-hero-us/
+- 한글 확인용 테스트 링크: https://8141118.github.io/study-hero-us/?lang=ko
 - 배포 방식: GitHub Pages (정적 파일 1개, `index.html` — 외부 스크립트·폰트·이미지·네트워크 요청 0)
 - 검색 노출 방지: `<meta name="robots" content="noindex,nofollow">` (링크를 아는 사람만 열람)
 
@@ -16,18 +17,19 @@
 아이(Kid Mode)가 매일 10문제 **Today's Quest**를 풀고, 틀린 문제는 **Mistake Monsters**가 되어 다시 맞히면 격파되며, 모은 코인으로 부모가 정해 둔 **Reward**(스크린타임·용돈 등)를 쿠폰으로 바꾸는 구조의 **K-5 학습 습관 앱**입니다.
 부모(Parent Mode)는 곱셈 관문 + PIN 뒤에서 **주간 리포트**(출석·푼 문제·정답률·취약 유형·격파 몬스터·코인)를 보고, 아이가 보낸 **찬스 요청**을 승인하고, **보상 목록**을 직접 편집합니다.
 
-- 언어: English 기본 / 한국어 전환 가능(부모 설정)
+- 언어: English 기본 / 한국어 전환 가능(부모 설정) — URL에 `?lang=ko`를 붙이면 처음부터 한국어로 열립니다(설정에서 바꾸기 전까지 유지)
 - 학년 밴드: **Grades 1–2**(6~8세) · **Grades 3–5**(8~11세)
-- 분량: 내장 문제 72문항 + 1분 플래시카드 52장 + 몬스터 12종 (전부 단일 파일에 내장)
+- 분량: 내장 문제 72문항 + **수학 동적 무한 생성기 14종**(Grades 1–2 6종 · Grades 3–5 8종) + 1분 플래시카드 52장 + 몬스터 12종 (전부 단일 파일에 내장)
+- 프로필: 다자녀 **최대 3명**(`Kid 1·Kid 2·Kid 3`, 실명 없이 별명·이모지·색상·학년) — 아이별 진행 데이터 완전 분리(`shu:k1:*` …)
 
 ## 2. 화면 구성
 
 | 탭 | 내용 |
 |---|---|
-| **Home** | 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응), Today's Quest CTA, Mom & Dad Chance, 1-Min Flashcards |
+| **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응), Today's Quest CTA, **Ask a Grown-Up**, 1-Min Flashcards |
 | **Monsters** | Mistake Monsters 도감 12종(미발견 실루엣 → 격파), 2번 맞히면 격파, 도감 카드에 `DEFEATED` 도장 |
 | **Rewards** | 부모가 정한 보상 티켓(주간 한도), 코인으로 교환 → Digital Coupon(코드) → 사용 처리 |
-| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`) |
+| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
 
 ## 3. 4축 검수 포인트
 
@@ -35,12 +37,14 @@
 
 1. **학습 설계 (Learning)**
    - 10문제 세션(과목 순환: Math · ELA · Science · Fun), 문제은행 72문항·플래시카드 52장이 학년 밴드별로 구분
+  - **수학은 퀘스트마다 새 문제**: 수학 4칸을 동적 생성기가 채웁니다 — G1–2: 20 이내 덧·뺄셈, 빠진 수, 미국 동전(penny/nickel/dime/quarter), 시계(정시·30분), inch/ft 길이 비교, 수 규칙 / G3–5: 곱셈·나눗셈(2~12), 분수 덧셈·비교·약분, 소수·`$` 돈 계산, 미국 단위(ft/in/yd/oz/lb/°F), 직사각형·정사각형 넓이·둘레. 문제 id(`gen-…`)로 저장되어 새로고침해도 같은 문제가 되살아납니다
+  - **미국 단위계 통일**: 미터법(cm·kg·L·°C) 0건 — 전 문제·플래시카드·생성기 전수 스캔
    - 첫 시도 정답에만 퀘스트 코인(+5) 지급, 오답은 즉시 정답·해설 제시 후 **Mistake Monster**로 등록 → 같은 유형을 다시 맞히면 격파(간격 반복의 축소판)
    - Grades 1–2는 **Read Aloud**(브라우저 TTS)와 2초 생각하기 게이지, Grades 3–5는 1.5초 게이지
    - 수학 문제의 "Show work" 사진 증빙(+2 코인): 이미지는 브라우저 안에서 640px JPEG로 축소되어 기기 로컬에만 저장
 
 2. **게임 손맛 · 동기부여 (Game Feel)**
-   - **환호 음성 3종 내장**(`Awesome!` / `Woohoo! Great job!` / `Nice!`) — 24kHz·32kbps MP3를 data URI로 파일에 심음, 사용자가 누른 순간에만 재생(외부 요청 0)
+   - **환호 음성 3종 내장**(`Awesome!` / `Woohoo! Great job!` / `Nice!`) — 24kHz·32kbps MP3를 data URI로 파일에 심음. **큰 순간에만 재생**: 퀘스트 클리어 · 몬스터 격파 · 쿠폰 해금(일반 정답은 가벼운 차임만)
    - **미션 축하 오버레이**: 퀘스트 완료(`QUEST CLEAR!`), 몬스터 격파(`MONSTER DEFEATED!`), 쿠폰 해금(`COUPON UNLOCKED!`) — 잉크 보더 감성 별·컨페티 36개 + 중앙 배너 + 팡파레, 약 2초 뒤 DOM 완전 제거
    - **코인 날아가기 + 숫자 롤업**: `+5` / `+3` 코인 획득 시 누른 위치에서 상단 코인 캡슐로 3~5개 비행 → 캡슐 pop + 상승 차임, 홈 HUD 숫자는 롤업
    - **콤보 음계**: 연속 정답 시 도→레→미→솔→높은 도로 차임 상승, **5연속 FEVER**에서 문제 카드에 은은한 Amber/Mint 글로우(네온 금지)
@@ -53,7 +57,7 @@
    - **Summary**: 출석/푼 문제/격파 몬스터/모은 코인 · 요일별 막대그래프(SVG) · 취약 유형 상위 4개 · 주간 리포트 문구 복사
    - **Chances**: 아이가 보낸 부탁(엄마/아빠, 하루 2회)을 OK / Maybe Later로 응답
    - **Rewards**: 보상 이름·코인·주간 한도 편집(검증 포함), 설정은 저장
-   - **Settings**: 언어 EN↔KO, PIN 변경, 전체 초기화(곱셈 관문 재확인)
+   - **Settings**: **Kid Profiles**(최대 3명 · 별명/이모지/색상/학년 편집 · 전환 · 삭제), **Backup & Restore**(`Export Backup Code` → `Import Backup Code`, LZW+base64 코드, 손풀이 사진은 기본 제외), 언어 EN↔KO, PIN 변경, 전체 초기화(곱셈 관문 재확인)
 
 4. **안전 · 프라이버시 · 기술 (Safety & Tech)**
    - **단일 HTML 파일**: 외부 스크립트·스타일·폰트·이미지·`fetch`·`XMLHttpRequest` 0건. 라이브 페이지의 네트워크 요청은 문서 자체 1건뿐
@@ -66,7 +70,8 @@
 
 - `index.html` 하나로 동작합니다(로컬에서 파일을 그대로 열어도 실행됨). 모바일 390×844 기준 설계, 360px·1280px까지 가로 넘침 0.
 - 내장 음성 3종은 파일 안에 base64로 들어 있어(총 약 21KB) 오프라인에서도 재생됩니다. 브라우저 자동재생 정책상 **사용자 탭 직후**에만 재생됩니다.
-- 저장값 키: `shu:settings`, `shu:coins`, `shu:xp`, `shu:streak`, `shu:rewardcfg`, `shu:daily:<날짜>`, `shu:quest:<날짜>`, `shu:monster:<id>`, `shu:chance:<id>`, `shu:redeem:<id>`, `shu:proof:<id>`
+- 저장값 키: 공용 `shu:settings`, `shu:kids`, `shu:active_kid`, `shu:rewardcfg` + 아이별 `shu:k1:*` / `shu:k2:*` / `shu:k3:*` (`coins`, `xp`, `streak`, `daily:<날짜>`, `quest:<날짜>`, `monster:<id>`, `chance:<id>`, `redeem:<id>`, `proof:<id>`). 이전 단일 키(`shu:coins` 등)는 첫 로딩에 `shu:k1:*`로 1회 안전 이전됩니다
+- `?lang=ko` 한글 모드에서는 UI 라벨과 **수학 생성기 문제·해설도 한국어**로 나오며, 미국 동전·단위·`$`·`°F` 개념은 그대로 유지됩니다
 - 초기화: Parents → Settings → Reset all data
 
 ## 5. 이런 의견을 듣고 싶습니다
