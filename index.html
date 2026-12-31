@@ -478,6 +478,20 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
 }
+/* bonus coins + custom rewards (Parent → Rewards) */
+.p-ed-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-bonus-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){.p-bonus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.p-bonus-chips{display:flex;flex-wrap:wrap;gap:8px}
+.p-pill.on{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
+.p-bonus-log{margin-top:12px;padding-top:10px;border-top:1px solid var(--p-line)}
+.p-bonus-h{font-size:12px;color:var(--p-muted);font-weight:600;margin:0 0 4px}
+.p-bonus-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:5px 0;font-size:13px;color:var(--p-text);border-bottom:1px dashed var(--p-line)}
+.p-bonus-item:last-child{border-bottom:0}
+.p-bonus-item b{font-weight:700;color:var(--p-navy);font-variant-numeric:tabular-nums}
+.p-bonus-rsn{flex:1;min-width:0;overflow-wrap:anywhere}
+.p-bonus-item small{color:var(--p-muted);font-size:12px}
+.reply.bonus{background:#FFF3D6}
 </style>
 </head>
 <body class="kid-body">
@@ -558,6 +572,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
     <div class="pet-meta"><span id="petLv"></span><span class="xpbar" aria-hidden="true"><i id="xpFill"></i></span></div>
     <button class="cta" id="btnQuest" type="button"><span class="cta-ic"><svg class="ic solid" aria-hidden="true"><use href="#i-play"></use></svg></span><span id="ctaText"></span></button>
     <div id="replyBanner"></div>
+    <div id="bonusBanner"></div>
     <div class="mini-row">
       <button class="mini-card" id="btnChance" type="button"><span class="mini-badge" id="chanceBadge">2/2</span><span class="mini-ico" style="background:#FFD9D9"><svg class="ic" aria-hidden="true"><use href="#i-heart"></use></svg></span><span class="mini-txt" id="chanceLabel"></span></button>
       <button class="mini-card" id="btnFlash" type="button"><span class="mini-ico" style="background:#DCEBFF"><svg class="ic" aria-hidden="true"><use href="#i-cards"></use></svg></span><span class="mini-txt" id="flashLabel"></span></button>
@@ -774,8 +789,18 @@ const LOCALE_CONFIG = {
       reqPending: 'Waiting for you', reqAnswered: 'Answered today', reqEmpty: 'No requests yet.',
       okBtn: 'OK!', laterBtn: 'Maybe Later', reqSent: 'Answer sent',
       rewEdDesc: 'Set the name, coin cost, and weekly limit.',
+      rewCustomTitle: 'Add Custom Reward', rewCustomDesc: 'Make your own reward — it appears in the kid’s Rewards tab right away.',
+      rewCustomAdd: 'Add', rewCustomAdded: '“{name}” added!', rewCustomFull: 'You can have up to 10 rewards.',
+      rewCustomErrName: 'Enter a name (1–24 letters).', rewCustomErrCoins: 'Coin cost must be 10–5000.', rewCustomErrLimit: 'Weekly limit must be 1–20.',
+      rewCustomDelete: 'Delete', rewCustomDeleted: '“{name}” deleted.',
+      rewCustomDeleteTitle: 'Delete “{name}”?', rewCustomDeleteDesc: 'Coupons already redeemed stay in My Coupons.',
+      bonusTitle: 'Give Bonus Coins', bonusDesc: 'Send extra coins straight to a kid — great for a job well done.',
+      bonusKid: 'Kid', bonusAmount: 'Coins (1–500)', bonusReason: 'Reason (optional)', bonusReasonPh: 'Cleaned room!',
+      bonusGive: 'Give Coins', bonusGiven: 'Gave +{n} coins to {name}!', bonusErrAmount: 'Coins must be 1–500.',
+      bonusLogTitle: 'Recent bonus coins', bonusLogEmpty: 'No bonus coins yet.', bonusLogNone: 'No reason', bonusLogLine: '+{n} coins',
+      bonusBanner: 'A grown-up gave you +{n} coins!', bonusBannerOk: 'OK',
       fName: 'Name', fCoins: 'Coins', fLimit: 'Weekly Limit', save: 'Save', saved: 'Saved',
-      errName: 'Enter a name (1–28 letters).', errCoins: 'Coins must be 1–9999.', errLimit: 'Weekly limit must be 1–9.',
+      errName: 'Enter a name (1–28 letters).', errCoins: 'Coins must be 1–9999.', errLimit: 'Weekly limit must be 1–20.',
       setLang: 'Language', langSaved: 'Language: English', setPin: 'Parent PIN', pinNew: 'New 4-digit PIN',
       pinSaved: 'PIN updated', pinErr: 'PIN must be 4 digits.', pinWrong: 'Wrong PIN. Try again.',
       resetTitle: 'Reset', resetDesc: 'Erase all progress, coins, and coupons.', resetBtn: 'Reset all data',
@@ -914,8 +939,18 @@ const LOCALE_CONFIG = {
       reqPending: '대답 기다림', reqAnswered: '오늘 응답함', reqEmpty: '아직 요청이 없어요.',
       okBtn: '좋아!', laterBtn: '나중에', reqSent: '응답을 보냈어요',
       rewEdDesc: '이름 · 필요 코인 · 주간 한도를 정하세요.',
+      rewCustomTitle: '새 보상 추가', rewCustomDesc: '우리 집만의 보상을 만들어 보세요. 아이 보상 탭에 바로 나타나요.',
+      rewCustomAdd: '추가', rewCustomAdded: '“{name}” 추가 완료!', rewCustomFull: '보상은 최대 10개까지 만들 수 있어요.',
+      rewCustomErrName: '이름을 1~24자로 입력하세요.', rewCustomErrCoins: '필요 코인은 10~5000 사이여야 해요.', rewCustomErrLimit: '주간 한도는 1~20 사이여야 해요.',
+      rewCustomDelete: '삭제', rewCustomDeleted: '“{name}” 삭제 완료.',
+      rewCustomDeleteTitle: '“{name}”을(를) 삭제할까요?', rewCustomDeleteDesc: '이미 교환한 쿠폰은 내 쿠폰에 그대로 남아요.',
+      bonusTitle: '보너스 코인 지급', bonusDesc: '아이에게 보너스 코인을 바로 보내 주세요. 잘했을 때 한 번에 쏙!',
+      bonusKid: '아이', bonusAmount: '코인 (1~500)', bonusReason: '사유 (선택)', bonusReasonPh: '방 청소 완료!',
+      bonusGive: '코인 주기', bonusGiven: '{name}에게 +{n}코인을 줬어요!', bonusErrAmount: '코인은 1~500 사이여야 해요.',
+      bonusLogTitle: '최근 보너스 코인', bonusLogEmpty: '아직 보너스를 준 적이 없어요.', bonusLogNone: '사유 없음', bonusLogLine: '+{n}코인',
+      bonusBanner: '어른이 보너스 +{n}코인을 줬어요!', bonusBannerOk: '확인',
       fName: '이름', fCoins: '필요 코인', fLimit: '주간 한도', save: '저장', saved: '저장됨',
-      errName: '이름을 1~28자로 입력하세요.', errCoins: '코인은 1~9999 사이여야 해요.', errLimit: '주간 한도는 1~9 사이여야 해요.',
+      errName: '이름을 1~28자로 입력하세요.', errCoins: '코인은 1~9999 사이여야 해요.', errLimit: '주간 한도는 1~20 사이여야 해요.',
       setLang: '언어', langSaved: '언어: 한국어', setPin: '부모님 PIN', pinNew: '새 4자리 PIN',
       pinSaved: 'PIN 변경 완료', pinErr: 'PIN은 숫자 4자리여야 해요.', pinWrong: 'PIN이 맞지 않아요. 다시!',
       resetTitle: '초기화', resetDesc: '진행 · 코인 · 쿠폰을 모두 지웁니다.', resetBtn: '전체 초기화',
@@ -1090,7 +1125,7 @@ const VOICE_CLIPS = {
    flat 2D SVG art (pet, 12 mistake monsters, parent faces),
    weekly summary + report text builders.
    ============================================================ */
-const DEFAULT_SETTINGS = { lang: 'en', band: 'g12', sound: true, pin: '1234', parentSetup: false };
+const DEFAULT_SETTINGS = { lang: 'en', langChosen: false, band: 'g12', sound: true, pin: '1234', parentSetup: false };
 const KEYS = {
   settings: 'settings', coins: 'coins', xp: 'xp', streak: 'streak', rewardCfg: 'rewardcfg',
   daily: function (d) { return 'daily:' + d; },
@@ -1102,12 +1137,12 @@ const KEYS = {
 };
 
 const App = {
-  settings: null, lang: 'en', band: 'g12',
+  settings: null, lang: 'en', urlLang: null, band: 'g12',
   screen: 'home', stack: [],
   parentUnlocked: false, parentTab: 'summary',
   quest: null, locked: false, lockTimer: null, answered: false, lockStart: 0, lockMs: 0,
   flash: null, battle: null, gate: null, pin: null, modalGate: null,
-  couponId: null, chanceParent: 'mom',
+  couponId: null, chanceParent: 'mom', bonusKid: null,
   toastTimer: null, bubbleTimer: null, petBoopTimer: null
 };
 
@@ -1185,6 +1220,17 @@ function getSettings() {
   return Object.assign({}, DEFAULT_SETTINGS, (s && typeof s === 'object') ? s : {});
 }
 function saveSettings(s) { StorageService.set(KEYS.settings, s); App.settings = s; }
+/* Language resolution:
+   - ?lang=ko / ?lang=en (App.urlLang) applies to THIS page load only — it is never written to settings.
+   - A language is kept for the next visit only when a grown-up picked it in Parent → Settings
+     (settings.langChosen === true). Otherwise the app opens in the English default.
+   - Older builds saved ?lang=ko into settings.lang without that flag, so a stored 'ko' with no
+     explicit Settings pick is treated as the default English. */
+function resolveLang() {
+  if (App.urlLang === 'ko' || App.urlLang === 'en') return App.urlLang;
+  var s = App.settings || getSettings();
+  return (s.lang === 'ko' && s.langChosen === true) ? 'ko' : 'en';
+}
 function toggleSound() {
   var s = getSettings(); s.sound = !s.sound; saveSettings(s);
   return s.sound;
@@ -1467,6 +1513,27 @@ function getRewardCfg() {
   }
   return cfg;
 }
+/* ---------- bonus coins given by a grown-up (Parent → Rewards) ----------
+   Stored per kid profile: shu:<kid>:bonus_log (newest first, max 20) and
+   shu:<kid>:bonus_banner (shown once on that kid's Home until OK). */
+const MAX_REWARDS = 10;
+function bonusLogFor(kidId) {
+  var a = StorageService.rawGet(kidId + ':bonus_log');
+  return Array.isArray(a) ? a : [];
+}
+function giveBonus(kidId, n, reason) {
+  var cur = StorageService.rawGet(kidId + ':coins');
+  cur = (typeof cur === 'number' && isFinite(cur)) ? cur : 0;
+  StorageService.rawSet(kidId + ':coins', cur + n);
+  var rec = { ts: Date.now(), n: n, reason: reason || '' };
+  var log = bonusLogFor(kidId);
+  log.unshift(rec);
+  if (log.length > 20) log = log.slice(0, 20);
+  StorageService.rawSet(kidId + ':bonus_log', log);
+  StorageService.rawSet(kidId + ':bonus_banner', rec);
+  return rec;
+}
+function dismissBonusBanner() { StorageService.remove('bonus_banner'); }
 function allRedeems() {
   return StorageService.keys().filter(function (k) { return k.indexOf('redeem:') === 0; })
     .map(function (k) { return StorageService.get(k, null); }).filter(Boolean)
@@ -1970,6 +2037,7 @@ function sanitizeBackupData(data) {
       if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
       settings = {
         lang: v.lang === 'ko' ? 'ko' : 'en',
+        langChosen: v.langChosen === true,
         band: v.band === 'g35' ? 'g35' : 'g12',
         sound: v.sound !== false,
         pin: (typeof v.pin === 'string' && /^\d{4}$/.test(v.pin)) ? v.pin : '1234',
@@ -2003,13 +2071,15 @@ function sanitizeBackupData(data) {
         var rw = v[r];
         if (!rw || typeof rw !== 'object' || typeof rw.id !== 'string' || typeof rw.name !== 'string') return null;
         if (typeof rw.coins !== 'number' || !isFinite(rw.coins) || rw.coins < 1 || rw.coins > 9999) return null;
-        if (typeof rw.limit !== 'number' || !isFinite(rw.limit) || rw.limit < 1 || rw.limit > 9) return null;
-        rewardcfg.push({
+        if (typeof rw.limit !== 'number' || !isFinite(rw.limit) || rw.limit < 1 || rw.limit > 20) return null;
+        var rwOut = {
           id: String(rw.id).slice(0, 24), name: String(rw.name).slice(0, 28),
           coins: Math.round(rw.coins), limit: Math.round(rw.limit),
           color: (typeof rw.color === 'string' && /^#[0-9A-Fa-f]{6}$/.test(rw.color)) ? rw.color : '#4A9DFF',
           icon: (typeof rw.icon === 'string' && /^i-[a-z]+$/.test(rw.icon)) ? rw.icon : 'i-gift'
-        });
+        };
+        if (rw.custom === true) rwOut.custom = true;
+        rewardcfg.push(rwOut);
       }
       out[k] = rewardcfg;
     } else {
@@ -2052,7 +2122,7 @@ function applyBackupData(clean) {
   for (var i = 0; i < ks.length; i++) StorageService.rawSet(ks[i], clean[ks[i]]);
   StorageService.init();
   App.settings = getSettings();
-  App.lang = App.settings.lang === 'ko' ? 'ko' : 'en';
+  App.lang = resolveLang();
   var ak = activeKid();
   App.band = ak.band === 'g35' ? 'g35' : 'g12';
   App.quest = null; App.flash = null; App.battle = null; App.couponId = null;
@@ -2197,6 +2267,21 @@ function renderHome() {
     document.getElementById('replyBtn').addEventListener('click', function () { sfx('tap'); showKid('chance', { push: true }); });
   } else {
     rb.innerHTML = '';
+  }
+  // bonus coin banner (a grown-up gave coins in Parent → Rewards; stays until the kid taps OK)
+  var bb = document.getElementById('bonusBanner');
+  var bRec = StorageService.get('bonus_banner', null);
+  if (bb) {
+    if (bRec && typeof bRec.n === 'number' && bRec.n > 0) {
+      var bMsg = fmt(t.bonusBanner, { n: bRec.n });
+      if (bRec.reason) bMsg += ' — ' + bRec.reason;
+      bb.innerHTML = '<div class="reply bonus" id="bonusBannerCard">' + ic('i-coin') +
+        '<span id="bonusBannerText">' + esc(bMsg) + '</span>' +
+        '<button class="kbtn kbtn--amber kbtn--sm" id="btnBonusOk" type="button">' + esc(t.bonusBannerOk) + '</button></div>';
+      document.getElementById('btnBonusOk').addEventListener('click', function () { sfx('tap'); dismissBonusBanner(); renderHome(); });
+    } else {
+      bb.innerHTML = '';
+    }
   }
 }
 
@@ -3856,18 +3941,143 @@ function bindParentRequests() {
 function parentEditorHTML() {
   var t = T(); var cfg = getRewardCfg();
   var rows = cfg.map(function (rw) {
+    var custom = rw.custom === true;
     return '<div class="p-ed-row" data-row="' + esc(rw.id) + '">' +
       '<div class="p-field"><label for="rn-' + esc(rw.id) + '">' + esc(t.fName) + '</label>' +
         '<input class="p-input" id="rn-' + esc(rw.id) + '" type="text" maxlength="28" value="' + esc(rw.name) + '"></div>' +
       '<div class="p-field"><label for="rc-' + esc(rw.id) + '">' + esc(t.fCoins) + '</label>' +
         '<input class="p-input" id="rc-' + esc(rw.id) + '" type="number" inputmode="numeric" min="1" max="9999" step="1" value="' + esc(rw.coins) + '"></div>' +
       '<div class="p-field"><label for="rl-' + esc(rw.id) + '">' + esc(t.fLimit) + '</label>' +
-        '<input class="p-input" id="rl-' + esc(rw.id) + '" type="number" inputmode="numeric" min="1" max="9" step="1" value="' + esc(rw.limit) + '"></div>' +
-      '<button class="p-btn p-btn--primary" type="button" data-save="' + esc(rw.id) + '">' + esc(t.save) + '</button>' +
+        '<input class="p-input" id="rl-' + esc(rw.id) + '" type="number" inputmode="numeric" min="1" max="20" step="1" value="' + esc(rw.limit) + '"></div>' +
+      '<div class="p-ed-acts">' +
+        '<button class="p-btn p-btn--primary" type="button" data-save="' + esc(rw.id) + '">' + esc(t.save) + '</button>' +
+        (custom ? '<button class="p-btn p-btn--danger" type="button" data-del-reward="' + esc(rw.id) + '">' + ic('i-trash') + '<span>' + esc(t.rewCustomDelete) + '</span></button>' : '') +
+      '</div>' +
       '<p class="p-err" id="re-' + esc(rw.id) + '" role="alert" style="grid-column:1/-1;margin:0"></p>' +
     '</div>';
   }).join('');
-  return '<div class="p-card"><h3>' + esc(t.ptRew) + '</h3><p class="p-muted" style="margin-bottom:4px">' + esc(t.rewEdDesc) + '</p>' + rows + '</div>';
+  return bonusCardHTML() +
+    '<div class="p-card"><h3>' + esc(t.ptRew) + '</h3><p class="p-muted" style="margin-bottom:4px">' + esc(t.rewEdDesc) + '</p>' + rows + '</div>' +
+    customRewardCardHTML();
+}
+
+/* ---------- Give Bonus Coins (Parent → Rewards) ---------- */
+function bonusLogHTML(kidId) {
+  var t = T();
+  var log = bonusLogFor(kidId).slice(0, 5);
+  if (!log.length) return '<p class="p-muted" id="bonusLogEmpty">' + esc(t.bonusLogEmpty) + '</p>';
+  return log.map(function (r) {
+    return '<div class="p-bonus-item" data-bonus-item="1">' +
+      '<b>' + esc(fmt(t.bonusLogLine, { n: r.n })) + '</b>' +
+      '<span class="p-bonus-rsn">' + esc(r.reason || t.bonusLogNone) + '</span>' +
+      '<small>' + esc(fmtDateTime(r.ts)) + '</small></div>';
+  }).join('');
+}
+function bonusCardHTML() {
+  var t = T(); var kids = getKids();
+  var sel = (App.bonusKid && kids.some(function (k) { return k.id === App.bonusKid; })) ? App.bonusKid : StorageService.activeKid;
+  if (!kids.some(function (k) { return k.id === sel; })) sel = kids[0].id;
+  var opts = kids.map(function (k) {
+    return '<option value="' + esc(k.id) + '"' + (k.id === sel ? ' selected' : '') + '>' + esc(k.emoji + ' ' + k.name) + '</option>';
+  }).join('');
+  return '<div class="p-card" id="bonusCard"><h3>' + esc(t.bonusTitle) + '</h3>' +
+    '<p class="p-muted" style="margin-bottom:10px">' + esc(t.bonusDesc) + '</p>' +
+    '<div class="p-bonus-grid">' +
+      '<div class="p-field"><label for="bonusKid">' + esc(t.bonusKid) + '</label>' +
+        '<select class="p-input" id="bonusKid">' + opts + '</select></div>' +
+      '<div class="p-field"><label for="bonusAmount">' + esc(t.bonusAmount) + '</label>' +
+        '<input class="p-input" id="bonusAmount" type="number" inputmode="numeric" min="1" max="500" step="1" value="10"></div>' +
+    '</div>' +
+    '<div class="p-bonus-chips" style="margin-top:8px">' +
+      [10, 25, 50, 100].map(function (n) { return '<button class="p-pill" type="button" data-bonus-quick="' + n + '">+' + n + '</button>'; }).join('') +
+    '</div>' +
+    '<div class="p-field" style="margin-top:8px"><label for="bonusReason">' + esc(t.bonusReason) + '</label>' +
+      '<input class="p-input" id="bonusReason" type="text" maxlength="30" autocomplete="off" placeholder="' + esc(t.bonusReasonPh) + '"></div>' +
+    '<p class="p-err" id="bonusErr" role="alert"></p>' +
+    '<button class="p-btn p-btn--sage" type="button" id="btnGiveBonus" style="width:100%">' + ic('i-coin') + '<span>' + esc(t.bonusGive) + '</span></button>' +
+    '<div class="p-bonus-log" id="bonusLog"><h4 class="p-bonus-h">' + esc(t.bonusLogTitle) + '</h4><div id="bonusLogList">' + bonusLogHTML(sel) + '</div></div>' +
+  '</div>';
+}
+function onGiveBonusClick() {
+  var t = T();
+  var kidSel = document.getElementById('bonusKid');
+  var amtEl = document.getElementById('bonusAmount');
+  var rsnEl = document.getElementById('bonusReason');
+  var errEl = document.getElementById('bonusErr');
+  var kidId = kidSel ? kidSel.value : StorageService.activeKid;
+  var kid = kidById(kidId);
+  var n = Number(amtEl ? amtEl.value : NaN);
+  if (!kid || !isFinite(n) || Math.floor(n) !== n || n < 1 || n > 500) {
+    if (errEl) errEl.textContent = t.bonusErrAmount;
+    sfx('wrong'); return;
+  }
+  var reason = String(rsnEl ? rsnEl.value : '').trim().slice(0, 30);
+  giveBonus(kidId, n, reason);
+  App.bonusKid = kidId;
+  sfx('correct');
+  toast(fmt(t.bonusGiven, { n: n, name: kid.name }));
+  renderParent();
+}
+
+/* ---------- Add Custom Reward (Parent → Rewards) ---------- */
+function customRewardCardHTML() {
+  var t = T(); var cfg = getRewardCfg(); var full = cfg.length >= MAX_REWARDS;
+  return '<div class="p-card" id="customRewardCard"><h3>' + esc(t.rewCustomTitle) + '</h3>' +
+    '<p class="p-muted" style="margin-bottom:10px">' + esc(t.rewCustomDesc) + '</p>' +
+    '<div class="p-bonus-grid">' +
+      '<div class="p-field"><label for="crName">' + esc(t.fName) + '</label>' +
+        '<input class="p-input" id="crName" type="text" maxlength="24" autocomplete="off"></div>' +
+      '<div class="p-field"><label for="crCoins">' + esc(t.fCoins) + '</label>' +
+        '<input class="p-input" id="crCoins" type="number" inputmode="numeric" min="10" max="5000" step="1"></div>' +
+      '<div class="p-field"><label for="crLimit">' + esc(t.fLimit) + '</label>' +
+        '<input class="p-input" id="crLimit" type="number" inputmode="numeric" min="1" max="20" step="1" value="1"></div>' +
+    '</div>' +
+    '<p class="p-err" id="crErr" role="alert"></p>' +
+    (full
+      ? '<p class="p-muted" id="crFull">' + esc(t.rewCustomFull) + '</p>'
+      : '<button class="p-btn p-btn--primary" type="button" id="btnAddCustom" style="width:100%">' + ic('i-plus') + '<span>' + esc(t.rewCustomAdd) + '</span></button>') +
+  '</div>';
+}
+function addCustomReward() {
+  var t = T(); var cfg = getRewardCfg();
+  var errEl = document.getElementById('crErr');
+  if (cfg.length >= MAX_REWARDS) { if (errEl) errEl.textContent = t.rewCustomFull; return; }
+  var nameEl = document.getElementById('crName'), coinsEl = document.getElementById('crCoins'), limitEl = document.getElementById('crLimit');
+  var name = String(nameEl ? nameEl.value : '').trim();
+  var coins = Number(coinsEl ? coinsEl.value : NaN);
+  var limit = Number(limitEl ? limitEl.value : NaN);
+  var errs = [];
+  if (name.length < 1 || name.length > 24) errs.push(t.rewCustomErrName);
+  if (!isFinite(coins) || Math.floor(coins) !== coins || coins < 10 || coins > 5000) errs.push(t.rewCustomErrCoins);
+  if (!isFinite(limit) || Math.floor(limit) !== limit || limit < 1 || limit > 20) errs.push(t.rewCustomErrLimit);
+  if (errs.length) { if (errEl) errEl.textContent = errs.join(' '); sfx('wrong'); return; }
+  var palette = ['#FFB830', '#34C78A', '#FF6B6B', '#4A9DFF', '#8B7CF6', '#2EC4B6'];
+  var used = cfg.map(function (r) { return r.color; });
+  var color = palette.filter(function (c) { return used.indexOf(c) < 0; })[0] || palette[cfg.length % palette.length];
+  var id = 'cu' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  while (cfg.some(function (r) { return r.id === id; })) { id = 'cu' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+  cfg.push({ id: id, name: name, coins: coins, limit: limit, color: color, icon: 'i-gift', custom: true });
+  StorageService.set(KEYS.rewardCfg, cfg);
+  sfx('correct');
+  toast(fmt(t.rewCustomAdded, { name: name }));
+  renderParent();
+}
+function confirmDeleteReward(id) {
+  var t = T(); var cfg = getRewardCfg(); var rw = null;
+  for (var i = 0; i < cfg.length; i++) if (cfg[i].id === id) rw = cfg[i];
+  if (!rw || rw.custom !== true) return;
+  openPModal('<h2>' + esc(fmt(t.rewCustomDeleteTitle, { name: rw.name })) + '</h2>' +
+    '<p>' + esc(t.rewCustomDeleteDesc) + '</p>' +
+    '<div class="pmodal-actions"><button class="p-btn" type="button" id="rewDelNo">' + esc(t.resetNo) + '</button>' +
+    '<button class="p-btn p-btn--danger" type="button" id="rewDelYes">' + esc(t.rewCustomDelete) + '</button></div>');
+  document.getElementById('rewDelNo').addEventListener('click', function () { sfx('tap'); closePModal(); });
+  document.getElementById('rewDelYes').addEventListener('click', function () {
+    var cfg2 = getRewardCfg().filter(function (r) { return r.id !== id; });
+    StorageService.set(KEYS.rewardCfg, cfg2);
+    closePModal(); sfx('correct');
+    toast(fmt(T().rewCustomDeleted, { name: rw.name }));
+    renderParent();
+  });
 }
 function bindParentEditor() {
   var btns = document.querySelectorAll('#pBody [data-save]');
@@ -3882,7 +4092,7 @@ function bindParentEditor() {
     var errs = [];
     if (name.length < 1 || name.length > 28) errs.push(t.errName);
     if (!isFinite(coins) || Math.floor(coins) !== coins || coins < 1 || coins > 9999) errs.push(t.errCoins);
-    if (!isFinite(limit) || Math.floor(limit) !== limit || limit < 1 || limit > 9) errs.push(t.errLimit);
+    if (!isFinite(limit) || Math.floor(limit) !== limit || limit < 1 || limit > 20) errs.push(t.errLimit);
     if (errs.length) { if (errEl) errEl.textContent = errs.join(' '); sfx('wrong'); return; }
     var cfg = getRewardCfg();
     for (var k = 0; k < cfg.length; k++) {
@@ -3892,6 +4102,24 @@ function bindParentEditor() {
     sfx('correct');
     toast(t.saved);
     renderParent();
+  });
+  var dels = document.querySelectorAll('#pBody [data-del-reward]');
+  for (var d = 0; d < dels.length; d++) dels[d].addEventListener('click', function () { sfx('tap'); confirmDeleteReward(this.getAttribute('data-del-reward')); });
+  var add = document.getElementById('btnAddCustom');
+  if (add) add.addEventListener('click', function () { sfx('tap'); addCustomReward(); });
+  var give = document.getElementById('btnGiveBonus');
+  if (give) give.addEventListener('click', function () { sfx('tap'); onGiveBonusClick(); });
+  var quick = document.querySelectorAll('#pBody [data-bonus-quick]');
+  for (var q = 0; q < quick.length; q++) quick[q].addEventListener('click', function () {
+    sfx('tap');
+    var amt = document.getElementById('bonusAmount'); if (amt) amt.value = this.getAttribute('data-bonus-quick');
+    var all = document.querySelectorAll('#pBody [data-bonus-quick]');
+    for (var j = 0; j < all.length; j++) all[j].classList.toggle('on', all[j] === this);
+  });
+  var kidSel = document.getElementById('bonusKid');
+  if (kidSel) kidSel.addEventListener('change', function () {
+    App.bonusKid = this.value;
+    var list = document.getElementById('bonusLogList'); if (list) list.innerHTML = bonusLogHTML(this.value);
   });
 }
 
@@ -4114,8 +4342,13 @@ function openImportConfirm(r) {
 }
 function setLang(lang) {
   if (lang !== 'en' && lang !== 'ko') return;
-  if (App.lang === lang) return;
-  var s = getSettings(); s.lang = lang; saveSettings(s);
+  var s = getSettings();
+  /* an explicit pick in Parent → Settings is saved for future visits (settings.langChosen) and
+     replaces any ?lang= override for the rest of this page load */
+  var same = App.lang === lang && s.lang === lang && s.langChosen === true && !App.urlLang;
+  s.lang = lang; s.langChosen = true; saveSettings(s);
+  if (same) return;
+  App.urlLang = null;
   App.lang = lang;
   document.documentElement.lang = L().htmlLang;
   applyChrome();
@@ -4193,6 +4426,7 @@ function doResetAll() {
   App.modalGate = null; closePModal();
   StorageService.clearNamespace();
   App.settings = getSettings();
+  App.urlLang = null;
   App.lang = 'en'; App.band = 'g12';
   App.parentUnlocked = false; App.quest = null; App.flash = null; App.battle = null;
   App.stack = []; App.parentTab = 'summary'; App.couponId = null; App._hudCoinsPrev = null;
@@ -4483,7 +4717,9 @@ function bindStatic() {
   }, false);
 }
 
-/* ?lang=ko / ?lang=en in the URL picks the starting language (saved to settings until changed in Parent → Settings) */
+/* ?lang=ko / ?lang=en in the URL picks the language for THIS page load only (App.urlLang).
+   It is never written to settings — the plain URL keeps opening in the English default unless
+   a grown-up chose a language in Parent → Settings. */
 function urlLangParam() {
   try {
     var q = String((window.location && window.location.search) || '');
@@ -4496,9 +4732,13 @@ function boot() {
   StorageService.init();   /* one-time legacy → k1 migration + active kid */
   bindStatic();
   App.settings = getSettings();
-  var ql = urlLangParam();
-  if (ql && App.settings.lang !== ql) { App.settings.lang = ql; saveSettings(App.settings); }
-  App.lang = App.settings.lang === 'ko' ? 'ko' : 'en';
+  App.urlLang = urlLangParam();   /* session-only override — NOT saved to settings */
+  /* one-time repair: older builds persisted ?lang=ko into settings.lang with no explicit Settings pick */
+  if (App.settings.lang === 'ko' && App.settings.langChosen !== true) {
+    App.settings.lang = 'en';
+    saveSettings(App.settings);
+  }
+  App.lang = resolveLang();
   var ak = activeKid();
   App.band = ak.band === 'g35' ? 'g35' : 'g12';
   document.documentElement.lang = L().htmlLang;

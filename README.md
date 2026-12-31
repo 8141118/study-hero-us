@@ -17,7 +17,7 @@
 아이(Kid Mode)가 매일 10문제 **Today's Quest**를 풀고, 틀린 문제는 **Mistake Monsters**가 되어 다시 맞히면 격파되며, 모은 코인으로 부모가 정해 둔 **Reward**(스크린타임·용돈 등)를 쿠폰으로 바꾸는 구조의 **K-5 학습 습관 앱**입니다.
 부모(Parent Mode)는 곱셈 관문 + PIN 뒤에서 **주간 리포트**(출석·푼 문제·정답률·취약 유형·격파 몬스터·코인)를 보고, 아이가 보낸 **찬스 요청**을 승인하고, **보상 목록**을 직접 편집합니다.
 
-- 언어: English 기본 / 한국어 전환 가능(부모 설정) — URL에 `?lang=ko`를 붙이면 처음부터 한국어로 열립니다(설정에서 바꾸기 전까지 유지)
+- 언어: English 기본 / 한국어 전환 가능(부모 설정) — URL에 `?lang=ko`를 붙이면 **그 화면에서만** 한국어로 열리고, 파라미터 없는 기본 주소는 항상 영문 기본판으로 열립니다(부모 설정에서 직접 언어를 고른 경우에만 그 선택이 유지됩니다)
 - 학년 밴드: **Grades 1–2**(6~8세) · **Grades 3–5**(8~11세)
 - 분량: 내장 문제 72문항 + **수학 동적 무한 생성기 14종**(Grades 1–2 6종 · Grades 3–5 8종) + 1분 플래시카드 52장 + 몬스터 12종 (전부 단일 파일에 내장)
 - 프로필: 다자녀 **최대 3명**(`Kid 1·Kid 2·Kid 3`, 실명 없이 별명·이모지·색상·학년) — 아이별 진행 데이터 완전 분리(`shu:k1:*` …)
@@ -29,7 +29,7 @@
 | **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응), Today's Quest CTA, **Ask a Grown-Up**, 1-Min Flashcards |
 | **Monsters** | Mistake Monsters 도감 12종(미발견 실루엣 → 격파), 2번 맞히면 격파, 도감 카드에 `DEFEATED` 도장 |
 | **Rewards** | 부모가 정한 보상 티켓(주간 한도), 코인으로 교환 → Digital Coupon(코드) → 사용 처리 |
-| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
+| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). **Rewards** 탭에 `Give Bonus Coins`(아이 선택 · 1~500 코인 · 빠른 칩 +10/+25/+50/+100 · 사유 · 최근 5줄 이력 → 아이 Home에 보너스 배너)와 `Add Custom Reward`(이름·코인·주간 한도 1~20 → 아이 Rewards 티켓으로 즉시 교환·쿠폰, 최대 10개·직접 만든 보상만 삭제). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
 
 ## 3. 4축 검수 포인트
 
@@ -56,7 +56,7 @@
    - 상단 탭 4개가 360px·390px에서도 스크롤/잘림 없이 한 줄: `Summary · Chances · Rewards · Settings`
    - **Summary**: 출석/푼 문제/격파 몬스터/모은 코인 · 요일별 막대그래프(SVG) · 취약 유형 상위 4개 · 주간 리포트 문구 복사
    - **Chances**: 아이가 보낸 부탁(엄마/아빠, 하루 2회)을 OK / Maybe Later로 응답
-   - **Rewards**: 보상 이름·코인·주간 한도 편집(검증 포함), 설정은 저장
+   - **Rewards**: 보상 이름·코인·주간 한도(1~20) 편집(검증 포함), 설정은 저장 · **Give Bonus Coins**(아이별 보너스 코인 직접 지급 → 코인 즉시 증가, 최근 지급 이력 5줄은 아이 프로필별로 분리 저장, 아이 Home에 "A grown-up gave you +N coins!" 배너) · **Add Custom Reward**(이름 1~24자 · 필요 코인 10~5000 · 주간 한도 1~20 → 새 보상 티켓이 아이 Rewards 탭에 바로 노출되고 교환·Digital Coupon까지 동작, 최대 10개, 직접 만든 보상만 삭제 가능)
    - **Settings**: **Kid Profiles**(최대 3명 · 별명/이모지/색상/학년 편집 · 전환 · 삭제), **Backup & Restore**(`Export Backup Code` → `Import Backup Code`, LZW+base64 코드, 손풀이 사진은 기본 제외), 언어 EN↔KO, PIN 변경, 전체 초기화(곱셈 관문 재확인)
 
 4. **안전 · 프라이버시 · 기술 (Safety & Tech)**
@@ -70,8 +70,8 @@
 
 - `index.html` 하나로 동작합니다(로컬에서 파일을 그대로 열어도 실행됨). 모바일 390×844 기준 설계, 360px·1280px까지 가로 넘침 0.
 - 내장 음성 3종은 파일 안에 base64로 들어 있어(총 약 21KB) 오프라인에서도 재생됩니다. 브라우저 자동재생 정책상 **사용자 탭 직후**에만 재생됩니다.
-- 저장값 키: 공용 `shu:settings`, `shu:kids`, `shu:active_kid`, `shu:rewardcfg` + 아이별 `shu:k1:*` / `shu:k2:*` / `shu:k3:*` (`coins`, `xp`, `streak`, `daily:<날짜>`, `quest:<날짜>`, `monster:<id>`, `chance:<id>`, `redeem:<id>`, `proof:<id>`). 이전 단일 키(`shu:coins` 등)는 첫 로딩에 `shu:k1:*`로 1회 안전 이전됩니다
-- `?lang=ko` 한글 모드에서는 UI 라벨과 **수학 생성기 문제·해설도 한국어**로 나오며, 미국 동전·단위·`$`·`°F` 개념은 그대로 유지됩니다
+- 저장값 키: 공용 `shu:settings`, `shu:kids`, `shu:active_kid`, `shu:rewardcfg` + 아이별 `shu:k1:*` / `shu:k2:*` / `shu:k3:*` (`coins`, `xp`, `streak`, `daily:<날짜>`, `quest:<날짜>`, `monster:<id>`, `chance:<id>`, `redeem:<id>`, `proof:<id>`, `bonus_log`, `bonus_banner`). 이전 단일 키(`shu:coins` 등)는 첫 로딩에 `shu:k1:*`로 1회 안전 이전됩니다
+- `?lang=ko` 한글 모드에서는 UI 라벨과 **수학 생성기 문제·해설도 한국어**로 나오며, 미국 동전·단위·`$`·`°F` 개념은 그대로 유지됩니다. `?lang=ko`/`?lang=en`은 그 페이지 로드에만 적용되고 저장되지 않으며, 영문 기본판에는 한글 문구가 0건입니다(부모 설정의 `한국어` 언어 선택 버튼 1곳만 예외)
 - 초기화: Parents → Settings → Reset all data
 
 ## 5. 이런 의견을 듣고 싶습니다
