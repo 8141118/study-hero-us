@@ -4648,7 +4648,8 @@ function renderChance() {
    No navigator.share (or it fails) → a copy sheet: readonly textarea + execCommand('copy'). */
 function chanceShareText(rec) {
   var t = T();
-  return fmt(t.shareMsg, { name: activeKid().name, chip: chanceChipDef(rec.chip).label });
+  var msg = fmt(t.shareMsg, { name: activeKid().name, chip: chanceChipDef(rec.chip).label });
+  return msg.replace(/!!+/g, '!');   /* a chip label can already end with "!" (Help With This!) — keep a single one */
 }
 function shareChanceRequest(id) {
   var rec = StorageService.get(KEYS.chance(id), null);
