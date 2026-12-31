@@ -23,17 +23,22 @@
 - **3단계 퀘스트 루프 (미국 K-5 맞춤)**: ① **`Today's Quest · 10 Qs`** (필수 — 스트릭 유지 · 첫 정답 +5 코인 · 완료 시 `Quest Complete! ✓`) → ② **`Bonus Mix · 10 Qs`** (전 과목 랜덤: 새 무한 수학 3 + ELA 3 + Science 2 + Fun Facts 2, 오늘의 퀘스트와 중복 0 — 하루 첫 완료에 **+25 보너스 코인 · +30 XP** + `BONUS MIX CLEAR!` 축하 오버레이, 재도전은 XP만) → ③ **`Pick Your Topic`** (둘 다 `2/2` 완료 시 해금! `Math · Reading · Science · Fun Facts` 중 아이가 골라 **5문제** 바로 시작 — 연습·XP 전용, 수학은 무한 생성 `More Math ∞`)
 - **Ask a Grown-Up(어른 찬스) 공유 버튼**: 부탁을 보내면 최근 요청 카드에 **`Share`(`공유`)** 버튼이 생깁니다 — 누르면 `navigator.share`로 카톡·문자 공유창이 열리고(미지원 기기에서는 같은 문구를 `execCommand('copy')`로 복사하는 시트), **사용자가 버튼을 누를 때만** 동작하며 자동 전송·외부 요청은 없습니다(COPPA 안전)
 - **1분 플래시카드 `다시 연습` 재시작**: 요약 화면에서 `다시 연습`(Practice Again)으로 넘긴 카드만 모아 새 60초 라운드를 바로 시작 — `다시 연습` 숫자 박스 자체가 버튼(`다시 연습 · N장` / `Practice Missed · N`), 미니 카드 칩을 누르면 그 카드부터 시작. 하단 `한 번 더`(Go Again)는 전체 덱 재시작 그대로
-- **K-cute 수집 요소 (100% 독창 2D SVG · 상표 0%)**: 🐾 **Pet Charms(펫 소품 6종)** — `Star Clip`(기본) · `Peach Blossom`(Today's Quest) · `Bungeoppang Charm`(Bonus Mix) · `Rice Cake Buddy`(몬스터 격파) · `Lucky Pouch`(첫 보상 교환) · `Crescent Crown`(3일 스트릭/주제 라운드) → 홈 펫 위에 착용, 펫 옆 **`Charms`** 버튼 피커에서 잠금 조건 확인·즉시 착용 · ✨ **Photo Cards(포토카드 6종)** — 퀘스트 클리어·보너스 믹스·몬스터 격파·쿠폰·3일 스트릭·주제 라운드로 자동 해금되는 반짝이 파스텔 카드, 미획득은 실루엣+조건 표시, 탭하면 **확대 보기 + shimmer 반짝임**. `Rewards` 탭과 `Charms` 모달의 `My Cards` 탭 2열 그리드
+- **K-cute 수집 요소 (100% 독창 2D SVG · 상표 0%)**: 🐾 **Pet Charms(펫 소품 6종)** — `Star Clip`(기본) · `Peach Blossom`(Today's Quest) · `Bungeoppang Charm`(Bonus Mix) · `Rice Cake Buddy`(몬스터 격파) · `Lucky Pouch`(첫 보상 교환) · `Crescent Crown`(3일 스트릭/주제 라운드) → 홈 펫 위에 착용, 펫 옆 **`Charms`** 버튼 피커에서 잠금 조건 확인·즉시 착용 · 🃏 **TCG Trading Cards(`My Cards` 6종 · `#001`~`#006`)** — `Quest Flag`(COMMON ★ · PWR 60) · `Mix Spark`(RARE ★★ · SPD 75) · `Monster Guard`(EPIC ★★★ · DEF 85) · `Golden Ticket`(RARE ★★ · LUCK 80) · `Flame Crown`(HOLO ★★★★ · PWR 99) · `Explorer Map`(EPIC ★★★ · INT 90). 레어리티 색 테두리 · 번호/별 등급/능력치 칩 · 홀로그램 스트립, 미획득은 **딥 네이비 카드 뒷면 + `LOCKED`** 자물쇠 배지와 해금 조건 1줄, 탭하면 **확대 뷰어 + hologram shimmer**. `Rewards` 탭과 `Charms` 모달의 `My Cards` 탭 2열 그리드(기존 `shu:<kid>:cards` 키 100% 호환)
+- **📅 Weekly 7-Day Challenge(주간 7일 챌린지)**: 홈의 컴팩트 카드 — 월~일(`M T W T F S S` / `월 화 수 목 금 토 일`) **7칸 스탬프 보드**. 그날 `Today's Quest`를 끝내면 별·민트 스탬프가 자동으로 찍히고(오늘 칸은 앰버 테두리), **주 5일 이상 완주(`5/7`) 시 보너스 자동 해금: `+50 bonus coins` + `+60 XP` + 주간 한정 체크 표시** — ISO 주 1회만 지급(`shu:<kid>:wchal:<YYYY-WW>`). 헤더에 이번 주 테마 배지(`Winter Snow Week ❄️` → `Cosmic Space 🚀` → `Dino Park 🦕` → `Deep Ocean 🌊` → `Spring Sprout 🌱` … 8주 순환 · en/ko 분리)
+- **🗣️ Dinner Table Question(저녁 식탁 10초 질문)**: 부모님 `Summary` 탭 최상단 카드 — 아이가 최근 **틀렸다가 다시 풀거나 격파한 문제 1개**(없으면 오늘 맞힌 문제, 둘 다 없으면 응원 문구)를 골라 `Ask at dinner tonight:`(`오늘 저녁 이렇게 물어봐 주세요:`) + 짧은 질문 1줄 + 정답/칭찬 1줄로 보여 주고, **`Copy Question`(`질문 복사`)** 버튼(`execCommand('copy')`)으로 복사
+- **🏆 Fridge Trophy(냉장고용 K-Cute 주간 상장)**: 부모님 `Summary` 탭 + 아이 `Rewards` 탭 버튼 — 탭하면 **왕관·별·홀로그램 보더 SVG**의 주간 상장 카드 모달(아이 별명 · 이번 주 스탬프 `N/7` · 획득 코인/XP · 격파 몬스터 수 · 날짜). **`Save Image (PNG)`(`상장 이미지 저장`)** 는 완전 오프라인 `<canvas>`로 **1080×1350 고해상도 PNG**를 그려 `study-hero-trophy-<YYYY-WW>.png`로 저장(기기 지원 시 `navigator.share` 파일 공유). 개인정보 0건 — 아이 별명만
+- **🛡️ Shield Badges(방패 배지 12종)**: `Rewards` 탭 3열×4행 방패 그리드 — `First Step` · `Quest Clear` · `Mix Hero` · `Free Explorer` · `3-Day Flame` · `7-Day Flame` · `Week Champ` · `Monster Hunter` · `5-in-a-Row` · `Perfect 10` · `Card Runner` · `First Reward`. 기존 `shu:<kid>:*` 진행값에서 자동 계산·동기화(`shu:<kid>:badges` · 백업 코드 호환), 미획득은 다크 네이비 방패+흐린 아이콘, 탭하면 이름·달성 조건·획득 여부 시트
+- **🎨 Kid Mode 분위기(부모 화면은 그대로)**: `.kid` 배경에 은은한 파스텔 도트+4각 별 인라인 SVG 데이터 URI 패턴(외부 요청 0, 크림 `#FFF9F0`·잉크 텍스트 가독성 유지), 3단계 카드 아이콘 색 대비를 살짝 올려 "살아 있는 초등 게임 보드" 느낌 — 부모 화면은 차분한 화이트 에디토리얼 유지
 - 프로필: 다자녀 **최대 3명**(`Kid 1·Kid 2·Kid 3`, 실명 없이 별명·이모지·색상·학년) — 아이별 진행 데이터 완전 분리(`shu:k1:*` …)
 
 ## 2. 화면 구성
 
 | 탭 | 내용 |
 |---|---|
-| **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응 · 소품 착용 · 옆에 `Charms` 버튼), **3단계 루프**: ① `Today's Quest · 10 Qs` CTA → ② `Bonus Mix · 10 Qs` → ③ `Pick Your Topic`(2/2 해금), **Ask a Grown-Up**(보낸 요청 카드에 `Share`/`공유` 버튼), 1-Min Flashcards(요약 화면에서 `다시 연습` 누른 카드만 60초 재시작) |
+| **Home** | 아이 프로필 칩(1명이면 컴팩트, 2~3명이면 원탭 전환), 코인·연속일 HUD, 학년 밴드 선택, 반응하는 펫(터치 시 3종 랜덤 반응 · 소품 착용 · 옆에 `Charms` 버튼), **3단계 루프**: ① `Today's Quest · 10 Qs` CTA → ② `Bonus Mix · 10 Qs` → ③ `Pick Your Topic`(2/2 해금), **`Weekly 7-Day Challenge`** 7칸 스탬프 보드(5/7 보너스), **Ask a Grown-Up**(보낸 요청 카드에 `Share`/`공유` 버튼), 1-Min Flashcards(요약 화면에서 `다시 연습` 누른 카드만 60초 재시작) |
 | **Monsters** | Mistake Monsters 도감 12종(미발견 실루엣 → 격파), 2번 맞히면 격파, 도감 카드에 `DEFEATED` 도장 |
-| **Rewards** | 부모가 정한 보상 티켓(주간 한도), 코인으로 교환 → Digital Coupon(코드) → 사용 처리, **My Cards** 2열 포토카드 도감(탭하면 확대 + shimmer) |
-| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). **Rewards** 탭에 `Give Bonus Coins`(아이 선택 · 1~500 코인 · 빠른 칩 +10/+25/+50/+100 · 사유 · 최근 5줄 이력 → 아이 Home에 보너스 배너)와 `Add Custom Reward`(이름·코인·주간 한도 1~20 → 아이 Rewards 티켓으로 즉시 교환·쿠폰, 최대 10개·직접 만든 보상만 삭제). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
+| **Rewards** | `Fridge Trophy`(냉장고용 주간 상장) 버튼, 부모가 정한 보상 티켓(주간 한도), 코인으로 교환 → Digital Coupon(코드) → 사용 처리, **Shield Badges** 12종(3×4), **My Cards** TCG 트레이딩 카드 6종(`#001`~`#006`, 탭하면 확대 + shimmer) |
+| **Parents** | 곱셈 관문 → PIN → 부모 대시보드 (`Summary · Chances · Rewards · Settings`). **Summary** 최상단에 `Dinner Table Question`(복사 버튼) + `Fridge Trophy` 버튼. **Rewards** 탭에 `Give Bonus Coins`(아이 선택 · 1~500 코인 · 빠른 칩 +10/+25/+50/+100 · 사유 · 최근 5줄 이력 → 아이 Home에 보너스 배너)와 `Add Custom Reward`(이름·코인·주간 한도 1~20 → 아이 Rewards 티켓으로 즉시 교환·쿠폰, 최대 10개·직접 만든 보상만 삭제). Settings에 **Kid Profiles(최대 3명)** 와 **Backup & Restore(Export / Import Backup Code)** |
 
 ## 3. 4축 검수 포인트
 
@@ -88,7 +93,7 @@
 - **학습 효과**: 10문제 구성·오답 몬스터 반복·플래시카드 1분이 실제 암기·유지에 충분한가
 - **부모 경험**: 주간 리포트의 정보량과 우선순위, 찬스/보상 편집의 부담
 - **게임 손맛의 강도**: 축하 오버레이·코인 비행·효과음이 과하지 않은가(아이·부모 양쪽 관점)
-- **3단계 루프·K-cute 수집**: Bonus Mix 난이도와 +25 코인 보상감, Pick Your Topic 5문제 분량, 펫 소품·포토카드 수집이 동기부여에 도움이 되는지
+- **3단계 루프·K-cute 수집**: Bonus Mix 난이도와 +25 코인 보상감, Pick Your Topic 5문제 분량, 주간 7일 챌린지·방패 배지·TCG 트레이딩 카드 수집이 동기부여에 도움이 되는지
 - **출시 리스크**: 이름·비주얼의 상표/레퍼런스 유사성, 미국 아동 대상 개인정보 규정(COPPA) 관점의 빈틈
 
 의견은 자유 형식으로 주시면 됩니다. (예: "1번 화면에서 ~가 불편하다", "이 기능은 빼는 게 낫다" 등)
