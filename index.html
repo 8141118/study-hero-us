@@ -486,6 +486,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .pmodal-panel .qr-sum-note{margin:0;font-size:13px;color:var(--p-muted);line-height:1.5;text-align:center}
 .kid-qr-btn{width:100%;justify-content:center;margin-top:2px}
 .kid-qr-hint{font-size:13px;opacity:.72}
+.result-card .res-qr-hint{font-size:13px;font-weight:600;opacity:.72;line-height:1.35;margin:-3px 0 0}
 
 /* ============================================================ WIDE (tablet / desktop) */
 /* ============================================================ GAME FEEL */
@@ -4570,6 +4571,9 @@ function renderQuestResult(q) {
       '<div class="res-actions">' +
         '<button class="kbtn kbtn--amber kbtn--big" id="btnPractice" type="button">' + ic(primaryIcon) + esc(primaryLabel) + '</button>' +
         '<button class="kbtn kbtn--big" id="btnResultHome" type="button">' + ic('i-home') + esc(t.btnHome) + '</button>' +
+        /* small secondary action: the very same kid QR modal as Ask a Grown-Up (no PIN, no new QR type) */
+        '<button class="kbtn kbtn--sm kid-qr-btn" id="btnQuestQr" type="button">' + ic('i-qr') + '<span>' + esc(t.kidQrBtn) + '</span></button>' +
+        '<p class="res-qr-hint">' + esc(t.kidQrHint) + '</p>' +
       '</div>' +
     '</div></div>';
   document.getElementById('btnPractice').addEventListener('click', function () {
@@ -4590,6 +4594,7 @@ function renderQuestResult(q) {
     renderQuest();
   });
   document.getElementById('btnResultHome').addEventListener('click', function () { sfx('tap'); goHome(); });
+  document.getElementById('btnQuestQr').addEventListener('click', function () { sfx('tap'); openQrSync(true); });
 }
 
 /* ============================================================
