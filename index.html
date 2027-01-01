@@ -346,9 +346,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* ============================================================ PARENT (editorial) */
 .parent-screen{position:fixed;inset:0;z-index:50;background:var(--p-bg);color:var(--p-text);font-family:var(--p-font);font-weight:400;overflow-y:auto;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .p-wrap{max-width:860px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
-.p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--p-line);margin-bottom:14px}
-.p-head > div{min-width:0}
+.p-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 8px;padding-bottom:14px;border-bottom:1px solid var(--p-line);margin-bottom:14px}
+.p-head > div{min-width:0;flex:1 1 auto}
 .p-head h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--p-navy);line-height:1.2;white-space:nowrap}
+/* narrow phones: the title keeps its full width on the first row and the exit button drops to its own, right-aligned row instead of clipping the title */
+.p-head .p-btn{margin-left:auto}
 .p-sub{margin:4px 0 0;font-size:13px;color:var(--p-muted)}
 .p-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);color:var(--p-navy);font-family:var(--p-font);font-size:14px;font-weight:600;cursor:pointer;line-height:1.2;white-space:nowrap;flex:none}
 .p-btn:active{background:var(--p-surface)}
@@ -963,7 +965,7 @@ const FLASHCARDS = [{"id":"fc-sw-01","cat":"sight","band":"g12","front":"the","b
    ============================================================ */
 const LOCALE_CONFIG = {
   en: {
-    code: 'en', name: 'English', htmlLang: 'en',
+    code: 'en', name: 'English', htmlLang: 'en', docTitle: 'Study Hero US · K-5 Quests & Rewards',
     currency: { symbol: '$', coin: 'coins', coinOne: 'coin' },
     bands: { g12: 'Grades 1–2', g35: 'Grades 3–5' },
     bandSub: { g12: 'Ages 6–8', g35: 'Ages 8–11' },
@@ -1121,7 +1123,7 @@ const LOCALE_CONFIG = {
       battleRewardLine: '+20 Bonus XP', battleAwesome: 'Awesome!',
       defeatedStamp: 'DEFEATED', hpLabel: 'HP', defeatedTag: 'Defeated',
       rewardsTitle: 'Rewards', weeklyLimit: 'Weekly limit', left: 'left',
-      limitReached: 'Weekly limit reached', needMore: 'Need {n} more', redeemBtn: 'Redeem',
+      limitReached: 'Weekly limit reached', needMore: 'Need {n} more', redeemBtn: 'Redeem', limitBtn: 'Limit Reached',
       redeemConfirm: 'Redeem for {n} coins?', redeemAfter: "You'll have {n} coins left.",
       redeemYes: 'Redeem', redeemNo: 'Cancel', myCoupons: 'My Coupons', noCoupons: 'No coupons yet',
       couponTitle: 'Digital Coupon', couponShow: 'Show this to a grown-up',
@@ -1141,8 +1143,8 @@ const LOCALE_CONFIG = {
       mainNav: 'Main', backAria: 'Back', parentSections: 'Parent sections', keyDel: 'Delete', keyOk: 'OK',
       parentTitle: 'Parent Dashboard', parentExit: 'Exit to Kid Mode',
       ptSum: 'Summary', ptReq: 'Chances', ptRew: 'Rewards', ptSet: 'Settings',
-      statAttendance: 'Attendance', statQuestions: 'Questions', statMonsters: 'Monsters defeated',
-      statCoins: 'Coins earned', ofSeven: 'of 7 days',
+      statAttendance: 'Attendance · {n} / 7 days', statQuestions: 'Questions', statMonsters: 'Monsters defeated',
+      statCoins: 'Coins earned',
       chartTitle: 'Questions per day', weakTitle: 'Weak spots', weakEmpty: 'No weak spots yet — nice work!',
       misses: '{n} misses', misses1: '{n} miss', copyReport: 'Copy Weekly Report', copyReportTitle: 'Weekly Report',
       copyManual: 'Press and hold the text to copy.', copyAgain: 'Copy', copyDone: 'Copied!', close: 'Close',
@@ -1202,7 +1204,7 @@ const LOCALE_CONFIG = {
     }
   },
   ko: {
-    code: 'ko', name: '한국어', htmlLang: 'ko',
+    code: 'ko', name: '한국어', htmlLang: 'ko', docTitle: '스터디 히어로 US · 초등 퀘스트 & 보상',
     currency: { symbol: '원', coin: '코인', coinOne: '코인' },
     bands: { g12: '1~2학년', g35: '3~5학년' },
     bandSub: { g12: '6~8세', g35: '8~11세' },
@@ -1379,7 +1381,7 @@ const LOCALE_CONFIG = {
       battleRewardLine: '+20 보너스 XP', battleAwesome: '좋아!',
       defeatedStamp: '격파', hpLabel: '체력', defeatedTag: '격파 완료',
       rewardsTitle: '보상', weeklyLimit: '주간 한도', left: '개 남음',
-      limitReached: '주간 한도 도달', needMore: '코인 {n}개 더 필요', redeemBtn: '교환',
+      limitReached: '주간 한도 도달', needMore: '코인 {n}개 더 필요', redeemBtn: '교환', limitBtn: '이번 주 완료',
       redeemConfirm: '코인 {n}개로 교환할까요?', redeemAfter: '교환하면 코인 {n}개가 남아요.',
       redeemYes: '교환하기', redeemNo: '취소', myCoupons: '내 쿠폰', noCoupons: '아직 쿠폰이 없어요',
       couponTitle: '디지털 쿠폰', couponShow: '어른에게 보여 주세요',
@@ -1399,8 +1401,8 @@ const LOCALE_CONFIG = {
       mainNav: '메인 메뉴', backAria: '뒤로', parentSections: '부모님 메뉴', keyDel: '지우기', keyOk: '확인',
       parentTitle: '부모님 대시보드', parentExit: '아이 모드로 나가기',
       ptSum: '요약', ptReq: '찬스', ptRew: '보상', ptSet: '설정',
-      statAttendance: '출석일', statQuestions: '푼 문제', statMonsters: '격파 몬스터',
-      statCoins: '모은 코인', ofSeven: '/ 7일',
+      statAttendance: '출석일 · {n} / 7일', statQuestions: '푼 문제', statMonsters: '격파 몬스터',
+      statCoins: '모은 코인',
       chartTitle: '요일별 푼 문제', weakTitle: '취약 유형', weakEmpty: '아직 취약 유형이 없어요!',
       misses: '{n}회 오답', misses1: '{n}회 오답', copyReport: '주간 리포트 복사', copyReportTitle: '주간 리포트',
       copyManual: '텍스트를 길게 눌러 복사하세요.', copyAgain: '복사', copyDone: '복사됨!', close: '닫기',
@@ -2634,6 +2636,8 @@ function applyChrome() {
   var heads = document.querySelectorAll('[data-back]');
   for (var hi = 0; hi < heads.length; hi++) heads[hi].setAttribute('aria-label', t.backAria);
   var pTitle = document.getElementById('pTitle'); if (pTitle) pTitle.textContent = t.parentTitle;
+  /* browser tab / screen-reader name follows the active language (ko → Korean, en → English) */
+  document.title = L().docTitle;
 }
 
 function updateTabbar() {
@@ -4971,7 +4975,9 @@ function startFlash(opts) {
   document.getElementById('flashTitle').textContent = T().flashCard;
   document.getElementById('flashSub').textContent = T().flashSub;
   document.getElementById('flashBar').classList.remove('low');
+  document.getElementById('flashBar').hidden = false;
   document.getElementById('flashTimerFill').style.width = '100%';
+  document.getElementById('flashClock').hidden = false;
   document.getElementById('flashClock').textContent = FLASH_SECONDS + T().secSuffix;
   f.timer = setInterval(tickFlash, 200);
   renderFlash();
@@ -5057,6 +5063,9 @@ function flashGrade(ok) {
 }
 function renderFlashSummary() {
   var f = App.flash; var t = T();
+  /* the round is over: don't leave the countdown pill (e.g. "57s") or its timer bar stuck in the header — startFlash() shows both again */
+  var clock = document.getElementById('flashClock'); if (clock) clock.hidden = true;
+  var tbar = document.getElementById('flashBar'); if (tbar) tbar.hidden = true;
   var title = f.reason === 'time' ? t.flashTimeUp : t.flashClear;
   var missed = f.againCards.length;
   var againHtml = missed
@@ -5277,7 +5286,7 @@ function renderRewards() {
     var meta, btn;
     if (left <= 0) {
       meta = t.limitReached + ' · ' + t.weeklyLimit + ' ' + rw.limit;
-      btn = '<button class="kbtn tk-btn" type="button" disabled>' + esc(t.redeemBtn) + '</button>';
+      btn = '<button class="kbtn tk-btn" type="button" disabled>' + esc(t.limitBtn) + '</button>';
     } else if (coins < rw.coins) {
       meta = t.weeklyLimit + ' ' + rw.limit + ' · ' + left + ' ' + t.left;
       btn = '<button class="kbtn tk-btn" type="button" disabled>' + esc(fmt(t.needMore, { n: rw.coins - coins })) + '</button>';
@@ -5662,7 +5671,7 @@ function renderParent() {
 function parentSummaryHTML() {
   var s = buildSummary(); var t = T();
   var stats = '<div class="p-stats">' +
-    '<div class="p-stat"><b>' + s.attendance + '</b><span>' + esc(t.statAttendance) + ' · ' + esc(t.ofSeven) + '</span></div>' +
+    '<div class="p-stat"><b>' + s.attendance + '</b><span>' + esc(fmt(t.statAttendance, { n: s.attendance })) + '</span></div>' +
     '<div class="p-stat"><b>' + s.questions + '</b><span>' + esc(t.statQuestions) + '</span></div>' +
     '<div class="p-stat"><b>' + s.monsters + '</b><span>' + esc(t.statMonsters) + '</span></div>' +
     '<div class="p-stat"><b>' + s.coins + '</b><span>' + esc(t.statCoins) + '</span></div>' +
