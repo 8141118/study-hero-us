@@ -424,7 +424,6 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .kid-chip.is-active{background:var(--k-amber)}
 .kid-chip .kid-av{width:34px;height:34px;border-radius:50%;border:2px solid var(--k-ink);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none;overflow:hidden}
 .kid-chip .kid-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kid-bar.solo .kid-chip{padding-right:14px}
 
 /* parent: kid profile editor */
 .p-kid{padding:12px 0;border-bottom:1px solid var(--p-line);display:flex;flex-direction:column;gap:8px}
@@ -967,7 +966,7 @@ button.mo-claim{box-shadow:0 3px 0 var(--k-ink)}
 
   <!-- HOME -->
   <section class="screen" id="scr-home" aria-label="Home" hidden>
-    <div class="kid-bar" id="kidBar" role="group" aria-label="Kid profiles"></div>
+    <div class="kid-bar" id="kidBar" role="group" aria-label="Kid profiles" hidden></div>
     <div class="home-top">
       <div class="hud">
         <div class="pill pill-coin" id="hudCoins"><svg class="ic" aria-hidden="true"><use href="#i-coin"></use></svg><span>0</span></div>
@@ -3095,6 +3094,7 @@ function applyBackupData(clean) {
   App.stack = []; App._hudCoinsPrev = null;
   try { document.documentElement.lang = L().htmlLang; } catch (e) { /* ignore */ }
   if (typeof applyChrome === 'function') applyChrome();
+  if (typeof renderKidBar === 'function') renderKidBar();
 }
 
 /* ============================================================
@@ -3997,19 +3997,20 @@ function setBand(band) {
   renderHome();
 }
 
-/* kid profile chips: compact single chip with one kid, one-tap switch with 2–3 kids */
+/* kid profile chips: hidden while there is only one kid (clean home), one-tap switch with 2–3 kids */
 function renderKidBar() {
   var bar = document.getElementById('kidBar'); if (!bar) return;
   var t = T();
   var kids = getKids(); var activeId = StorageService.activeKid;
   bar.setAttribute('aria-label', t.kidBarAria || 'Kid profiles');
   if (kids.length <= 1) {
-    var k = kids[0];
-    bar.className = 'kid-bar solo';
-    bar.innerHTML = '<div class="kid-chip is-solo" data-kid="' + esc(k.id) + '">' + kidAvatarHTML(k) +
-      '<span class="kid-nm">' + esc(k.name) + '</span></div>';
+    /* one kid → no switcher bar on Home (it comes back the moment a 2nd kid is added in Parent → Settings) */
+    bar.hidden = true;
+    bar.className = 'kid-bar';
+    bar.innerHTML = '';
     return;
   }
+  bar.hidden = false;
   bar.className = 'kid-bar multi';
   bar.innerHTML = kids.map(function (k) {
     var on = k.id === activeId;
@@ -8608,7 +8609,7 @@ function bindKidSettings() {
   var add = document.getElementById('btnAddKid');
   if (add) add.addEventListener('click', function () {
     var kid = addKid();
-    if (kid) { sfx('correct'); renderParent(); toast(fmt(T().kidAdded, { name: kid.name })); }
+    if (kid) { sfx('correct'); if (typeof renderKidBar === 'function') renderKidBar(); renderParent(); toast(fmt(T().kidAdded, { name: kid.name })); }
   });
 }
 
@@ -8621,7 +8622,7 @@ function openKidDeleteConfirm(id) {
   document.getElementById('kidDelNo').addEventListener('click', function () { closePModal(); });
   document.getElementById('kidDelYes').addEventListener('click', function () {
     var res = deleteKid(id); closePModal();
-    if (res && res.ok) { sfx('stamp'); toast(fmt(T().kidDeleted, { name: k.name })); renderParent(); }
+    if (res && res.ok) { sfx('stamp'); if (typeof renderKidBar === 'function') renderKidBar(); toast(fmt(T().kidDeleted, { name: k.name })); renderParent(); }
     else if (res && res.err === 'last') toast(t.kidLast);
   });
 }
