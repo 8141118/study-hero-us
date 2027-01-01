@@ -444,6 +444,48 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .p-bk-actions{display:flex;flex-wrap:wrap;gap:8px}
 .p-code{min-height:132px;font-size:12px;word-break:break-all;white-space:pre-wrap}
 .p-bk-check{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--p-text)}
+/* QR Quick Sync — big-icon modal, big QR (5-module quiet zone), big-number sync card, enlarged code */
+.pmodal-panel.qr-panel{max-height:90vh}
+.qr-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.qr-head-ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--p-navy);color:#fff}
+.qr-head-ic .ic{width:30px;height:30px}
+.qr-head h2{margin:0;font-size:22px}
+.pmodal-panel .qr-lead{margin:0;font-size:17px;font-weight:700;color:var(--p-navy);line-height:1.3}
+.qr-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr-seg-btn{min-height:48px;min-width:48px;padding:0 10px;border:1px solid var(--p-line);border-radius:10px;background:var(--p-bg);color:var(--p-navy);font-family:var(--p-font);font-size:14px;font-weight:600;cursor:pointer}
+.qr-seg-btn.on{background:var(--p-navy);color:#fff;border-color:var(--p-navy)}
+.qr-seg-btn[disabled]{opacity:.42;cursor:default}
+.qr-warn{margin:0;padding:10px 12px;border:1px solid #F4D58A;border-radius:10px;background:#FFF8E6;color:#6B4E00;font-size:13px;line-height:1.5}
+.qr-box{display:flex;align-items:center;justify-content:center;width:100%;padding:4px;border:1px solid var(--p-line);border-radius:14px;background:#fff}
+.qr-box canvas{display:block;max-width:100%;height:auto;cursor:zoom-in}
+.pmodal-panel .qr-meta{margin:0;font-size:12.5px;color:var(--p-muted);text-align:center;font-variant-numeric:tabular-nums}
+.pmodal-panel .qr-note{margin:0;font-size:13px;line-height:1.45;color:var(--p-muted);text-align:center}
+.qr-code-text{width:100%;min-height:52px;max-height:88px;border:1px solid var(--p-line);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45;font-family:var(--mono);color:var(--p-text);background:var(--p-surface);word-break:break-all;user-select:text;-webkit-user-select:text}
+.pmodal-panel .qr-status{margin:0;font-size:12.5px;color:var(--p-muted);text-align:center}
+.qr-actions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.qr-found-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.qr-actions .qr-act{min-height:52px;width:100%;padding:0 10px;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.qr-actions .qr-act .ic{width:18px;height:18px}
+.qr-big{position:fixed;inset:0;z-index:110;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom));cursor:zoom-out}
+.qr-big canvas{display:block;max-width:100vw;max-height:calc(100vh - 52px)}
+.qr-big p{margin:0;font-family:var(--p-font);font-size:13px;color:#556173;text-align:center}
+/* the #sync= found card: four big-number tiles (profiles · day streak + today's quest · waiting requests · coupons ready) */
+.pmodal-panel .qr-found-lead{margin:0;font-size:13px;color:var(--p-muted);text-align:center}
+.pmodal-panel .qr-found-h2{text-align:center}
+.qr-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr-stat{display:flex;flex-direction:column;gap:1px;min-width:0;padding:12px 12px 11px;border:1px solid var(--p-line);border-radius:12px;background:var(--p-surface)}
+.qr-stat b{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--p-navy);font-variant-numeric:tabular-nums}
+.qr-stat span{font-size:12.5px;font-weight:700;color:var(--p-navy);line-height:1.3}
+.qr-stat small{font-size:12px;font-weight:600;color:var(--p-muted);line-height:1.3;overflow-wrap:anywhere}
+.qr-stat small.qs-ok{color:var(--p-sage)}
+.qr-stat small.qs-todo{color:var(--p-muted)}
+.qr-stat.qs-sky{background:#EAF3FF}
+.qr-stat.qs-mint{background:#E7F6EC}
+.qr-stat.qs-amber{background:#FFF4D2}
+.qr-stat.qs-violet{background:#EFECFF}
+.pmodal-panel .qr-sum-note{margin:0;font-size:13px;color:var(--p-muted);line-height:1.5;text-align:center}
+.kid-qr-btn{width:100%;justify-content:center;margin-top:2px}
+.kid-qr-hint{font-size:13px;opacity:.72}
 
 /* ============================================================ WIDE (tablet / desktop) */
 /* ============================================================ GAME FEEL */
@@ -916,6 +958,7 @@ button.mo-claim{box-shadow:0 3px 0 var(--k-ink)}
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.2a4 4 0 0 1-8 0z"/><path d="M8 6H5.2a2.4 2.4 0 0 0 2.4 2.6M16 6h2.8a2.4 2.4 0 0 1-2.4 2.6"/><path d="M12 13.2v3.4M10 16.6h4l.7 4.4H9.3z"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="8.8" r="5.4"/><path d="m8.6 13.4-1.7 7.4 5.1-2.7 5.1 2.7-1.7-7.4"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.2h16a1.6 1.6 0 0 1 1.6 1.6v8.6a1.6 1.6 0 0 1-1.6 1.6h-8.6L6.6 20.6V17H4a1.6 1.6 0 0 1-1.6-1.6V6.8A1.6 1.6 0 0 1 4 5.2z"/><path d="M8 9.4h8M8 12.6h5.5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><path d="M6 6h.01M16 6h.01M6 16h.01M13.5 13.5h3v3h-3zM18 13.5h2.5M20.5 16v4.5M13.5 18.5h2.5M18.5 20.5h2"/></symbol>
 </svg>
 
 <!-- ===================== KID SHELL ===================== -->
@@ -1099,6 +1142,7 @@ button.mo-claim{box-shadow:0 3px 0 var(--k-ink)}
 <!-- ===================== OVERLAYS ===================== -->
 <div id="kSheet" class="overlay" hidden><div class="sheet-panel" id="kSheetPanel" role="dialog" aria-modal="true"></div></div>
 <div id="pModal" class="overlay" hidden><div class="pmodal-panel" id="pModalPanel" role="dialog" aria-modal="true"></div></div>
+<div id="qrBig" class="qr-big" hidden role="dialog" aria-modal="true"><canvas id="qrBigCanvas" role="img"></canvas><p id="qrBigHint"></p></div>
 <div id="trophyModal" class="overlay" hidden><div class="trophy-panel" id="trophyPanel" role="dialog" aria-modal="true"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -1405,7 +1449,44 @@ const LOCALE_CONFIG = {
       bkErrFormat: 'That backup code doesn\u2019t look right. Check that you copied the whole code.',
       bkErrVersion: 'This backup code is from a different version and cannot be restored.',
       bkErrData: 'This backup code is damaged. Nothing was changed.',
-      bkErrEmpty: 'Paste a backup code first.', bkDone: 'Backup restored!'
+      bkErrEmpty: 'Paste a backup code first.', bkDone: 'Backup restored!',
+      qrTitle: 'QR Quick Sync',
+      qrDesc: 'Move progress to another device with one photo of a QR code. No account, no server \u2014 the code is drawn on this screen and never leaves the device.',
+      qrShow: 'Show QR',
+      qrModalTitle: 'QR Quick Sync',
+      qrLead: 'Scan with the other phone',
+      qrLeadKid: 'Scan with parent\u2019s camera',
+      qrScanHint: 'Scan with the other device\u2019s camera \u2014 no account, no server.',
+      qrModeAria: 'What the QR code carries',
+      qrModeFull: 'Everything',
+      qrModeCore: 'Core sync',
+      qrFullIncludes: 'All profiles \u00b7 coins \u00b7 XP \u00b7 streak \u00b7 badges \u00b7 cards \u00b7 rewards \u00b7 quest history',
+      qrCoreIncludes: 'Profiles \u00b7 coins \u00b7 XP \u00b7 streak \u00b7 badges \u00b7 cards \u00b7 rewards \u00b7 today',
+      qrTooBig: 'Too much for one QR code ({n} of {max} characters fit), so the smaller Core QR is shown. For a complete copy, tap Copy Backup Code.',
+      qrNoFit: 'This device\u2019s data is too big for one QR code. Tap Copy Backup Code to move everything instead.',
+      qrCopyBackup: 'Copy Backup Code',
+      qrCopySync: 'Copy Sync Code',
+      qrCopied: 'Sync code copied!',
+      qrCopyManual: 'Press and hold the code to copy it.',
+      qrCodeLabel: 'Sync code',
+      qrMeta: 'QR version {v} \u00b7 {n} characters \u00b7 tap to enlarge',
+      qrWait: 'Building the QR code\u2026',
+      qrAria: 'QR code for device sync',
+      qrEnlarge: 'QR code, bigger',
+      qrBigHint: 'Tap anywhere to close',
+      qrFoundTitle: 'Sync data found!',
+      qrFoundLead: 'ChalkPocket sync \u00b7 {date}',
+      qrStatKids: 'Kid profiles', qrStatStreak: 'Day streak',
+      qrStatQuestDone: 'Today\u2019s Quest: done', qrStatQuestTodo: 'Today\u2019s Quest: not done yet', qrStatQuestNone: 'Today\u2019s Quest: not in this code',
+      qrStatReq: 'Waiting requests', qrStatCoupons: 'Coupons ready',
+      qrFoundNoteFull: 'Importing replaces ALL data in this app on this device.',
+      qrFoundNoteCore: 'Importing replaces profiles, coins, XP, streak, badges, cards, charms, and rewards on this device. Earlier days stay as they are.',
+      qrCancel: 'Cancel',
+      qrImport: 'Import & Replace',
+      qrDone: 'Sync complete!',
+      qrErr: 'This sync code is damaged or incomplete. Nothing was changed.',
+      kidQrBtn: 'Show Parent QR',
+      kidQrHint: 'Your grown-up scans it with the phone camera \u2014 no PIN needed.'
     }
   },
   ko: {
@@ -1745,7 +1826,44 @@ const LOCALE_CONFIG = {
       bkErrFormat: '백업 코드가 올바르지 않아요. 코드 전체를 복사했는지 확인하세요.',
       bkErrVersion: '다른 버전의 백업 코드라 복원할 수 없어요.',
       bkErrData: '백업 코드가 손상됐어요. 아무것도 바뀌지 않았어요.',
-      bkErrEmpty: '백업 코드를 먼저 붙여 넣으세요.', bkDone: '백업 복원 완료!'
+      bkErrEmpty: '백업 코드를 먼저 붙여 넣으세요.', bkDone: '백업 복원 완료!',
+      qrTitle: 'QR 1초 동기화',
+      qrDesc: 'QR 코드를 다른 기기 카메라로 찍으면 진행 상황이 바로 옮겨져요. 계정·서버 없이 화면 안에서만 그려지고 밖으로 나가지 않아요.',
+      qrShow: 'QR 보기',
+      qrModalTitle: 'QR 1초 동기화',
+      qrLead: '다른 폰 카메라로 찍어 주세요',
+      qrLeadKid: '부모님 카메라로 찍어 주세요',
+      qrScanHint: '다른 기기 카메라로 찍으면 바로 옮겨져요. 계정·서버 없음.',
+      qrModeAria: 'QR 코드에 담기는 내용',
+      qrModeFull: '전체',
+      qrModeCore: '핵심만',
+      qrFullIncludes: '아이 프로필 · 코인 · XP · 연속일 · 배지 · 카드 · 보상 · 퀘스트 기록',
+      qrCoreIncludes: '아이 프로필 · 코인 · XP · 연속일 · 배지 · 카드 · 보상 · 오늘 진행',
+      qrTooBig: 'QR 하나에 담기에는 너무 커요(글자 {n}/{max}). 더 작은 핵심 QR을 대신 보여 드려요. 전부 옮기려면 백업 코드 복사를 누르세요.',
+      qrNoFit: '이 기기의 자료가 QR 하나에 담기에는 너무 커요. 백업 코드 복사로 전부 옮겨 주세요.',
+      qrCopyBackup: '백업 코드 복사',
+      qrCopySync: '동기화 코드 복사',
+      qrCopied: '동기화 코드를 복사했어요!',
+      qrCopyManual: '코드를 길게 눌러 복사하세요.',
+      qrCodeLabel: '동기화 코드',
+      qrMeta: 'QR 버전 {v} · 글자 {n}개 · 누르면 크게 보여요',
+      qrWait: 'QR 코드를 만드는 중…',
+      qrAria: '기기 동기화용 QR 코드',
+      qrEnlarge: 'QR 코드 크게 보기',
+      qrBigHint: '아무 곳이나 누르면 닫혀요',
+      qrFoundTitle: '동기화 데이터를 찾았어요!',
+      qrFoundLead: '초크포켓 동기화 · {date}',
+      qrStatKids: '아이 프로필', qrStatStreak: '일 연속',
+      qrStatQuestDone: '오늘의 퀘스트: 완료', qrStatQuestTodo: '오늘의 퀘스트: 아직 안 함', qrStatQuestNone: '오늘의 퀘스트: 기록 없음',
+      qrStatReq: '기다리는 요청', qrStatCoupons: '쓸 수 있는 쿠폰',
+      qrFoundNoteFull: '가져오면 이 기기의 이 앱 데이터가 모두 바뀌어요.',
+      qrFoundNoteCore: '가져오면 이 기기의 프로필·코인·XP·연속일·배지·카드·소품·보상이 바뀌고, 지난 날 기록은 그대로 남아요.',
+      qrCancel: '취소',
+      qrImport: '가져와서 바꾸기',
+      qrDone: '동기화 완료!',
+      qrErr: '동기화 코드가 손상됐거나 잘렸어요. 아무것도 바뀌지 않았어요.',
+      kidQrBtn: '부모님께 QR 보여주기',
+      kidQrHint: '어른이 폰 카메라로 찍으면 바로 확인해요. PIN 필요 없어요.'
     }
   }
 };
@@ -2573,8 +2691,10 @@ function openPModal(html) {
   document.getElementById('pModal').hidden = false;
 }
 function closePModal() {
+  var pn = document.getElementById('pModalPanel');
+  pn.classList.remove('qr-panel');
   document.getElementById('pModal').hidden = true;
-  document.getElementById('pModalPanel').innerHTML = '';
+  pn.innerHTML = '';
 }
 
 /* ---------- weekly summary + report text ---------- */
@@ -2974,6 +3094,847 @@ function applyBackupData(clean) {
   App.stack = []; App._hudCoinsPrev = null;
   try { document.documentElement.lang = L().htmlLang; } catch (e) { /* ignore */ }
   if (typeof applyChrome === 'function') applyChrome();
+}
+
+/* ============================================================
+   QR QUICK SYNC — inline QR encoder (ISO/IEC 18004, byte mode)
+   + deflate-raw codec + the #sync= link format. No network.
+   ============================================================ */
+var QR_ECC = {
+  L: [[[1,26,19]],[[1,44,34]],[[1,70,55]],[[1,100,80]],[[1,134,108]],[[2,86,68]],[[2,98,78]],[[2,121,97]],[[2,146,116]],[[2,86,68],[2,87,69]],[[4,101,81]],[[2,116,92],[2,117,93]],[[4,133,107]],[[3,145,115],[1,146,116]],[[5,109,87],[1,110,88]],[[5,122,98],[1,123,99]],[[1,135,107],[5,136,108]],[[5,150,120],[1,151,121]],[[3,141,113],[4,142,114]],[[3,135,107],[5,136,108]],[[4,144,116],[4,145,117]],[[2,139,111],[7,140,112]],[[4,151,121],[5,152,122]],[[6,147,117],[4,148,118]],[[8,132,106],[4,133,107]],[[10,142,114],[2,143,115]],[[8,152,122],[4,153,123]],[[3,147,117],[10,148,118]],[[7,146,116],[7,147,117]],[[5,145,115],[10,146,116]],[[13,145,115],[3,146,116]],[[17,145,115]],[[17,145,115],[1,146,116]],[[13,145,115],[6,146,116]],[[12,151,121],[7,152,122]],[[6,151,121],[14,152,122]],[[17,152,122],[4,153,123]],[[4,152,122],[18,153,123]],[[20,147,117],[4,148,118]],[[19,148,118],[6,149,119]]],
+  M: [[[1,26,16]],[[1,44,28]],[[1,70,44]],[[2,50,32]],[[2,67,43]],[[4,43,27]],[[4,49,31]],[[2,60,38],[2,61,39]],[[3,58,36],[2,59,37]],[[4,69,43],[1,70,44]],[[1,80,50],[4,81,51]],[[6,58,36],[2,59,37]],[[8,59,37],[1,60,38]],[[4,64,40],[5,65,41]],[[5,65,41],[5,66,42]],[[7,73,45],[3,74,46]],[[10,74,46],[1,75,47]],[[9,69,43],[4,70,44]],[[3,70,44],[11,71,45]],[[3,67,41],[13,68,42]],[[17,68,42]],[[17,74,46]],[[4,75,47],[14,76,48]],[[6,73,45],[14,74,46]],[[8,75,47],[13,76,48]],[[19,74,46],[4,75,47]],[[22,73,45],[3,74,46]],[[3,73,45],[23,74,46]],[[21,73,45],[7,74,46]],[[19,75,47],[10,76,48]],[[2,74,46],[29,75,47]],[[10,74,46],[23,75,47]],[[14,74,46],[21,75,47]],[[14,74,46],[23,75,47]],[[12,75,47],[26,76,48]],[[6,75,47],[34,76,48]],[[29,74,46],[14,75,47]],[[13,74,46],[32,75,47]],[[40,75,47],[7,76,48]],[[18,75,47],[31,76,48]]]
+};
+var QR_ALIGN = [[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]];
+var QR_VINFO = [0,0,0,0,0,0,0,31892,34236,39577,42195,48118,51042,55367,58893,63784,68472,70749,76311,79154,84390,87683,92361,96236,102084,102881,110507,110734,117786,119615,126325,127568,133589,136944,141498,145311,150283,152622,158308,161089,167017];
+
+/* ---- inline QR encoder (byte mode, EC level M/L, versions 1–40) ---- */
+var QRCode = (function () {
+  var EXP = [], LOG = [];
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  function rsGenerator(deg) {
+    var g = [1];
+    for (var i = 0; i < deg; i++) {
+      var ng = [];
+      for (var k = 0; k < g.length + 1; k++) ng.push(0);
+      for (var j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= gmul(g[j], EXP[i]); }
+      g = ng;
+    }
+    return g;
+  }
+  function rsRemainder(data, ecLen) {
+    var gen = rsGenerator(ecLen);
+    var res = [];
+    for (var i = 0; i < ecLen; i++) res.push(0);
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ res[0];
+      res.shift(); res.push(0);
+      for (var j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], factor);
+    }
+    return res;
+  }
+
+  function dataCodewords(level, v) {
+    var rows = QR_ECC[level][v - 1], n = 0;
+    for (var i = 0; i < rows.length; i++) n += rows[i][0] * rows[i][2];
+    return n;
+  }
+  /* smallest version that holds `len` bytes at this level (0 = does not fit) */
+  function fitVersion(len, level) {
+    for (var v = 1; v <= 40; v++) {
+      var cap = dataCodewords(level, v) - (v <= 9 ? 2 : 3);
+      if (len <= cap) return v;
+    }
+    return 0;
+  }
+
+  function buildCodewords(bytes, level, v) {
+    var cap = dataCodewords(level, v);
+    var bits = [], i, k;
+    function push(val, n) { for (var b = n - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    push(4, 4);
+    push(bytes.length, v <= 9 ? 8 : 16);
+    for (i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var total = cap * 8;
+    for (i = 0; i < 4 && bits.length < total; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (i = 0; i < bits.length; i += 8) { var b = 0; for (k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b); }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < cap) { cw.push(pad[pi & 1]); pi++; }
+
+    var rows = QR_ECC[level][v - 1];
+    var blocks = [], ecLen = 0, off = 0;
+    for (i = 0; i < rows.length; i++) {
+      var cnt = rows[i][0], tot = rows[i][1], dat = rows[i][2];
+      ecLen = tot - dat;
+      for (k = 0; k < cnt; k++) { blocks.push(cw.slice(off, off + dat)); off += dat; }
+    }
+    var ecs = [];
+    for (i = 0; i < blocks.length; i++) ecs.push(rsRemainder(blocks[i], ecLen));
+    var out = [], maxD = 0;
+    for (i = 0; i < blocks.length; i++) if (blocks[i].length > maxD) maxD = blocks[i].length;
+    for (i = 0; i < maxD; i++) for (k = 0; k < blocks.length; k++) if (i < blocks[k].length) out.push(blocks[k][i]);
+    for (i = 0; i < ecLen; i++) for (k = 0; k < ecs.length; k++) out.push(ecs[k][i]);
+    return out;
+  }
+
+  function makeMatrix(version, level, codewords) {
+    var size = version * 4 + 17;
+    var mod = [], fn = [], x, y, i, j;
+    for (y = 0; y < size; y++) { mod.push(new Array(size)); fn.push(new Array(size)); for (x = 0; x < size; x++) { mod[y][x] = false; fn[y][x] = false; } }
+    function setFn(xx, yy, dark) { if (xx < 0 || yy < 0 || xx >= size || yy >= size) return; mod[yy][xx] = !!dark; fn[yy][xx] = true; }
+
+    /* timing patterns */
+    for (i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    /* finder patterns + separators */
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(cx + dx, cy + dy, d !== 2 && d !== 4);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    /* alignment patterns */
+    var pos = QR_ALIGN[version];
+    for (i = 0; i < pos.length; i++) for (j = 0; j < pos.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === pos.length - 1) || (i === pos.length - 1 && j === 0)) continue;
+      for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) setFn(pos[i] + ax, pos[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+    }
+    /* format info (reserve with mask 0 for now) */
+    function drawFormat(mask) {
+      var ecBits = level === 'M' ? 0 : level === 'L' ? 1 : level === 'H' ? 2 : 3;
+      var data = (ecBits << 3) | mask, rem = data;
+      for (var r = 0; r < 10; r++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bits = ((data << 10) | rem) ^ 0x5412;
+      function gb(n) { return ((bits >>> n) & 1) !== 0; }
+      for (var a = 0; a <= 5; a++) setFn(8, a, gb(a));
+      setFn(8, 7, gb(6)); setFn(8, 8, gb(7)); setFn(7, 8, gb(8));
+      for (a = 9; a < 15; a++) setFn(14 - a, 8, gb(a));
+      for (a = 0; a < 8; a++) setFn(size - 1 - a, 8, gb(a));
+      for (a = 8; a < 15; a++) setFn(8, size - 15 + a, gb(a));
+      setFn(8, size - 8, true);
+    }
+    drawFormat(0);
+    /* version info */
+    if (version >= 7) {
+      var vi = QR_VINFO[version];
+      for (i = 0; i < 18; i++) {
+        var bit = ((vi >>> i) & 1) !== 0;
+        var a2 = size - 11 + (i % 3), b2 = Math.floor(i / 3);
+        setFn(a2, b2, bit); setFn(b2, a2, bit);
+      }
+    }
+    /* data codewords in zig-zag */
+    var bi = 0, totalBits = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (j = 0; j < 2; j++) {
+          x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          y = upward ? size - 1 - vert : vert;
+          if (!fn[y][x] && bi < totalBits) {
+            mod[y][x] = ((codewords[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0;
+            bi++;
+          }
+        }
+      }
+    }
+    function maskAt(m, xx, yy) {
+      switch (m) {
+        case 0: return (xx + yy) % 2 === 0;
+        case 1: return yy % 2 === 0;
+        case 2: return xx % 3 === 0;
+        case 3: return (xx + yy) % 3 === 0;
+        case 4: return (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0;
+        case 5: return (xx * yy) % 2 + (xx * yy) % 3 === 0;
+        case 6: return ((xx * yy) % 2 + (xx * yy) % 3) % 2 === 0;
+        default: return ((xx + yy) % 2 + (xx * yy) % 3) % 2 === 0;
+      }
+    }
+    function applyMask(m) {
+      for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) if (!fn[yy][xx] && maskAt(m, xx, yy)) mod[yy][xx] = !mod[yy][xx];
+    }
+    function lineScore(s) {
+      var sc = 0, run = 1, i, idx;
+      for (i = 1; i < s.length; i++) {
+        if (s.charAt(i) === s.charAt(i - 1)) { run++; if (run === 5) sc += 3; else if (run > 5) sc += 1; }
+        else run = 1;
+      }
+      idx = -1; while ((idx = s.indexOf('10111010000', idx + 1)) >= 0) sc += 40;
+      idx = -1; while ((idx = s.indexOf('00001011101', idx + 1)) >= 0) sc += 40;
+      return sc;
+    }
+    function penalty() {
+      var score = 0, dark = 0, xx, yy, s;
+      for (yy = 0; yy < size; yy++) {
+        s = '';
+        for (xx = 0; xx < size; xx++) { s += mod[yy][xx] ? '1' : '0'; if (mod[yy][xx]) dark++; }
+        score += lineScore(s);
+      }
+      for (xx = 0; xx < size; xx++) {
+        s = '';
+        for (yy = 0; yy < size; yy++) s += mod[yy][xx] ? '1' : '0';
+        score += lineScore(s);
+      }
+      for (yy = 0; yy < size - 1; yy++) for (xx = 0; xx < size - 1; xx++) {
+        var c = mod[yy][xx];
+        if (c === mod[yy][xx + 1] && c === mod[yy + 1][xx] && c === mod[yy + 1][xx + 1]) score += 3;
+      }
+      var total = size * size;
+      score += Math.floor(Math.abs(dark * 20 - total * 10) / total) * 10;
+      return score;
+    }
+    var bestMask = 0, bestScore = Infinity;
+    for (var m = 0; m < 8; m++) {
+      applyMask(m); drawFormat(m);
+      var sc = penalty();
+      if (sc < bestScore) { bestScore = sc; bestMask = m; }
+      applyMask(m);   /* undo */
+    }
+    applyMask(bestMask); drawFormat(bestMask);
+    return { size: size, version: version, level: level, mask: bestMask, modules: mod };
+  }
+
+  /* pick the smallest version; prefer stronger EC (M) when it fits at that same version */
+  function plan(len) {
+    var vM = fitVersion(len, 'M'), vL = fitVersion(len, 'L');
+    if (vM && (!vL || vM <= vL)) return { level: 'M', version: vM };
+    if (vL) return { level: 'L', version: vL };
+    return null;
+  }
+
+  /* encode ASCII text (bytes) → { size, version, level, mask, modules[y][x] } */
+  function encode(text) {
+    var bytes = [];
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charCodeAt(i);
+      if (c > 255) throw new Error('non-byte text');
+      bytes.push(c);
+    }
+    var pl = plan(bytes.length);
+    if (!pl) throw new Error('too long for one QR');
+    var level = pl.level, version = pl.version;
+    var cw = buildCodewords(bytes, level, version);
+    var m = makeMatrix(version, level, cw);
+    m.bytes = bytes.length;
+    return m;
+  }
+
+  return { encode: encode, plan: plan, fitVersion: fitVersion, dataCodewords: dataCodewords };
+})();
+
+/* ---- raw deflate (fixed Huffman, LZ77) · raw inflate (puff-style) · base64url · FNV-1a ---- */
+var SyncCodec = (function () {
+  /* ---------- base64url (no padding) ---------- */
+  function b64uEncode(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64uDecode(str) {
+    var t = String(str == null ? '' : str);
+    if (!/^[A-Za-z0-9_-]+$/.test(t)) throw new Error('bad b64');
+    t = t.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var bin = atob(t), out = [];
+    for (var i = 0; i < bin.length; i++) out.push(bin.charCodeAt(i));
+    return out;
+  }
+  function fnv1a(bytes, start, end) {
+    var h = 0x811c9dc5;
+    for (var i = start; i < end; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+
+  /* ---------- raw DEFLATE: one fixed-Huffman block, greedy LZ77 ---------- */
+  var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LEN_EXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  var DIST_EXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+
+  function revBits(code, len) {
+    var r = 0;
+    for (var i = 0; i < len; i++) r |= ((code >>> i) & 1) << (len - 1 - i);
+    return r;
+  }
+  /* fixed Huffman literal/length code for symbol 0..287 */
+  function litCode(sym) {
+    if (sym < 144) return [revBits(0x30 + sym, 8), 8];
+    if (sym < 256) return [revBits(0x190 + sym - 144, 9), 9];
+    if (sym < 280) return [revBits(sym - 256, 7), 7];
+    return [revBits(0xC0 + sym - 280, 8), 8];
+  }
+
+  function deflateFixed(bytes) {
+    var out = [], bitbuf = 0, bitcnt = 0;
+    function put(v, n) {
+      bitbuf |= (v << bitcnt); bitcnt += n;
+      while (bitcnt >= 8) { out.push(bitbuf & 255); bitbuf >>>= 8; bitcnt -= 8; }
+    }
+    function putHuff(code, len) { put(revBits(code, len), len); }
+    function putLit(sym) { var c = litCode(sym); put(c[0], c[1]); }
+    function putLen(len) {
+      var k = 28; while (k > 0 && len < LEN_BASE[k]) k--;
+      putLit(257 + k);
+      if (LEN_EXT[k]) put(len - LEN_BASE[k], LEN_EXT[k]);
+    }
+    function putDist(d) {
+      var k = 29; while (k > 0 && d < DIST_BASE[k]) k--;
+      putHuff(k, 5);
+      if (DIST_EXT[k]) put(d - DIST_BASE[k], DIST_EXT[k]);
+    }
+    put(1, 1); put(1, 2); /* BFINAL=1, BTYPE=01 (fixed Huffman) */
+    var n = bytes.length, i;
+    var head = {}, prev = new Array(n);
+    var HASH_MASK = 0x7FFF, MAX_CHAIN = 24;
+    function h3(p) { return (((bytes[p] << 10) ^ (bytes[p + 1] << 5) ^ bytes[p + 2]) & HASH_MASK); }
+    i = 0;
+    while (i < n) {
+      var bestLen = 0, bestDist = 0;
+      if (i + 2 < n) {
+        var hh = h3(i);
+        var cand = head[hh];
+        var chain = 0;
+        while (cand !== undefined && chain < MAX_CHAIN) {
+          var dist = i - cand;
+          if (dist > 32768) break;
+          if (bytes[cand + bestLen] === bytes[i + bestLen] && bytes[cand] === bytes[i]) {
+            var l = 0;
+            while (l < 258 && i + l < n && bytes[cand + l] === bytes[i + l]) l++;
+            if (l > bestLen) { bestLen = l; bestDist = dist; if (l >= 258) break; }
+          }
+          cand = prev[cand]; chain++;
+        }
+        head[hh] = i; prev[i] = cand;
+        /* insert skipped positions' hashes too (cheap: only current) */
+      }
+      if (bestLen >= 3) {
+        putLen(bestLen); putDist(bestDist);
+        for (var s = 1; s < bestLen; s++) {
+          if (i + s + 2 < n) { var h2 = h3(i + s); prev[i + s] = head[h2]; head[h2] = i + s; }
+        }
+        i += bestLen;
+      } else {
+        putLit(bytes[i]); i++;
+      }
+    }
+    putLit(256);
+    if (bitcnt > 0) out.push(bitbuf & 255);
+    return out;
+  }
+
+  /* ---------- raw INFLATE (RFC 1951, puff-style canonical decode) ---------- */
+  function inflateRaw(src) {
+    var pos = 0, bitbuf = 0, bitcnt = 0, out = [];
+    function bits(n) {
+      while (bitcnt < n) {
+        if (pos >= src.length) throw new Error('eof');
+        bitbuf |= (src[pos++] << bitcnt); bitcnt += 8;
+      }
+      var v = bitbuf & ((1 << n) - 1);
+      bitbuf >>>= n; bitcnt -= n;
+      return v;
+    }
+    function build(lengths) {
+      var count = [], i;
+      for (i = 0; i <= 15; i++) count.push(0);
+      for (i = 0; i < lengths.length; i++) count[lengths[i]]++;
+      count[0] = 0;
+      var offs = [], total = 0;
+      for (i = 1; i <= 15; i++) { offs[i] = total; total += count[i]; }
+      var sym = new Array(total);
+      for (i = 0; i < lengths.length; i++) if (lengths[i]) sym[offs[lengths[i]]++] = i;
+      return { count: count, sym: sym };
+    }
+    function decode(h) {
+      var code = 0, first = 0, idx = 0;
+      for (var len = 1; len <= 15; len++) {
+        code |= bits(1);
+        var cnt = h.count[len];
+        if (code - first < cnt) return h.sym[idx + (code - first)];
+        idx += cnt; first = (first + cnt) << 1; code <<= 1;
+      }
+      throw new Error('bad huffman');
+    }
+    var fixedLit = null, fixedDist = null;
+    for (;;) {
+      var bfinal = bits(1), btype = bits(2);
+      if (btype === 0) {
+        bitbuf = 0; bitcnt = 0;
+        if (pos + 4 > src.length) throw new Error('eof');
+        var len = src[pos] | (src[pos + 1] << 8), nlen = src[pos + 2] | (src[pos + 3] << 8);
+        pos += 4;
+        if ((len ^ 0xFFFF) !== nlen) throw new Error('bad stored');
+        for (var si = 0; si < len; si++) out.push(src[pos++]);
+      } else if (btype === 1 || btype === 2) {
+        var lit, dist;
+        if (btype === 1) {
+          if (!fixedLit) {
+            var ll = [], dd = [], q;
+            for (q = 0; q < 288; q++) ll.push(q < 144 ? 8 : q < 256 ? 9 : q < 280 ? 7 : 8);
+            for (q = 0; q < 30; q++) dd.push(5);
+            fixedLit = build(ll); fixedDist = build(dd);
+          }
+          lit = fixedLit; dist = fixedDist;
+        } else {
+          var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+          var order = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+          var cl = [], c;
+          for (c = 0; c < 19; c++) cl.push(0);
+          for (c = 0; c < hclen; c++) cl[order[c]] = bits(3);
+          var clh = build(cl);
+          var lens = [];
+          while (lens.length < hlit + hdist) {
+            var s = decode(clh);
+            if (s < 16) lens.push(s);
+            else if (s === 16) { var rp = bits(2) + 3, pv = lens[lens.length - 1]; while (rp--) lens.push(pv); }
+            else if (s === 17) { var rp2 = bits(3) + 3; while (rp2--) lens.push(0); }
+            else { var rp3 = bits(7) + 11; while (rp3--) lens.push(0); }
+            if (lens.length > hlit + hdist) throw new Error('bad dyn');
+          }
+          lit = build(lens.slice(0, hlit)); dist = build(lens.slice(hlit));
+        }
+        for (;;) {
+          var sym = decode(lit);
+          if (sym < 256) out.push(sym);
+          else if (sym === 256) break;
+          else {
+            var lc = sym - 257;
+            if (lc > 28) throw new Error('bad len');
+            var length = LEN_BASE[lc] + (LEN_EXT[lc] ? bits(LEN_EXT[lc]) : 0);
+            var ds = decode(dist);
+            if (ds > 29) throw new Error('bad dist');
+            var distance = DIST_BASE[ds] + (DIST_EXT[ds] ? bits(DIST_EXT[ds]) : 0);
+            if (distance > out.length) throw new Error('bad backref');
+            for (var bi = 0; bi < length; bi++) out.push(out[out.length - distance]);
+          }
+        }
+      } else throw new Error('bad btype');
+      if (bfinal) break;
+    }
+    return out;
+  }
+
+  return { b64uEncode: b64uEncode, b64uDecode: b64uDecode, fnv1a: fnv1a, deflateFixed: deflateFixed, inflateRaw: inflateRaw };
+})();
+
+/* ============================================================
+   QR QUICK SYNC — 100% offline device-to-device transfer.
+   The backup snapshot is compressed (deflate-raw), packed into
+   the URL fragment  #sync=<base64url>  and drawn as a QR code
+   by the inline encoder above. Nothing is fetched or uploaded:
+   a URL fragment never leaves the device.
+   ============================================================ */
+var SYNC_BASE = 'https://8141118.github.io/study-hero-us/#sync=';
+var SYNC_HASH_PREFIX = '#sync=';
+var SYNC_URL_MAX = 2953;   /* the most one QR code holds (version 40, EC L, byte mode) */
+/* "core" = profiles + progress + rewards that matter on a second device, plus a snapshot of TODAY
+   (today's quest record and today's asks). Earlier days' history stays on the sending device. */
+var SYNC_CORE_KEY_RE = /^(settings|kids|active_kid|rewardcfg|k[123]:(coins|xp|streak|badges|cards|charm|shop|star_spent|mixrounds|wchal:\d{4}-\d{2}|map:\d{4}-\d{2}|redeem:[A-Za-z0-9_-]+))$/;
+var SYNC_TODAY_KEY_RE = /^k[123]:(daily:\d{4}-\d{2}-\d{2}|chance:[A-Za-z0-9_-]+)$/;
+var SyncState = { choice: null, mode: 'full', text: '', forKid: false };
+
+function syncCoreData() {
+  var data = {};
+  var ds = today();
+  var keys = StorageService.keysAll().sort();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i], v;
+    if (SYNC_CORE_KEY_RE.test(k)) {
+      v = StorageService.rawGet(k);
+      if (v !== null) data[k] = v;
+      continue;
+    }
+    if (!SYNC_TODAY_KEY_RE.test(k)) continue;
+    var dm = /^k[123]:daily:(\d{4}-\d{2}-\d{2})$/.exec(k);
+    if (dm) {
+      if (dm[1] !== ds) continue;            /* today's quest record only */
+      v = StorageService.rawGet(k);
+      if (v !== null) data[k] = v;
+    } else {
+      v = StorageService.rawGet(k);
+      if (v && v.day === ds) data[k] = v;    /* today's asks only */
+    }
+  }
+  if (!data.kids) data.kids = getKids();
+  if (!data.settings) data.settings = getSettings();
+  if (!data.active_kid) data.active_kid = StorageService.activeKid;
+  if (!data.rewardcfg) data.rewardcfg = L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+  return data;
+}
+
+function syncBackupObject(mode) {
+  if (mode === 'full') {
+    var o = buildBackupObject(false);   /* same snapshot as the backup code: work photos are left out */
+    return { app: BACKUP_APP, v: BACKUP_VERSION, ts: Date.now(), data: o.data };
+  }
+  return { app: BACKUP_APP, v: BACKUP_VERSION, ts: Date.now(), data: syncCoreData() };
+}
+
+/* compress with the browser's own deflate-raw when it exists, else the built-in fixed-Huffman deflate */
+function syncCompress(bytesArr) {
+  if (typeof CompressionStream === 'function') {
+    try {
+      var cs = new CompressionStream('deflate-raw');
+      var w = cs.writable.getWriter();
+      w.write(new Uint8Array(bytesArr));
+      w.close();
+      return new Response(cs.readable).arrayBuffer().then(function (buf) {
+        var u = new Uint8Array(buf), a = [];
+        for (var i = 0; i < u.length; i++) a.push(u[i]);
+        if (!a.length) return SyncCodec.deflateFixed(bytesArr);
+        return a;
+      }, function () { return SyncCodec.deflateFixed(bytesArr); });
+    } catch (e) { /* fall through to the built-in encoder */ }
+  }
+  return Promise.resolve(SyncCodec.deflateFixed(bytesArr));
+}
+
+/* build one payload: JSON → deflate → [ver|mode|codec][body][fnv1a] → base64url → URL */
+function syncPack(mode) {
+  var obj = syncBackupObject(mode);
+  var bytes = utf8ToBytes(JSON.stringify(obj));
+  return syncCompress(bytes).then(function (body) {
+    if (!body || !body.length) body = SyncCodec.deflateFixed(bytes);
+    var frame = [16 | ((mode === 'full' ? 1 : 0) << 1)].concat(body);
+    var chk = SyncCodec.fnv1a(frame, 0, frame.length);
+    frame.push((chk >>> 24) & 255, (chk >>> 16) & 255, (chk >>> 8) & 255, chk & 255);
+    var url = SYNC_BASE + SyncCodec.b64uEncode(frame);
+    var pl = QRCode.plan(url.length);
+    return {
+      mode: mode, url: url, chars: url.length, bytes: frame.length,
+      fits: !!pl, qrVersion: pl ? pl.version : 0, qrLevel: pl ? pl.level : '',
+      kids: obj.data.kids.length, records: Object.keys(obj.data).length
+    };
+  });
+}
+
+function syncPrepare() {
+  return Promise.all([syncPack('full'), syncPack('core')]).then(function (arr) {
+    return { full: arr[0], core: arr[1], hasFull: !!arr[0].fits, hasCore: !!arr[1].fits };
+  });
+}
+
+/* read a scanned URL (or the location hash) back into clean backup data */
+function syncParseUrl(text) {
+  var s = String(text == null ? '' : text);
+  var i = s.indexOf(SYNC_HASH_PREFIX);
+  if (i < 0) return { ok: false, err: 'format' };
+  var p = s.slice(i + SYNC_HASH_PREFIX.length);
+  var cut = p.search(/[&#\s]/);
+  if (cut >= 0) p = p.slice(0, cut);
+  var frame;
+  try { frame = SyncCodec.b64uDecode(p); } catch (e) { return { ok: false, err: 'format' }; }
+  if (frame.length < 8 || (frame[0] >>> 4) !== 1 || (frame[0] & 1) !== 0) return { ok: false, err: 'format' };
+  var mode = ((frame[0] >> 1) & 1) ? 'full' : 'core';
+  var n = frame.length;
+  var chk = ((frame[n - 4] << 24) | (frame[n - 3] << 16) | (frame[n - 2] << 8) | frame[n - 1]) >>> 0;
+  if (SyncCodec.fnv1a(frame, 0, n - 4) !== chk) return { ok: false, err: 'checksum' };
+  var obj;
+  try {
+    var raw = SyncCodec.inflateRaw(frame.slice(1, n - 4));
+    obj = JSON.parse(bytesToUtf8(raw));
+  } catch (e) { return { ok: false, err: 'data' }; }
+  if (!obj || obj.app !== BACKUP_APP || obj.v !== BACKUP_VERSION) return { ok: false, err: 'data' };
+  var clean = sanitizeBackupData(obj.data);
+  if (!clean) return { ok: false, err: 'data' };
+  if (mode === 'core') {
+    var only = {};
+    Object.keys(clean).forEach(function (k) { if (SYNC_CORE_KEY_RE.test(k) || SYNC_TODAY_KEY_RE.test(k)) only[k] = clean[k]; });
+    if (!only.kids || !only.settings || !only.rewardcfg || !only.active_kid) return { ok: false, err: 'data' };
+    clean = only;
+  }
+  return {
+    ok: true, mode: mode,
+    ts: (typeof obj.ts === 'number' && isFinite(obj.ts)) ? obj.ts : Date.now(),
+    data: clean, kids: clean.kids.length, records: Object.keys(clean).length
+  };
+}
+
+/* core sync: swap profiles + progress + rewards (and today's snapshot), leave earlier days here */
+function applyCoreData(clean) {
+  var days = {};
+  Object.keys(clean).forEach(function (k) {
+    var m = /^k[123]:daily:(\d{4}-\d{2}-\d{2})$/.exec(k);
+    if (m) days[m[1]] = 1;
+    if (/^k[123]:chance:/.test(k) && clean[k] && clean[k].day) days[clean[k].day] = 1;
+  });
+  var all = StorageService.keysAll().slice();
+  for (var i = 0; i < all.length; i++) {
+    var k = all[i];
+    if (SYNC_CORE_KEY_RE.test(k)) { StorageService.rawRemove(k); continue; }
+    if (!SYNC_TODAY_KEY_RE.test(k)) continue;
+    var dm = /^k[123]:daily:(\d{4}-\d{2}-\d{2})$/.exec(k);
+    if (dm) { if (days[dm[1]]) StorageService.rawRemove(k); continue; }
+    var rec = StorageService.rawGet(k);
+    if (rec && rec.day && days[rec.day]) StorageService.rawRemove(k);
+  }
+  var ks = Object.keys(clean);
+  for (var j = 0; j < ks.length; j++) if (SYNC_CORE_KEY_RE.test(ks[j]) || SYNC_TODAY_KEY_RE.test(ks[j])) StorageService.rawSet(ks[j], clean[ks[j]]);
+  StorageService.init();
+  App.settings = getSettings();
+  App.lang = resolveLang();
+  var ak = activeKid();
+  App.band = ak.band === 'g35' ? 'g35' : 'g12';
+  App.quest = null; App.flash = null; App.battle = null; App.couponId = null;
+  App.stack = []; App._hudCoinsPrev = null; App.parentUnlocked = false;
+  try { document.documentElement.lang = L().htmlLang; } catch (e) { /* ignore */ }
+  if (typeof applyChrome === 'function') applyChrome();
+}
+
+function syncClearHash() {
+  try {
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      return;
+    }
+  } catch (e) { /* file: and old webviews */ }
+  try { window.location.hash = ''; } catch (e2) { /* ignore */ }
+}
+
+/* ---------- drawing ---------- */
+var QR_QUIET = 5;   /* modules of white quiet zone on every side (spec needs 4 — one extra for camera focus) */
+/* Draws the code as big as `availW` allows. Module edges are rounded to whole device pixels, so the code stays
+   razor-sharp at any size (some modules land on 3 px, some on 4 px — never blurred). */
+function syncDrawQr(cv, text, availW, availH) {
+  var m = QRCode.encode(text);
+  var total = m.size + QR_QUIET * 2;
+  var dpr = window.devicePixelRatio || 1;
+  var cssMax = Math.max(80, Math.floor(Math.min(availW, availH || availW)));
+  var px = Math.round(cssMax * dpr);
+  cv.width = px; cv.height = px;
+  cv.style.width = cssMax + 'px';
+  cv.style.height = cssMax + 'px';
+  var s = px / total;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, px, px);
+  ctx.fillStyle = '#0E1726';
+  for (var y = 0; y < m.size; y++) {
+    var y0 = Math.round((y + QR_QUIET) * s), y1 = Math.round((y + QR_QUIET + 1) * s);
+    for (var x = 0; x < m.size; x++) {
+      if (!m.modules[y][x]) continue;
+      var x0 = Math.round((x + QR_QUIET) * s), x1 = Math.round((x + QR_QUIET + 1) * s);
+      ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+  }
+  return m;
+}
+
+function qrSyncCardHTML() {
+  var t = T();
+  return '<div class="p-card" id="qrCard"><h3>' + esc(t.qrTitle) + '</h3>' +
+    '<p class="p-muted" style="margin-bottom:10px">' + esc(t.qrDesc) + '</p>' +
+    '<div class="p-bk-actions">' +
+      '<button class="p-btn p-btn--primary" type="button" id="btnQrSync">' + ic('i-qr') + '<span>' + esc(t.qrShow) + '</span></button>' +
+    '</div></div>';
+}
+
+function qrSyncModalHTML(st, mode) {
+  var t = T();
+  var isFull = mode === 'full';
+  var cur = st[mode];
+  var html = '<div class="qr-head">' +
+    '<span class="qr-head-ic" aria-hidden="true">' + ic('i-qr') + '</span>' +
+    '<h2>' + esc(t.qrModalTitle) + '</h2>' +
+    '<p class="qr-lead">' + esc(SyncState.forKid ? t.qrLeadKid : t.qrLead) + '</p>' +
+    '</div>';
+  html += '<div class="qr-seg" role="tablist" aria-label="' + esc(t.qrModeAria) + '">' +
+    '<button class="qr-seg-btn' + (isFull ? ' on' : '') + '" type="button" role="tab" data-qrseg="full" aria-selected="' + (isFull ? 'true' : 'false') + '"' + (st.hasFull ? '' : ' disabled') + '>' + esc(t.qrModeFull) + '</button>' +
+    '<button class="qr-seg-btn' + (!isFull ? ' on' : '') + '" type="button" role="tab" data-qrseg="core" aria-selected="' + (!isFull ? 'true' : 'false') + '"' + (st.hasCore ? '' : ' disabled') + '>' + esc(t.qrModeCore) + '</button>' +
+    '</div>';
+  if (!st.hasFull) html += '<p class="qr-warn" id="qrTooBig">' + esc(fmt(t.qrTooBig, { n: fmtNum(st.full.chars), max: fmtNum(SYNC_URL_MAX) })) + '</p>';
+  html += '<div class="qr-box" id="qrBox"><canvas id="qrCanvas" role="img" aria-label="' + esc(t.qrAria) + '"></canvas></div>';
+  html += '<p class="qr-meta" id="qrMeta">' + esc(fmt(t.qrMeta, { v: cur.qrVersion, n: fmtNum(cur.chars) })) + '</p>';
+  html += '<p class="qr-note" id="qrNote">' + esc(isFull ? t.qrFullIncludes : t.qrCoreIncludes) + '</p>';
+  html += '<p class="qr-note qr-priv" id="qrPriv">' + esc(t.qrScanHint) + '</p>';
+  if (!st.hasFull && !SyncState.forKid) html += '<button class="p-btn" type="button" id="qrBackup" style="width:100%">' + ic('i-copy') + '<span>' + esc(t.qrCopyBackup) + '</span></button>';
+  html += '<textarea class="qr-code-text" id="qrCodeText" readonly rows="2" aria-label="' + esc(t.qrCodeLabel) + '" hidden></textarea>';
+  html += '<p class="qr-status" id="qrStatus" role="status" hidden></p>';
+  html += '<div class="qr-actions">' +
+    '<button class="p-btn p-btn--primary qr-act" type="button" id="qrCopy">' + esc(t.qrCopySync) + '</button>' +
+    '<button class="p-btn qr-act" type="button" id="qrClose">' + esc(t.close) + '</button>' +
+    '</div>';
+  return html;
+}
+
+function qrCopySyncCode() {
+  var t = T();
+  var ta = document.getElementById('qrCodeText'), st = document.getElementById('qrStatus');
+  if (!ta) return;
+  ta.value = SyncState.text;
+  ta.hidden = false;
+  var ok = false;
+  try {
+    ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  if (st) { st.hidden = false; st.textContent = ok ? t.qrCopied : t.qrCopyManual; st.style.color = ok ? '#2F855A' : '#556173'; }
+  if (ok) toast(t.qrCopied);
+  sfx(ok ? 'correct' : 'tap');
+}
+
+function renderQrSyncModal(st, mode) {
+  var t = T();
+  if (mode === 'full' && !st.hasFull) mode = 'core';
+  if (mode === 'core' && !st.hasCore) mode = 'full';
+  if (mode !== 'full' && mode !== 'core') {
+    openPModal('<h2>' + esc(t.qrModalTitle) + '</h2><p>' + esc(t.qrNoFit) + '</p>' +
+      '<div class="pmodal-actions"><button class="p-btn" type="button" id="qrClose">' + esc(t.close) + '</button>' +
+      (SyncState.forKid ? '' : '<button class="p-btn p-btn--primary" type="button" id="qrBackup">' + ic('i-copy') + '<span>' + esc(t.qrCopyBackup) + '</span></button>') + '</div>');
+    document.getElementById('pModalPanel').classList.add('qr-panel');
+  } else {
+    var cur = st[mode];
+    SyncState.mode = mode; SyncState.text = cur.url;
+    openPModal(qrSyncModalHTML(st, mode));
+    var panel = document.getElementById('pModalPanel');
+    panel.classList.add('qr-panel');
+    var box = document.getElementById('qrBox');
+    var avail = Math.max(120, Math.floor((box.clientWidth || 300) - 16));
+    var cv = document.getElementById('qrCanvas');
+    var side = avail;
+    syncDrawQr(cv, cur.url, side, side);
+    /* short screens: shrink the code just enough that the big buttons stay visible without scrolling (never below 190px) */
+    for (var fit = 0; fit < 6; fit++) {
+      var over = panel.scrollHeight - panel.clientHeight;
+      if (over <= 1) break;
+      var next = Math.max(190, side - Math.ceil(over) - 2);
+      if (next >= side) break;
+      side = next;
+      syncDrawQr(cv, cur.url, side, side);
+    }
+    var segs = document.querySelectorAll('#pModalPanel .qr-seg-btn');
+    for (var i = 0; i < segs.length; i++) segs[i].addEventListener('click', function () {
+      if (this.disabled) return;
+      sfx('tap');
+      renderQrSyncModal(st, this.getAttribute('data-qrseg'));
+    });
+    document.getElementById('qrCanvas').addEventListener('click', function () { sfx('tap'); openQrBig(); });
+    document.getElementById('qrCopy').addEventListener('click', function () { qrCopySyncCode(); });
+  }
+  document.getElementById('qrClose').addEventListener('click', function () { sfx('tap'); closePModal(); });
+  var bk = document.getElementById('qrBackup');
+  if (bk) bk.addEventListener('click', function () { sfx('tap'); closePModal(); openExportModal(); });
+}
+
+/* parent card → Show QR · kid screen (Ask a Grown-Up) → Show Parent QR (no PIN, no backup code button) */
+function openQrSync(forKid) {
+  var t = T();
+  SyncState.forKid = !!forKid;
+  openPModal('<h2>' + esc(t.qrModalTitle) + '</h2><p>' + esc(t.qrWait) + '</p>');
+  syncPrepare().then(function (st) {
+    if (document.getElementById('pModal').hidden) return;
+    SyncState.choice = st;
+    renderQrSyncModal(st, st.hasFull ? 'full' : 'core');
+  }, function () {
+    if (document.getElementById('pModal').hidden) return;
+    openPModal('<h2>' + esc(t.qrModalTitle) + '</h2><p>' + esc(t.qrErr) + '</p>' +
+      '<div class="pmodal-actions"><button class="p-btn" type="button" id="qrClose">' + esc(t.close) + '</button></div>');
+    document.getElementById('qrClose').addEventListener('click', function () { sfx('tap'); closePModal(); });
+  });
+}
+
+function openQrBig() {
+  if (!SyncState.text) return;
+  var t = T();
+  var el = document.getElementById('qrBig');
+  var cv = document.getElementById('qrBigCanvas');
+  el.setAttribute('aria-label', t.qrEnlarge);
+  cv.setAttribute('aria-label', t.qrAria);
+  document.getElementById('qrBigHint').textContent = t.qrBigHint;
+  el.hidden = false;
+  var w = Math.max(200, window.innerWidth - 8);
+  var h = Math.max(200, window.innerHeight - 56);
+  syncDrawQr(cv, SyncState.text, w, h);
+}
+
+function closeQrBig() {
+  var el = document.getElementById('qrBig');
+  if (el) el.hidden = true;
+}
+
+/* friendly check card shown before anything is replaced:
+   big-number tiles for ① kid profiles ② day streak + today's quest ③ waiting requests ④ coupons ready */
+function syncSummary(r) {
+  var t = T();
+  var d = r.data || {};
+  var kids = d.kids || [];
+  var names = kids.map(function (k) { return k.name; }).join(', ');
+  var ak = d.active_kid || (kids[0] && kids[0].id) || 'k1';
+  var pre = ak + ':';
+  var ds = today();
+  var daily = d[pre + 'daily:' + ds] || null;
+  if (!daily) {
+    /* the sending device may already be on another day (midnight) — take its newest daily record instead */
+    var bestKey = '';
+    Object.keys(d).forEach(function (k) { if (k.indexOf(pre + 'daily:') === 0 && k > bestKey) bestKey = k; });
+    if (bestKey) daily = d[bestKey];
+  }
+  var streakRec = d[pre + 'streak'] || null;
+  var streak = 0;
+  if (streakRec && streakRec.lastDay) {
+    var yest = dateStr(addDays(new Date(), -1));
+    if (streakRec.lastDay === ds || streakRec.lastDay === yest) streak = streakRec.count || 0;
+  }
+  var questDone = !!(daily && daily.questDone);
+  var questText = !daily ? t.qrStatQuestNone : (questDone ? t.qrStatQuestDone : t.qrStatQuestTodo);
+  var asks = 0, coupons = 0;
+  Object.keys(d).forEach(function (k) {
+    if (k.indexOf(pre + 'chance:') === 0) { var c = d[k]; if (c && c.status === 'pending') asks++; }
+    if (k.indexOf(pre + 'redeem:') === 0) { var rr = d[k]; if (rr && !rr.used) coupons++; }
+  });
+  return { kids: kids.length, names: names || '-', streak: streak, questDone: questDone, questText: questText, asks: asks, coupons: coupons };
+}
+
+function openSyncFoundModal(r) {
+  var t = T();
+  var s = syncSummary(r);
+  var note = r.mode === 'full' ? t.qrFoundNoteFull : t.qrFoundNoteCore;
+  openPModal('<h2 class="qr-found-h2">' + esc(t.qrFoundTitle) + '</h2>' +
+    '<p class="qr-found-lead">' + esc(fmt(t.qrFoundLead, { date: fmtDateTime(r.ts) })) + '</p>' +
+    '<div class="qr-stats" id="qrSummary">' +
+      '<div class="qr-stat qs-sky"><b>' + s.kids + '</b><span>' + esc(t.qrStatKids) + '</span><small>' + esc(s.names) + '</small></div>' +
+      '<div class="qr-stat qs-mint"><b>' + s.streak + '</b><span>' + esc(t.qrStatStreak) + '</span><small class="' + (s.questDone ? 'qs-ok' : 'qs-todo') + '">' + esc(s.questText) + '</small></div>' +
+      '<div class="qr-stat qs-amber"><b>' + s.asks + '</b><span>' + esc(t.qrStatReq) + '</span></div>' +
+      '<div class="qr-stat qs-violet"><b>' + s.coupons + '</b><span>' + esc(t.qrStatCoupons) + '</span></div>' +
+    '</div>' +
+    '<p class="qr-sum-note">' + esc(note) + '</p>' +
+    '<div class="qr-actions qr-found-actions">' +
+      '<button class="p-btn qr-act" type="button" id="qrSkip">' + esc(t.qrCancel) + '</button>' +
+      '<button class="p-btn p-btn--primary qr-act" type="button" id="qrImport">' + esc(t.qrImport) + '</button>' +
+    '</div>');
+  document.getElementById('qrSkip').addEventListener('click', function () { sfx('tap'); closePModal(); syncClearHash(); });
+  document.getElementById('qrImport').addEventListener('click', function () {
+    sfx('correct');
+    if (r.mode === 'full') applyBackupData(r.data); else applyCoreData(r.data);
+    closePModal();
+    syncClearHash();
+    App.parentUnlocked = false;
+    goHome();
+    toast(T().qrDone);
+  });
+}
+
+/* boot hook: a scanned QR lands here as  …/study-hero-us/#sync=<payload>  */
+function checkSyncHashOnBoot() {
+  var h = '';
+  try { h = String((window.location && window.location.hash) || ''); } catch (e) { h = ''; }
+  if (h.indexOf(SYNC_HASH_PREFIX) !== 0) return;
+  var r = syncParseUrl(h);
+  if (!r.ok) {
+    syncClearHash();
+    toast(T().qrErr);
+    return;
+  }
+  openSyncFoundModal(r);
 }
 
 /* ============================================================
@@ -6978,8 +7939,11 @@ function renderChance() {
       '<h2 class="sect-title">' + esc(t.chancePick) + '</h2><div class="pick-row" role="group">' + picks + '</div>' +
       '<h2 class="sect-title">' + esc(t.chanceChips) + '</h2><div class="chance-chips">' + chips + '</div>' +
       '<p class="hint">' + esc(t.chanceRule) + '</p>' +
+      '<button class="kbtn kbtn--sm kid-qr-btn" id="btnKidQr" type="button">' + ic('i-qr') + '<span>' + esc(t.kidQrBtn) + '</span></button>' +
+      '<p class="hint kid-qr-hint">' + esc(t.kidQrHint) + '</p>' +
       '<h2 class="sect-title">' + esc(t.chanceToday) + '</h2><div class="req-list">' + reqs + '</div>' +
     '</div>';
+  document.getElementById('btnKidQr').addEventListener('click', function () { sfx('tap'); openQrSync(true); });
   var pb = document.querySelectorAll('#chanceBody [data-parent]');
   for (var i = 0; i < pb.length; i++) pb[i].addEventListener('click', function () { sfx('tap'); App.chanceParent = this.getAttribute('data-parent'); renderChance(); });
   var cb = document.querySelectorAll('#chanceBody [data-chip]');
@@ -7508,7 +8472,7 @@ function bindParentEditor() {
 
 function parentSettingsHTML() {
   var t = T();
-  return profilesCardHTML() + backupCardHTML() +
+  return profilesCardHTML() + backupCardHTML() + qrSyncCardHTML() +
     '<div class="p-card"><h3>' + esc(t.setLang) + '</h3>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         '<button class="p-btn ' + (App.lang === 'en' ? 'p-btn--primary' : '') + '" type="button" data-lang="en" aria-pressed="' + (App.lang === 'en' ? 'true' : 'false') + '">English</button>' +
@@ -7600,6 +8564,8 @@ function bindParentSettings() {
   if (ex) ex.addEventListener('click', function () { sfx('tap'); openExportModal(); });
   var im = document.getElementById('btnImport');
   if (im) im.addEventListener('click', function () { sfx('tap'); openImportModal(); });
+  var qs = document.getElementById('btnQrSync');
+  if (qs) qs.addEventListener('click', function () { sfx('tap'); openQrSync(); });
 }
 
 function bindKidSettings() {
@@ -8096,6 +9062,7 @@ function bindStatic() {
 
   document.getElementById('kSheet').addEventListener('click', function (e) { if (e.target === this) closeKSheet(); });
   document.getElementById('pModal').addEventListener('click', function (e) { if (e.target === this) { App.modalGate = null; closePModal(); } });
+  var qrb = document.getElementById('qrBig'); if (qrb) qrb.addEventListener('click', closeQrBig);
 
   document.getElementById('pExit').addEventListener('click', function () { sfx('tap'); exitParentToKid(); });
   var ptabs = document.querySelectorAll('.p-tab');
@@ -8148,6 +9115,8 @@ function boot() {
   document.getElementById('scr-home').hidden = false;
   updateTabbar();
   renderHome();
+  /* a QR scanned with the camera lands here as  …#sync=<payload>  → ask before replacing anything */
+  checkSyncHashOnBoot();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
