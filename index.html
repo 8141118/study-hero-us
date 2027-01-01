@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .band-chip[aria-pressed="true"]{background:var(--k-amber)}
 .band-chip:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
 
-.pet-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:184px;padding-top:12px}
+.pet-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:178px;padding-top:8px}
 .pet-ground{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:220px;height:42px;border-radius:50%;background:var(--k-bg2)}
 .pet-btn{position:relative;width:170px;height:170px;min-width:48px;border:0;background:transparent;padding:0;display:block;cursor:pointer}
 .pet-wrap{width:100%;height:100%;display:block}
@@ -508,9 +508,9 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .reply.bonus{background:#FFF3D6}
 
 /* ============================================================ 3-STEP QUEST LOOP (home) */
-#scr-home{gap:12px}
+#scr-home{gap:10px}
 #replyBanner:empty,#bonusBanner:empty{display:none}
-.step-stack{display:flex;flex-direction:column;gap:10px}
+.step-stack{display:flex;flex-direction:column;gap:8px}
 .step-card{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh);font-family:var(--k-font);font-weight:700;color:var(--k-ink);text-align:left}
 .step-card:active{transform:translateY(2px);box-shadow:var(--k-sh-press)}
 .step-ic{width:44px;height:44px;min-width:44px;border-radius:14px;border:2px solid var(--k-ink);display:flex;align-items:center;justify-content:center;background:var(--k-bg2);flex:none}
@@ -651,7 +651,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .step-card.topic.is-open .step-ic{background:#FFD166}
 
 /* ============================================================ WEEKLY 7-DAY CHALLENGE (home compact card) */
-.wchal-card{display:flex;flex-direction:column;gap:8px;padding:10px 12px 11px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh)}
+.wchal-card{display:flex;flex-direction:column;gap:5px;padding:6px 12px 7px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh)}
 .wchal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .wchal-theme{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:3px 10px;border:2px solid var(--k-ink);border-radius:999px;background:#DCEBFF;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wchal-theme .ic{width:16px;height:16px;flex:none}
@@ -660,7 +660,7 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .wchal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .wchal-day{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
 .wchal-lb{font-size:12px;font-weight:700;line-height:1;opacity:.7}
-.wchal-cell{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border:2px solid var(--k-ink);border-radius:11px;background:var(--k-bg);color:#B7C0CF}
+.wchal-cell{width:100%;height:32px;display:flex;align-items:center;justify-content:center;border:2px solid var(--k-ink);border-radius:11px;background:var(--k-bg);color:#B7C0CF}
 .wchal-cell .ic{width:18px;height:18px;stroke-width:2.4}
 .wchal-cell.is-stamp{background:var(--k-mint);color:var(--k-ink)}
 .wchal-cell.is-stamp .ic{fill:var(--k-amber)}
@@ -766,6 +766,97 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .sb-prog-top b{font-variant-numeric:tabular-nums}
 .sb-prog-bar{height:10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-bg2);overflow:hidden}
 .sb-prog-bar i{display:block;height:100%;background:var(--k-amber);border-radius:999px}
+
+/* ============================================================ SEASON 2 · PHASE 2 — Stage background · Star Shop · 28-Day Map */
+/* home stage background sits right behind the pet (read-only decoration) */
+.stage-bg{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;border:2px solid var(--k-ink);border-radius:22px;overflow:hidden;background:#D9F1FF;box-shadow:0 4px 0 var(--k-ink);pointer-events:none}
+.stage-bg svg.stage-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.pet-stage>.pet-ground{z-index:1}
+.pet-stage>.pet-btn{z-index:1}
+.pet-stage>.pet-bubble{z-index:4}
+/* 28-Day Map chip inside the Weekly 7-Day Challenge card */
+.wchal-bot{display:flex;align-items:center;gap:8px;min-width:0}
+.wchal-bot .wchal-foot{flex:1 1 auto;min-width:0}
+.map-chip{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:48px;padding:0 10px;border:var(--k-line);border-radius:14px;background:#FFF3D6;box-shadow:0 3px 0 var(--k-ink);font-family:var(--k-font);font-weight:700;font-size:13px;line-height:1.15;color:var(--k-ink);white-space:nowrap}
+.map-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.map-chip .ic{width:17px;height:17px;flex:none}
+/* Star Shop (Rewards → Star Shop tab) */
+.rew-seg{margin-bottom:2px}
+#rewMain{display:flex;flex-direction:column;gap:12px}
+#shopMain{display:flex;flex-direction:column;gap:12px}
+.shop-top{display:flex;flex-direction:column;gap:8px;padding:12px;border:var(--k-line);border-radius:20px;background:var(--k-paper);box-shadow:var(--k-sh)}
+.shop-bal{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 14px 5px 10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-amber);font-size:20px;font-weight:700;line-height:1.2;box-shadow:0 3px 0 var(--k-ink);font-variant-numeric:tabular-nums}
+.shop-bal .ic{width:24px;height:24px;fill:#FFF3C4;stroke:var(--k-ink)}
+.shop-hint{margin:0;font-size:14px;font-weight:600;line-height:1.4;opacity:.8}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 10px 12px;border:var(--k-line);border-radius:18px;background:var(--k-paper);box-shadow:var(--k-sh);text-align:center}
+.shop-item.is-on{background:#FFFDF6;box-shadow:0 4px 0 var(--k-ink),inset 0 0 0 3px var(--k-amber)}
+.shop-prev{position:relative;width:100%;height:76px;border:2px solid var(--k-ink);border-radius:12px;overflow:hidden;background:#FFF9F0}
+.shop-prev>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.shop-prev.is-frame{display:flex;align-items:center;justify-content:center;background:#F7F4EC}
+.shop-name{font-size:15px;font-weight:700;line-height:1.2}
+.shop-state{font-size:13px;font-weight:700;line-height:1.1;color:#17694A}
+.shop-price{font-size:14px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.shop-price.is-need{font-size:12px;color:#8A5A00}
+.shop-btn{width:100%;min-height:48px;font-size:15px;padding:0 8px;border-radius:14px;box-shadow:0 3px 0 var(--k-ink)}
+.shop-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
+.shop-btn.is-equipped{background:#E4F7EE}
+.shop-confirm-prev{position:relative;width:100%;height:110px;border:2px solid var(--k-ink);border-radius:14px;overflow:hidden;background:#FFF9F0}
+.shop-confirm-prev>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.shop-confirm-prev.is-frame{display:flex;align-items:center;justify-content:center;background:#F7F4EC}
+.fp{width:46px;height:60px;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--k-ink);border-radius:11px;background:#FFFDF6}
+.fp .ic{width:20px;height:20px;fill:var(--k-amber);stroke:var(--k-ink)}
+.fp-gold{box-shadow:0 0 0 3px #FFB830,0 0 0 4.5px #1E2433,0 0 12px rgba(255,184,48,.9)}
+.fp-rainbow{animation:fpRainbow 3s linear infinite}
+@keyframes fpRainbow{0%{box-shadow:0 0 0 3px #FF6B6B,0 0 0 4.5px #1E2433,0 0 12px rgba(255,107,107,.75)}25%{box-shadow:0 0 0 3px #FFB830,0 0 0 4.5px #1E2433,0 0 12px rgba(255,184,48,.75)}50%{box-shadow:0 0 0 3px #34C78A,0 0 0 4.5px #1E2433,0 0 12px rgba(52,199,138,.75)}75%{box-shadow:0 0 0 3px #4A9DFF,0 0 0 4.5px #1E2433,0 0 12px rgba(74,157,255,.75)}100%{box-shadow:0 0 0 3px #8B7CF6,0 0 0 4.5px #1E2433,0 0 12px rgba(139,124,246,.75)}}
+/* card frame applied in the enlarged TCG viewer (subtle ring + glow) */
+.pc-big.pcf-gold .pc-frame{box-shadow:0 6px 0 #1E2433,0 0 0 4px #FFB830,0 0 0 7px #1E2433,0 0 26px rgba(255,184,48,.75),inset 0 0 0 3px #FFB830}
+.pc-big.pcf-rainbow .pc-frame{animation:pcfRainbow 3.2s linear infinite}
+@keyframes pcfRainbow{
+  0%{box-shadow:0 6px 0 #1E2433,0 0 0 4px #FF6B6B,0 0 0 7px #1E2433,0 0 26px rgba(255,107,107,.75),inset 0 0 0 3px #FF6B6B}
+  25%{box-shadow:0 6px 0 #1E2433,0 0 0 4px #FFB830,0 0 0 7px #1E2433,0 0 26px rgba(255,184,48,.75),inset 0 0 0 3px #FFB830}
+  50%{box-shadow:0 6px 0 #1E2433,0 0 0 4px #34C78A,0 0 0 7px #1E2433,0 0 26px rgba(52,199,138,.75),inset 0 0 0 3px #34C78A}
+  75%{box-shadow:0 6px 0 #1E2433,0 0 0 4px #4A9DFF,0 0 0 7px #1E2433,0 0 26px rgba(74,157,255,.75),inset 0 0 0 3px #4A9DFF}
+  100%{box-shadow:0 6px 0 #1E2433,0 0 0 4px #8B7CF6,0 0 0 7px #1E2433,0 0 26px rgba(139,124,246,.75),inset 0 0 0 3px #8B7CF6}
+}
+.pc-frame-line{margin:0;text-align:center;font-size:13px;font-weight:700;color:#3C4A63}
+/* Monthly 28-Day Adventure Board sheet */
+.mo-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mo-theme{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:2px solid var(--k-ink);border-radius:999px;background:#DCEBFF;font-size:14px;font-weight:700;line-height:1.2}
+.mo-count{display:inline-flex;align-items:center;padding:4px 11px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-mint);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mo-hint{font-size:13px !important;font-weight:600 !important;opacity:.78 !important}
+.mo-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:2px solid var(--k-ink);border-radius:999px;background:#FFE27A;font-size:14px;font-weight:700;box-shadow:0 2px 0 var(--k-ink)}
+.mo-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:5px}
+.mo-tile{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:2px solid var(--k-ink);border-radius:10px;background:var(--k-paper);color:var(--k-ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:0}
+.mo-tile .mo-d{line-height:1}
+.mo-tile.is-future{background:var(--k-bg2);border-color:#C9CFDA;color:#A9B1BE}
+.mo-tile.is-today{box-shadow:0 0 0 2px var(--k-paper),0 0 0 4px var(--k-amber)}
+.mo-tile.is-stamp{background:var(--k-mint);color:var(--k-ink)}
+.mo-tile.is-stamp::after{content:'✓';position:absolute;left:3px;bottom:1px;font-size:10px;line-height:1;color:#0F6B45}
+.mo-tile.is-mile{border-width:3px}
+.mo-mile-ico{position:absolute;right:2px;top:2px;display:flex;color:var(--k-ink)}
+.mo-mile-ico .ic{width:12px;height:12px;stroke-width:2.6;fill:var(--k-amber)}
+.mo-mix{position:absolute;right:3px;bottom:1px;font-size:9px;line-height:1;color:#C98A00}
+.mo-miles{display:flex;flex-direction:column;gap:8px}
+.mo-mile{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid var(--k-ink);border-radius:16px;background:var(--k-paper);box-shadow:0 3px 0 var(--k-ink);min-width:0}
+.mo-mile.is-ready{background:#FFF3D6}
+.mo-mile.is-claimed{background:#E4F7EE}
+.mo-mile-badge{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--k-ink);border-radius:12px;background:var(--k-amber)}
+.mo-mile-badge .ic{width:20px;height:20px}
+.mo-mile-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mo-mile-main b{font-size:14px;font-weight:700;line-height:1.2}
+.mo-mile-main span{font-size:12px;font-weight:600;line-height:1.25;opacity:.85;overflow-wrap:anywhere}
+.mo-claim{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:48px;min-width:48px;padding:0 10px;border-radius:14px;font-family:var(--k-font);font-size:14px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mo-claim kbd,.mo-claim .ic{width:14px;height:14px}
+button.mo-claim{box-shadow:0 3px 0 var(--k-ink)}
+.mo-claim.is-done{padding:0 10px;border:2px solid var(--k-ink);background:var(--k-mint);color:var(--k-ink)}
+.mo-claim.is-lock{padding:0 10px;border:2px dashed #8A93A6;background:var(--k-bg2);color:#556173}
+.mo-champ{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border:2px solid var(--k-ink);border-radius:14px;background:var(--k-amber);font-size:14px;font-weight:700;line-height:1.2}
+.mo-champ .ic{width:18px;height:18px}
+/* Fridge Trophy monthly extras */
+.tr-month-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:2px solid var(--k-ink);border-radius:999px;background:#FFE27A;font-size:12.5px;font-weight:700;line-height:1.2}
+.tr-ribbon{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:6px 10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-amber);font-size:13px;font-weight:700;line-height:1.2;box-shadow:0 3px 0 var(--k-ink)}
+.tr-ribbon .ic{width:17px;height:17px}
 </style>
 </head>
 <body class="kid-body">
@@ -844,7 +935,8 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
       <button class="band-chip" id="band12" data-band="g12" type="button" aria-pressed="false"><span class="bc-main"></span><span class="bc-sub"></span></button>
       <button class="band-chip" id="band35" data-band="g35" type="button" aria-pressed="false"><span class="bc-main"></span><span class="bc-sub"></span></button>
     </div>
-    <div class="pet-stage">
+    <div class="pet-stage" id="petStage" data-bg="meadow">
+      <div class="stage-bg sbg-meadow" id="stageBg" aria-hidden="true"></div>
       <div class="pet-ground" aria-hidden="true"></div>
       <div class="pet-bubble" id="petBubble" hidden></div>
       <button class="pet-btn" id="petBtn" type="button" aria-label="Pet"><span class="pet-wrap" id="petWrap"></span></button>
@@ -925,14 +1017,30 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
       <div class="sh-title"><b id="rewTitle"></b></div>
       <div class="pill pill-coin" id="rewCoins"><svg class="ic" aria-hidden="true"><use href="#i-coin"></use></svg><span>0</span></div>
     </div>
-    <button class="kbtn kbtn--amber kbtn--big" id="btnKidTrophy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trophy"></use></svg><span id="kidTrophyLb"></span></button>
-    <div class="tk-list" id="rewardList"></div>
-    <h2 class="sect-title" id="couponsTitle"></h2>
-    <div class="cp-list" id="couponList"></div>
-    <h2 class="sect-title" id="badgesTitle"></h2>
-    <div class="sb-grid" id="badgeGrid"></div>
-    <h2 class="sect-title" id="cardsTitle"></h2>
-    <div class="pc-grid" id="cardGrid"></div>
+    <div class="seg rew-seg" id="rewSeg" role="tablist" aria-label="Rewards sections">
+      <button class="seg-btn on" type="button" role="tab" data-rewseg="rewards" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-gift"></use></svg><span id="rewSegMain"></span></button>
+      <button class="seg-btn" type="button" role="tab" data-rewseg="shop" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg><span id="rewSegShop"></span></button>
+    </div>
+    <div id="rewMain">
+      <button class="kbtn kbtn--amber kbtn--big" id="btnKidTrophy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trophy"></use></svg><span id="kidTrophyLb"></span></button>
+      <div class="tk-list" id="rewardList"></div>
+      <h2 class="sect-title" id="couponsTitle"></h2>
+      <div class="cp-list" id="couponList"></div>
+      <h2 class="sect-title" id="badgesTitle"></h2>
+      <div class="sb-grid" id="badgeGrid"></div>
+      <h2 class="sect-title" id="cardsTitle"></h2>
+      <div class="pc-grid" id="cardGrid"></div>
+    </div>
+    <div id="shopMain" hidden>
+      <div class="shop-top">
+        <div class="shop-bal" id="shopBal"></div>
+        <p class="shop-hint" id="shopHint"></p>
+      </div>
+      <h2 class="sect-title" id="shopBgTitle"></h2>
+      <div class="shop-grid" id="shopBgGrid"></div>
+      <h2 class="sect-title" id="shopFrameTitle"></h2>
+      <div class="shop-grid" id="shopFrameGrid"></div>
+    </div>
   </section>
 
   <!-- DIGITAL COUPON -->
@@ -1014,6 +1122,12 @@ const LOCALE_CONFIG = {
     cats: { sight: 'Sight Words', math: 'Math Facts', science: 'Science', fun: 'Fun Facts' },
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    monthFull: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    monthThemes: [
+      { name: 'Snow Explorer', e: '❄️' }, { name: 'Heart Trail', e: '💗' }, { name: 'Clover Trail', e: '🍀' }, { name: 'Puddle Jumper', e: '🌈' },
+      { name: 'Flower Garden', e: '🌸' }, { name: 'Sunny Sprout', e: '☀️' }, { name: 'Beach Explorer', e: '🏖️' }, { name: 'Campfire Trail', e: '🏕️' },
+      { name: 'Pencil Peak', e: '✏️' }, { name: 'Pumpkin Path', e: '🎃' }, { name: 'Acorn Forest', e: '🍂' }, { name: 'Gingerbread Road', e: '🍪' }
+    ],
     weekThemes: [
       { name: 'Winter Snow', e: '❄️' }, { name: 'Cosmic Space', e: '🚀' }, { name: 'Dino Park', e: '🦕' }, { name: 'Deep Ocean', e: '🌊' },
       { name: 'Spring Sprout', e: '🌱' }, { name: 'Campfire Stars', e: '🏕️' }, { name: 'Sunny Beach', e: '🏖️' }, { name: 'Autumn Maple', e: '🍁' }
@@ -1125,6 +1239,36 @@ const LOCALE_CONFIG = {
         rewardClaimed: 'Week Champion! 5/7 done · +{c} coins · +{x} XP ✓',
         celWchal: 'WEEKLY CHAMPION! +{c} coins · +{x} XP'
       },
+      shop: {
+        tabMain: 'Rewards', tabShop: 'Star Shop', segAria: 'Rewards sections',
+        starsLb: '{n} Stars', starsLb1: '1 Star',
+        hint: 'Earn 1 Star for every 10 XP. Spend Stars on fun looks — coins stay for rewards!',
+        bgTitle: 'Pet Stage Backgrounds', frameTitle: 'Card Frames',
+        owned: 'Owned', free: 'Free', equip: 'Equip', equipped: 'Equipped ✓',
+        buy: 'Buy · {n} ⭐', need: 'Need {n} more ⭐',
+        confirmTitle: 'Buy {name} for {n} Stars?', confirmAfter: 'You have {n} Stars. You’ll have {left} left.',
+        confirmNo: 'Cancel', confirmYes: 'Buy', bought: '{name} unlocked!', equippedToast: '{name} equipped!',
+        noStars: 'Not enough Stars yet.', ownedErr: 'You already own this.',
+        frameLine: 'Card Frame: {name}',
+        items: {
+          bg: { meadow: { name: 'Sunny Meadow' }, space: { name: 'Starry Space' }, dino: { name: 'Dino Jungle' }, ocean: { name: 'Deep Ocean' } },
+          frame: { classic: { name: 'Classic Frame' }, gold: { name: 'Golden Foil' }, rainbow: { name: 'Prism Aura' } }
+        }
+      },
+      map: {
+        chip: '28-Day Map ({n}/28)', chipAria: 'Open the 28-Day Adventure Map',
+        title: '28-Day Adventure Map', themeFmt: '{month} · {theme} {e}',
+        count: '{n} / 28 days',
+        hint: 'Finish Today’s Quest each day to stamp the map. A ★ shows a Bonus Mix day!',
+        tileAria: 'Day {d}: {s}', stateDone: 'Stamped', stateTodo: 'Not yet', stateToday: 'Today', stateFuture: 'Coming up',
+        mileTitle: 'Day {n} · {name}',
+        miles: { 7: 'Treasure Chest', 14: 'Monthly Badge', 21: 'Big Treasure', 28: 'Monthly Champion!' },
+        xp: '+{n} Bonus XP', badgeReward: 'Monthly Badge', championReward: 'Champion Ribbon',
+        claim: 'Claim +{n} XP', claimed: 'Claimed ✓',
+        badgeName: '{theme} Badge', championRibbon: 'Monthly Champion · {theme}',
+        claimToast: 'Day {n} treasure! +{x} Bonus XP', claimToastChampion: 'Monthly Champion! +{x} Bonus XP',
+        close: 'Close'
+      },
       dinner: {
         title: 'Dinner Table Question', lead: 'Ask at dinner tonight:', copy: 'Copy Question',
         copied: 'Copied!', manual: 'Press and hold the text to copy.', close: 'Close',
@@ -1135,7 +1279,8 @@ const LOCALE_CONFIG = {
       trophy: {
         title: 'Fridge Trophy', openBtn: 'Fridge Trophy', kicker: 'WEEKLY AWARD', stamps: '{n}/7 days',
         coins: 'Coins', xp: 'XP', monsters: 'Monsters', save: 'Save Image (PNG)', saved: 'Award image saved!',
-        saveFail: 'Could not save the image.', close: 'Close', brand: 'Study Hero US', awardTitle: 'Weekly Award'
+        saveFail: 'Could not save the image.', close: 'Close', brand: 'Study Hero US', awardTitle: 'Weekly Award',
+        ribbon: 'MONTHLY CHAMPION · {theme}'
       },
       badges: {
         title: 'Shield Badges', count: '{n}/20', close: 'Close', earned: 'Earned ✓', locked: 'Not earned yet',
@@ -1293,6 +1438,11 @@ const LOCALE_CONFIG = {
     },
     weekdays: ['월', '화', '수', '목', '금', '토', '일'],
     months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+    monthThemes: [
+      { name: '눈꽃 탐험가', e: '❄️' }, { name: '하트 산책', e: '💗' }, { name: '클로버 길', e: '🍀' }, { name: '무지개 탐험', e: '🌈' },
+      { name: '꽃밭 산책', e: '🌸' }, { name: '햇살 새싹', e: '☀️' }, { name: '바다 탐험가', e: '🏖️' }, { name: '캠프파이어 길', e: '🏕️' },
+      { name: '연필 봉우리', e: '✏️' }, { name: '호박 길', e: '🎃' }, { name: '도토리 숲', e: '🍂' }, { name: '진저브레드 길', e: '🍪' }
+    ],
     weekThemes: [
       { name: '겨울 눈', e: '❄️' }, { name: '우주 여행', e: '🚀' }, { name: '공룡 공원', e: '🦕' }, { name: '깊은 바다', e: '🌊' },
       { name: '봄 새싹', e: '🌱' }, { name: '캠프파이어', e: '🏕️' }, { name: '햇살 해변', e: '🏖️' }, { name: '가을 단풍', e: '🍁' }
@@ -1404,6 +1554,36 @@ const LOCALE_CONFIG = {
         rewardClaimed: '주간 챔피언! 5/7 달성 · +{c} 코인 · +{x} XP ✓',
         celWchal: '주간 챔피언! +{c} 코인 · +{x} XP'
       },
+      shop: {
+        tabMain: '보상', tabShop: '별 상점', segAria: '보상 메뉴',
+        starsLb: '별 {n}개', starsLb1: '별 1개',
+        hint: 'XP 10을 얻을 때마다 별 1개를 받아요. 모은 별로 멋지게 꾸며 보세요. 코인은 보상에 그대로 써요!',
+        bgTitle: '펫 배경', frameTitle: '카드 프레임',
+        owned: '보유 중', free: '무료', equip: '장착', equipped: '장착 중 ✓',
+        buy: '구매 · {n} ⭐', need: '{n}개 더 필요',
+        confirmTitle: '{name}을(를) {n}별에 살까요?', confirmAfter: '지금 {n}별이 있어요. 사면 {left}별이 남아요.',
+        confirmNo: '취소', confirmYes: '구매', bought: '{name} 획득!', equippedToast: '{name} 장착 완료!',
+        noStars: '별이 아직 부족해요.', ownedErr: '이미 가지고 있어요.',
+        frameLine: '카드 프레임: {name}',
+        items: {
+          bg: { meadow: { name: '햇살 초원' }, space: { name: '별빛 우주' }, dino: { name: '공룡 정글' }, ocean: { name: '깊은 바다' } },
+          frame: { classic: { name: '기본 프레임' }, gold: { name: '황금 포일' }, rainbow: { name: '무지개 오라' } }
+        }
+      },
+      map: {
+        chip: '월간 보드 ({n}/28)', chipAria: '28일 모험 지도 열기',
+        title: '28일 모험 지도', themeFmt: '{month} · {theme} {e}',
+        count: '28일 중 {n}일',
+        hint: '매일 오늘의 퀘스트를 끝내면 지도에 도장이 찍혀요. ⭐는 랜덤 믹스 한 날!',
+        tileAria: '{d}일: {s}', stateDone: '완료', stateTodo: '아직', stateToday: '오늘', stateFuture: '예정',
+        mileTitle: '{n}일 · {name}',
+        miles: { 7: '보물 상자', 14: '이달의 배지', 21: '커다란 보물', 28: '이달의 챔피언!' },
+        xp: '+{n} 보너스 XP', badgeReward: '이달의 배지', championReward: '챔피언 리본',
+        claim: '+{n} XP 받기', claimed: '받았어요 ✓',
+        badgeName: '{theme} 배지', championRibbon: '이달의 챔피언 · {theme}',
+        claimToast: '{n}일 보물! +{x} 보너스 XP', claimToastChampion: '이달의 챔피언! +{x} 보너스 XP',
+        close: '닫기'
+      },
       dinner: {
         title: '저녁 식탁 10초 질문', lead: '오늘 저녁 이렇게 물어봐 주세요:', copy: '질문 복사',
         copied: '복사했어요!', manual: '문구를 길게 눌러 복사해 주세요.', close: '닫기',
@@ -1414,7 +1594,8 @@ const LOCALE_CONFIG = {
       trophy: {
         title: '냉장고용 주간 상장', openBtn: '냉장고용 주간 상장', kicker: '주간 상장', stamps: '{n}/7일',
         coins: '코인', xp: 'XP', monsters: '몬스터', save: '상장 이미지 저장', saved: '상장 이미지를 저장했어요!',
-        saveFail: '이미지를 저장하지 못했어요.', close: '닫기', brand: 'Study Hero US', awardTitle: '주간 상장'
+        saveFail: '이미지를 저장하지 못했어요.', close: '닫기', brand: 'Study Hero US', awardTitle: '주간 상장',
+        ribbon: '이달의 챔피언 · {theme}'
       },
       badges: {
         title: '방패 배지', count: '{n}/20', close: '닫기', earned: '획득 ✓', locked: '아직 없음',
@@ -1694,7 +1875,7 @@ const App = {
   parentUnlocked: false, parentTab: 'summary',
   quest: null, locked: false, lockTimer: null, answered: false, lockStart: 0, lockMs: 0,
   flash: null, battle: null, gate: null, pin: null, modalGate: null,
-  couponId: null, chanceParent: 'mom', bonusKid: null,
+  couponId: null, chanceParent: 'mom', bonusKid: null, rewSeg: 'rewards',
   toastTimer: null, bubbleTimer: null, petBoopTimer: null
 };
 
@@ -2801,6 +2982,10 @@ function applyChrome() {
   var heads = document.querySelectorAll('[data-back]');
   for (var hi = 0; hi < heads.length; hi++) heads[hi].setAttribute('aria-label', t.backAria);
   var pTitle = document.getElementById('pTitle'); if (pTitle) pTitle.textContent = t.parentTitle;
+  /* Season 2 Phase 2 — Rewards / Star Shop segment labels */
+  var rsMain = document.getElementById('rewSegMain'); if (rsMain) rsMain.textContent = t.shop.tabMain;
+  var rsShop = document.getElementById('rewSegShop'); if (rsShop) rsShop.textContent = t.shop.tabShop;
+  var rs = document.getElementById('rewSeg'); if (rs) rs.setAttribute('aria-label', t.shop.segAria);
   /* browser tab / screen-reader name follows the active language (ko → Korean, en → English) */
   document.title = L().docTitle;
 }
@@ -3004,6 +3189,8 @@ function renderHome() {
   // weekly 7-day challenge compact card + shield badges sync
   if (typeof renderWeeklyCard === 'function') renderWeeklyCard();
   if (typeof syncBadges === 'function') syncBadges();
+  // Season 2 Phase 2 — Star Shop pet stage background (read-only)
+  if (typeof renderStageBg === 'function') renderStageBg();
 }
 
 /* ============================================================
@@ -4686,8 +4873,12 @@ function openCardViewer(id) {
   if (ks.owned.indexOf(id) < 0 || CARD_ORDER.indexOf(id) < 0) return false;
   var it = t.cards.items[id];
   var meta = CARD_META[id];
-  openKSheet('<div class="pc-big ' + id + '" id="pcBig">' + cardFrameHTML(id, true) + '</div>' +
+  /* Season 2 Phase 2 — equipped Star Shop card frame (classic default = unchanged look) */
+  var fr = (typeof shopState === 'function') ? shopState().frame : 'classic';
+  var frName = (t.shop && t.shop.items && t.shop.items.frame[fr]) ? t.shop.items.frame[fr].name : '';
+  openKSheet('<div class="pc-big ' + id + ' pcf-' + fr + '" id="pcBig" data-frame="' + fr + '">' + cardFrameHTML(id, true) + '</div>' +
     '<p class="pc-big-meta"><span>' + esc(t.cards.viewerTag + ' ' + fmt(t.cards.viewerNo, { n: meta.no })) + '</span><b>' + esc(it.name) + '</b></p>' +
+    '<p class="pc-frame-line" id="pcFrameLine">' + esc(fmt(t.shop.frameLine, { name: frName })) + '</p>' +
     '<button class="kbtn" type="button" id="pcClose">' + esc(t.cards.close) + '</button>');
   document.getElementById('pcClose').addEventListener('click', function () { sfx('tap'); closeKSheet(); });
   sfx('coin');
@@ -4781,13 +4972,19 @@ function renderWeeklyCard() {
     '</div>';
   }).join('');
   var goal = w.bonusUnlocked;
+  var mapInfo = monthlyMapInfo();
   el.innerHTML = '<div class="wchal-top">' +
       '<span class="wchal-theme" id="wchalTheme"><svg class="ic" aria-hidden="true"><use href="#i-calendar"></use></svg>' + esc(themeTxt) + '</span>' +
       '<span class="wchal-count' + (goal ? ' is-goal' : '') + '" id="wchalCount">' + esc(fmt(t.wchal.count, { n: w.stamps })) + '</span>' +
     '</div>' +
     '<div class="wchal-days" id="wchalDays">' + cells + '</div>' +
-    '<div class="wchal-foot' + (goal ? ' is-goal' : '') + '" id="wchalFoot"><svg class="ic" aria-hidden="true"><use href="#' + (goal ? 'i-check' : 'i-star') + '"></use></svg><span>' +
-      esc(goal ? fmt(t.wchal.rewardClaimed, { c: WCHAL_COINS, x: WCHAL_XP }) : fmt(t.wchal.rewardPending, { c: WCHAL_COINS, x: WCHAL_XP })) + '</span></div>';
+    '<div class="wchal-bot">' +
+      '<div class="wchal-foot' + (goal ? ' is-goal' : '') + '" id="wchalFoot"><svg class="ic" aria-hidden="true"><use href="#' + (goal ? 'i-check' : 'i-star') + '"></use></svg><span>' +
+        esc(goal ? fmt(t.wchal.rewardClaimed, { c: WCHAL_COINS, x: WCHAL_XP }) : fmt(t.wchal.rewardPending, { c: WCHAL_COINS, x: WCHAL_XP })) + '</span></div>' +
+      '<button class="map-chip" id="btnMonthMap" type="button" aria-label="' + esc(t.map.chipAria) + '"><svg class="ic" aria-hidden="true"><use href="#i-grid"></use></svg><span id="mapChipLb">' + esc(fmt(t.map.chip, { n: mapInfo.count })) + '</span></button>' +
+    '</div>';
+  var mchip = document.getElementById('btnMonthMap');
+  if (mchip) mchip.addEventListener('click', function () { sfx('tap'); openMonthlyMap(); });
 }
 
 /* ---------------------------------------------------------- copy helper (execCommand only) */
@@ -4918,6 +5115,8 @@ function crownSVG() {
 }
 function trophyCardHTML(d) {
   var t = T().trophy;
+  var tm = T().map;
+  var mc = (typeof monthlyChampionInfo === 'function') ? monthlyChampionInfo() : null;
   var st = d.days.map(function (day) {
     return '<span class="tr-stamp' + (day.stamp ? ' on' : '') + '"><svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg></span>';
   }).join('');
@@ -4931,6 +5130,7 @@ function trophyCardHTML(d) {
     '<span class="tr-kicker">' + esc(t.kicker) + '</span>' +
     '<div class="tr-kid" id="trKid">' + esc(d.kid) + '</div>' +
     '<div class="tr-week" id="trWeek">' + esc(d.weekLabel) + '</div>' +
+    (mc && mc.badge14 ? '<div class="tr-month-badge" id="trMonthBadge">' + esc(mc.theme.e + ' ' + fmt(tm.badgeName, { theme: mc.theme.name })) + '</div>' : '') +
     '<div class="tr-stamps" id="trStamps" aria-hidden="true">' + st + '</div>' +
     '<div class="tr-count" id="trCount">' + esc(fmt(t.stamps, { n: d.stamps })) + '</div>' +
     '<div class="tr-stats">' +
@@ -4938,6 +5138,7 @@ function trophyCardHTML(d) {
       '<div class="tr-stat"><b>' + fmtNum(d.xp) + '</b><span>' + esc(t.xp) + '</span></div>' +
       '<div class="tr-stat"><b>' + d.monsters + '</b><span>' + esc(t.monsters) + '</span></div>' +
     '</div>' +
+    (mc && mc.champion ? '<div class="tr-ribbon" id="trRibbon"><svg class="ic" aria-hidden="true"><use href="#i-crown"></use></svg><span>' + esc(fmt(tm.championRibbon, { theme: mc.theme.name })) + '</span></div>' : '') +
     '<div class="tr-date" id="trDate">' + esc(d.dateLabel) + '</div>' +
     '<div class="tr-brand">' + esc(t.brand) + '</div>' +
   '</div>';
@@ -5066,9 +5267,20 @@ function buildTrophyCanvas() {
     fitCanvasFont(c, stats[k][0], '700', 76, bw - 30); c.fillText(stats[k][0], bx + bw / 2, by + 66);
     c.fillStyle = '#55617a'; c.font = '700 26px ' + TROPHY_FONT; c.fillText(stats[k][1], bx + bw / 2, by + 134);
   }
-  /* date + brand */
+  /* date + monthly champion ribbon (only when Day 28 of this month was claimed) + brand */
   c.fillStyle = '#3C4A63'; c.font = '700 34px ' + TROPHY_FONT; c.fillText(d.dateLabel, cx, 1100);
-  c.fillStyle = '#8A93A6'; c.font = '700 28px ' + TROPHY_FONT; c.fillText(tt.brand, cx, 1206);
+  var mc = (typeof monthlyChampionInfo === 'function') ? monthlyChampionInfo() : null;
+  var brandY = 1206;
+  if (mc && mc.champion) {
+    var rbTxt = fmt(tt.ribbon || '', { theme: mc.theme.name });
+    roundRectPath(c, 150, 1126, W - 300, 60, 30);
+    c.fillStyle = '#FFB830'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#1E2433'; c.stroke();
+    c.fillStyle = '#1E2433';
+    fitCanvasFont(c, rbTxt, '700', 30, W - 360);
+    c.fillText(rbTxt, cx, 1157);
+    brandY = 1226;
+  }
+  c.fillStyle = '#8A93A6'; c.font = '700 28px ' + TROPHY_FONT; c.fillText(tt.brand, cx, brandY);
   return cv;
 }
 function trophyFileName() { return 'study-hero-trophy-' + isoWeekInfo().key + '.png'; }
@@ -5316,6 +5528,386 @@ function openBadgeSheet(id) {
     '<p id="sbSheetHow"><b>' + esc(t.badges.howLabel) + ':</b> ' + esc(it.how) + '</p>' +
     '<button class="kbtn" type="button" id="sbClose">' + esc(t.badges.close) + '</button>');
   var c = document.getElementById('sbClose'); if (c) c.addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+}
+
+/* ============================================================
+   SEASON 2 · PHASE 2 — Star Shop + Monthly 28-Day Adventure Board
+   1) Star Shop (fixed price, ZERO gacha / loot boxes / real money)
+      - Stars earned = floor(total XP / 10) — XP is never deducted
+      - Spent Stars  = shu:<kid>:star_spent — parent reward Coins never touched
+      - Owned + equipped looks = shu:<kid>:shop
+        { bg, frame, ownedBg: [...], ownedFrame: [...] }
+      - A kid who never buys anything gets no new keys written
+        (Sunny Meadow + Classic Frame are implicit free starters).
+   2) Monthly 28-Day Adventure Board (starts fresh on Day 1 of every month)
+      - Counts daily:<date> questDone records for days 1–28 of this month
+      - Milestone treasures at Day 7 / 14 / 21 / 28
+        → +20 / +35 / +50 / +100 Bonus XP (claimed once per month)
+      - Claimed milestones live in shu:<kid>:map:<year-month>
+   ============================================================ */
+
+/* ---------------------------------------------------------- STAR SHOP CATALOG (fixed prices in Stars) */
+const SHOP_BG_ORDER = ['meadow', 'space', 'dino', 'ocean'];
+const SHOP_FRAME_ORDER = ['classic', 'gold', 'rainbow'];
+const SHOP_PRICES = { bg: { meadow: 0, space: 15, dino: 20, ocean: 25 }, frame: { classic: 0, gold: 30, rainbow: 45 } };
+const SHOP_STAR_XP = 10;   /* 10 XP earned = 1 Star */
+
+/* ---------------------------------------------------------- STAGE BACKGROUND ART (flat 2D, no gradients) */
+const STAGE_ART = {
+  meadow: '<svg class="stage-svg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<rect x="0" y="0" width="360" height="190" fill="#D9F1FF"/>' +
+    '<g stroke="#FFB830" stroke-width="4" stroke-linecap="round"><path d="M308 4v6M308 70v6M270 40h6M340 40h6M281 13l4 4M331 63l4 4M335 13l-4 4M285 63l-4 4"/></g>' +
+    '<circle cx="308" cy="40" r="22" fill="#FFE27A" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M46 64 Q34 64 34 54 Q34 44 46 44 Q50 30 66 32 Q76 22 90 30 Q106 26 112 42 Q124 44 122 56 Q122 64 110 64 Z" fill="#FFFFFF" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<path d="M196 50 Q188 50 188 43 Q188 36 197 36 Q200 27 211 28 Q218 22 227 28 Q238 26 242 36 Q250 38 248 46 Q248 50 240 50 Z" fill="#FFFFFF" stroke="#1E2433" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/>' +
+    '<path d="M0 152 Q60 118 122 144 Q184 118 250 146 Q310 122 360 150 V190 H0 Z" fill="#BFE8A8" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M0 174 Q80 152 160 170 Q240 152 360 172 V190 H0 Z" fill="#9BD65A" stroke="#1E2433" stroke-width="3"/>' +
+    '<g><path d="M36 168v-14" stroke="#1E2433" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="150" r="6" fill="#FF8FB1" stroke="#1E2433" stroke-width="2.2"/><circle cx="36" cy="150" r="2" fill="#FFE27A"/></g>' +
+    '<g><path d="M326 168v-12" stroke="#1E2433" stroke-width="2.4" stroke-linecap="round"/><circle cx="326" cy="152" r="6" fill="#FFB830" stroke="#1E2433" stroke-width="2.2"/><circle cx="326" cy="152" r="2" fill="#FFFFFF"/></g>' +
+  '</svg>',
+  space: '<svg class="stage-svg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<rect x="0" y="0" width="360" height="190" fill="#2B3A67"/>' +
+    '<path d="M64 34 l5 10 10 5 -10 5 -5 10 -5-10 -10-5 10-5z" fill="#FFE27A"/>' +
+    '<path d="M150 88 l3.4 7 7 3.4 -7 3.4 -3.4 7 -3.4-7 -7-3.4 7-3.4z" fill="#DCE6FF"/>' +
+    '<path d="M250 24 l3 6.4 6.4 3 -6.4 3 -3 6.4 -3-6.4 -6.4-3 6.4-3z" fill="#FFE27A"/>' +
+    '<g fill="#FFFFFF"><circle cx="24" cy="70" r="2.4"/><circle cx="112" cy="34" r="2"/><circle cx="196" cy="52" r="2.6"/><circle cx="222" cy="112" r="2"/><circle cx="340" cy="96" r="2.4"/><circle cx="96" cy="112" r="1.8"/><circle cx="132" cy="140" r="2"/></g>' +
+    '<path d="M38 28 a19 19 0 1 0 14 30 a15 15 0 1 1 -14 -30z" fill="#FFE27A" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="296" cy="44" r="17" fill="#FF8FB1" stroke="#1E2433" stroke-width="3"/>' +
+    '<ellipse cx="296" cy="44" rx="29" ry="8" fill="none" stroke="#1E2433" stroke-width="3" transform="rotate(-18 296 44)"/>' +
+    '<path d="M0 176 Q90 160 180 172 Q270 160 360 176 V190 H0 Z" fill="#3D4F78" stroke="#1E2433" stroke-width="3"/>' +
+  '</svg>',
+  dino: '<svg class="stage-svg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<rect x="0" y="0" width="360" height="190" fill="#D8F3C4"/>' +
+    '<path d="M0 148 Q66 108 132 142 Q196 112 262 142 Q314 118 360 144 V190 H0 Z" fill="#A8E08E" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M0 172 Q90 152 180 168 Q270 152 360 170 V190 H0 Z" fill="#7FCB5A" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M0 8 Q46 6 68 46 Q26 48 0 18 Z" fill="#34C78A" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M6 0 Q54 12 60 56 Q28 30 0 8 Z" fill="#2FB877" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M360 8 Q314 6 292 46 Q334 48 360 18 Z" fill="#34C78A" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M354 0 Q306 12 300 56 Q332 30 360 8 Z" fill="#2FB877" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<g transform="translate(240 54) rotate(-14)"><ellipse cx="0" cy="10" rx="12" ry="10" fill="#FF8A3D" stroke="#1E2433" stroke-width="2.6"/>' +
+      '<ellipse cx="-11" cy="-8" rx="5" ry="7.5" fill="#FF8A3D" stroke="#1E2433" stroke-width="2.4"/><ellipse cx="0" cy="-13" rx="5" ry="7.5" fill="#FF8A3D" stroke="#1E2433" stroke-width="2.4"/><ellipse cx="11" cy="-8" rx="5" ry="7.5" fill="#FF8A3D" stroke="#1E2433" stroke-width="2.4"/></g>' +
+    '<g><path d="M44 186 Q36 168 50 154" fill="none" stroke="#1E2433" stroke-width="7" stroke-linecap="round"/><path d="M44 186 Q36 168 50 154" fill="none" stroke="#34C78A" stroke-width="3.4" stroke-linecap="round"/></g>' +
+    '<g><path d="M322 186 Q330 168 316 156" fill="none" stroke="#1E2433" stroke-width="7" stroke-linecap="round"/><path d="M322 186 Q330 168 316 156" fill="none" stroke="#34C78A" stroke-width="3.4" stroke-linecap="round"/></g>' +
+  '</svg>',
+  ocean: '<svg class="stage-svg" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<rect x="0" y="0" width="360" height="190" fill="#9AD6F7"/>' +
+    '<g><path d="M286 50 Q300 38 314 50 Q300 62 286 50z" fill="#FF8FB1" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M286 50 L274 42 V58 Z" fill="#FF8FB1" stroke="#1E2433" stroke-width="2.6" stroke-linejoin="round"/><circle cx="306" cy="48.5" r="2" fill="#1E2433"/></g>' +
+    '<g fill="#FFFFFF" stroke="#1E2433" stroke-width="2"><circle cx="46" cy="46" r="7"/><circle cx="62" cy="28" r="4.4"/><circle cx="34" cy="24" r="3.2"/><circle cx="140" cy="40" r="5"/><circle cx="156" cy="60" r="3"/></g>' +
+    '<path d="M0 150 Q45 134 90 150 T180 150 T270 150 T360 150 V190 H0 Z" fill="#4AA9E8" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M0 170 Q45 158 90 170 T180 170 T270 170 T360 170 V190 H0 Z" fill="#2E86C8" stroke="#1E2433" stroke-width="3"/>' +
+    '<g><path d="M40 190 Q28 170 44 156 Q56 146 48 132" fill="none" stroke="#1E2433" stroke-width="10" stroke-linecap="round"/><path d="M40 190 Q28 170 44 156 Q56 146 48 132" fill="none" stroke="#34C78A" stroke-width="5" stroke-linecap="round"/></g>' +
+    '<g transform="translate(320 74)"><path d="M0 -13 l4 8 9 1.4 -6.6 6.4 1.6 9 -8-4.4 -8 4.4 1.6-9 -6.6-6.4 9-1.4z" fill="#FFB830" stroke="#1E2433" stroke-width="2.4" stroke-linejoin="round"/></g>' +
+  '</svg>'
+};
+
+/* mini card-frame previews for the Star Shop */
+const FRAME_PREV = {
+  classic: '<span class="fp fp-classic" aria-hidden="true">' + ic('i-star') + '</span>',
+  gold: '<span class="fp fp-gold" aria-hidden="true">' + ic('i-star') + '</span>',
+  rainbow: '<span class="fp fp-rainbow" aria-hidden="true">' + ic('i-star') + '</span>'
+};
+
+/* ---------------------------------------------------------- STAR MATH (never touches XP or Coins) */
+function starsEarned() { return Math.floor(Math.max(0, getXp()) / SHOP_STAR_XP); }
+function shopState() {
+  var r = StorageService.get('shop', null);
+  var ob = (r && Array.isArray(r.ownedBg)) ? r.ownedBg.filter(function (id) { return SHOP_BG_ORDER.indexOf(id) >= 0; }) : [];
+  var of = (r && Array.isArray(r.ownedFrame)) ? r.ownedFrame.filter(function (id) { return SHOP_FRAME_ORDER.indexOf(id) >= 0; }) : [];
+  if (ob.indexOf('meadow') < 0) ob.unshift('meadow');
+  if (of.indexOf('classic') < 0) of.unshift('classic');
+  var bg = (r && ob.indexOf(r.bg) >= 0) ? r.bg : 'meadow';
+  var frame = (r && of.indexOf(r.frame) >= 0) ? r.frame : 'classic';
+  return { bg: bg, frame: frame, ownedBg: ob, ownedFrame: of };
+}
+function saveShopState(st) {
+  StorageService.set('shop', { bg: st.bg, frame: st.frame, ownedBg: st.ownedBg.slice(), ownedFrame: st.ownedFrame.slice() });
+}
+function shopOwnedCost(st) {
+  var sum = 0;
+  SHOP_BG_ORDER.forEach(function (id) { if (st.ownedBg.indexOf(id) >= 0) sum += SHOP_PRICES.bg[id]; });
+  SHOP_FRAME_ORDER.forEach(function (id) { if (st.ownedFrame.indexOf(id) >= 0) sum += SHOP_PRICES.frame[id]; });
+  return sum;
+}
+function starsSpent() {
+  var raw = StorageService.get('star_spent', 0);
+  var v = (typeof raw === 'number' && isFinite(raw)) ? Math.max(0, Math.floor(raw)) : 0;
+  var ownedCost = shopOwnedCost(shopState());
+  return Math.max(v, ownedCost);
+}
+function starsBalance() { return Math.max(0, starsEarned() - starsSpent()); }
+function shopItemDef(kind, id) {
+  var order = kind === 'bg' ? SHOP_BG_ORDER : (kind === 'frame' ? SHOP_FRAME_ORDER : []);
+  if (order.indexOf(id) < 0) return null;
+  var items = T().shop.items;
+  var it = (kind === 'bg' ? items.bg : items.frame)[id] || {};
+  return { kind: kind, id: id, name: it.name || id, price: SHOP_PRICES[kind][id] };
+}
+/* fixed-price purchase: spends Stars only (star_spent), auto-equips, returns { ok } */
+function buyShopItem(kind, id) {
+  var def = shopItemDef(kind, id);
+  if (!def) return { err: 'none' };
+  var st = shopState();
+  var ownedList = kind === 'bg' ? st.ownedBg : st.ownedFrame;
+  if (ownedList.indexOf(id) >= 0) return { err: 'owned' };
+  var bal = starsBalance();
+  if (bal < def.price) return { err: 'stars' };
+  StorageService.set('star_spent', starsSpent() + def.price);
+  ownedList.push(id);
+  if (kind === 'bg') st.bg = id; else st.frame = id;
+  saveShopState(st);
+  return { ok: true, price: def.price };
+}
+function equipShopItem(kind, id) {
+  var def = shopItemDef(kind, id);
+  if (!def) return { err: 'none' };
+  var st = shopState();
+  var owned = kind === 'bg' ? st.ownedBg : st.ownedFrame;
+  if (owned.indexOf(id) < 0) return { err: 'notowned' };
+  if (kind === 'bg') st.bg = id; else st.frame = id;
+  saveShopState(st);
+  return { ok: true };
+}
+/* Home stage background right behind the pet (read-only: never writes for untouched kids) */
+function renderStageBg() {
+  var el = document.getElementById('stageBg');
+  if (!el) return;
+  var st = shopState();
+  var id = STAGE_ART[st.bg] ? st.bg : 'meadow';
+  if (el.getAttribute('data-bg') !== id) el.innerHTML = STAGE_ART[id];
+  el.setAttribute('data-bg', id);
+  el.className = 'stage-bg sbg-' + id;
+  var stage = document.getElementById('petStage');
+  if (stage) stage.setAttribute('data-bg', id);
+}
+
+/* ---------------------------------------------------------- STAR SHOP UI (inside Rewards → Star Shop tab) */
+function shopItemHTML(kind, id) {
+  var ts = T().shop;
+  var def = shopItemDef(kind, id);
+  var st = shopState();
+  var bal = starsBalance();
+  var owned = (kind === 'bg' ? st.ownedBg : st.ownedFrame).indexOf(id) >= 0;
+  var equipped = (kind === 'bg' ? st.bg : st.frame) === id;
+  var prev = kind === 'bg'
+    ? '<div class="shop-prev" aria-hidden="true">' + STAGE_ART[id] + '</div>'
+    : '<div class="shop-prev is-frame" aria-hidden="true">' + FRAME_PREV[id] + '</div>';
+  var status, btn;
+  if (equipped) {
+    status = '<span class="shop-state is-on">' + esc(ts.owned) + '</span>';
+    btn = '<button class="kbtn shop-btn is-equipped" type="button" disabled>' + esc(ts.equipped) + '</button>';
+  } else if (owned || def.price === 0) {
+    status = '<span class="shop-state">' + esc(ts.free) + '</span>';
+    btn = '<button class="kbtn kbtn--mint shop-btn" type="button" data-shop-equip="' + id + '" data-shop-kind="' + kind + '">' + esc(ts.equip) + '</button>';
+  } else if (bal >= def.price) {
+    status = '<span class="shop-price">' + def.price + ' ⭐</span>';
+    btn = '<button class="kbtn kbtn--amber shop-btn" type="button" data-shop-buy="' + id + '" data-shop-kind="' + kind + '">' + esc(fmt(ts.buy, { n: def.price })) + '</button>';
+  } else {
+    status = '<span class="shop-price is-need">' + esc(fmt(ts.need, { n: def.price - bal })) + '</span>';
+    btn = '<button class="kbtn shop-btn" type="button" disabled>' + esc(fmt(ts.buy, { n: def.price })) + '</button>';
+  }
+  return '<div class="shop-item' + (equipped ? ' is-on' : '') + (owned ? ' is-owned' : '') + '" data-shop-item="' + kind + ':' + id + '" data-price="' + def.price + '" data-owned="' + (owned ? '1' : '0') + '">' +
+    prev + '<div class="shop-name">' + esc(def.name) + '</div>' + status + btn + '</div>';
+}
+function renderShop() {
+  var host = document.getElementById('shopMain');
+  if (!host) return;
+  var ts = T().shop;
+  var bal = starsBalance();
+  var bgTitle = document.getElementById('shopBgTitle');
+  var frTitle = document.getElementById('shopFrameTitle');
+  var hint = document.getElementById('shopHint');
+  if (bgTitle) bgTitle.textContent = ts.bgTitle;
+  if (frTitle) frTitle.textContent = ts.frameTitle;
+  if (hint) hint.textContent = ts.hint;
+  var balEl = document.getElementById('shopBal');
+  if (balEl) balEl.innerHTML = ic('i-star') + '<span id="shopStars">' + esc(fmt(bal === 1 ? ts.starsLb1 : ts.starsLb, { n: bal })) + '</span>';
+  var bgGrid = document.getElementById('shopBgGrid');
+  if (bgGrid) bgGrid.innerHTML = SHOP_BG_ORDER.map(function (id) { return shopItemHTML('bg', id); }).join('');
+  var frGrid = document.getElementById('shopFrameGrid');
+  if (frGrid) frGrid.innerHTML = SHOP_FRAME_ORDER.map(function (id) { return shopItemHTML('frame', id); }).join('');
+  var buys = document.querySelectorAll('#shopMain [data-shop-buy]');
+  for (var i = 0; i < buys.length; i++) buys[i].addEventListener('click', function () {
+    sfx('tap'); openShopBuy(this.getAttribute('data-shop-kind'), this.getAttribute('data-shop-buy'));
+  });
+  var eqs = document.querySelectorAll('#shopMain [data-shop-equip]');
+  for (var j = 0; j < eqs.length; j++) eqs[j].addEventListener('click', function () {
+    var kind = this.getAttribute('data-shop-kind'); var id = this.getAttribute('data-shop-equip');
+    var res = equipShopItem(kind, id);
+    if (!res.ok) return;
+    sfx('coin');
+    toast(fmt(T().shop.equippedToast, { name: shopItemDef(kind, id).name }));
+    renderShop();
+    renderStageBg();
+  });
+}
+/* confirmation modal before spending Stars — deterministic, fixed price, no randomness */
+function openShopBuy(kind, id) {
+  var ts = T().shop;
+  var def = shopItemDef(kind, id);
+  if (!def) return false;
+  var bal = starsBalance();
+  if (bal < def.price) { toast(ts.noStars); return false; }
+  var prev = kind === 'bg'
+    ? '<div class="shop-confirm-prev" aria-hidden="true">' + STAGE_ART[id] + '</div>'
+    : '<div class="shop-confirm-prev is-frame" aria-hidden="true">' + FRAME_PREV[id] + '</div>';
+  openKSheet('<div class="shop-confirm" data-kind="' + kind + '" data-id="' + id + '">' + prev +
+    '<h3>' + esc(fmt(ts.confirmTitle, { name: def.name, n: def.price })) + '</h3>' +
+    '<p>' + esc(fmt(ts.confirmAfter, { n: bal, left: bal - def.price })) + '</p>' +
+    '<div class="sheet-row"><button class="kbtn" type="button" id="shopBuyNo">' + esc(ts.confirmNo) + '</button>' +
+    '<button class="kbtn kbtn--amber" type="button" id="shopBuyYes">' + esc(ts.confirmYes) + '</button></div></div>');
+  document.getElementById('shopBuyNo').addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+  document.getElementById('shopBuyYes').addEventListener('click', function () {
+    var res = buyShopItem(kind, id);
+    closeKSheet();
+    if (res && res.ok) {
+      sfx('win');
+      toast(fmt(ts.bought, { name: def.name }));
+      renderShop();
+      renderStageBg();
+    } else if (res && res.err === 'stars') toast(ts.noStars);
+    else if (res && res.err === 'owned') toast(ts.ownedErr);
+  });
+  return true;
+}
+
+/* ---------------------------------------------------------- 2) MONTHLY 28-DAY ADVENTURE BOARD */
+const MAP_DAYS = 28;
+const MAP_MILESTONES = [
+  { day: 7, xp: 20, icon: 'i-gift' },
+  { day: 14, xp: 35, icon: 'i-medal', badge: true },
+  { day: 21, xp: 50, icon: 'i-gift' },
+  { day: 28, xp: 100, icon: 'i-crown', champion: true }
+];
+function mapMilestone(day) {
+  for (var i = 0; i < MAP_MILESTONES.length; i++) if (MAP_MILESTONES[i].day === day) return MAP_MILESTONES[i];
+  return null;
+}
+function monthStrOf(base) {
+  var d = base ? new Date(base) : new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function monthlyTheme(month) {
+  var mi = parseInt(String(month).split('-')[1], 10);
+  var themes = L().monthThemes || [];
+  if (!themes.length) return { name: '', e: '' };
+  return themes[(((mi - 1) % themes.length) + themes.length) % themes.length];
+}
+function monthNameLabel(month) {
+  var p = String(month).split('-');
+  var y = parseInt(p[0], 10), mi = parseInt(p[1], 10);
+  if (App.lang === 'ko') return y + '년 ' + mi + '월';
+  return (L().monthFull && L().monthFull[mi - 1] ? L().monthFull[mi - 1] : '') + ' ' + y;
+}
+function mapState(month) {
+  var r = StorageService.get('map:' + month, null);
+  var claimed = (r && r.claimed && typeof r.claimed === 'object' && !Array.isArray(r.claimed)) ? r.claimed : {};
+  return { month: month, claimed: claimed };
+}
+function saveMapState(st) {
+  StorageService.set('map:' + st.month, { month: st.month, claimed: st.claimed });
+}
+function monthlyMapInfo(base) {
+  var month = monthStrOf(base);
+  var tiles = [];
+  for (var day = 1; day <= MAP_DAYS; day++) {
+    var ds = month + '-' + pad2(day);
+    var rec = StorageService.get(KEYS.daily(ds), null);
+    tiles.push({
+      day: day, date: ds, stamp: !!(rec && rec.questDone), mix: !!(rec && rec.mixDone),
+      today: ds === today(), future: ds > today(), milestone: mapMilestone(day)
+    });
+  }
+  var count = 0;
+  for (var i = 0; i < tiles.length; i++) if (tiles[i].stamp) count++;
+  var st = mapState(month);
+  return {
+    month: month, tiles: tiles, count: count, theme: monthlyTheme(month), claimed: st.claimed,
+    badge14: !!st.claimed['14'], champion: !!st.claimed['28']
+  };
+}
+/* claim a milestone treasure once per month: pays Bonus XP only (addXp), never coins */
+function claimMapMilestone(day, base) {
+  var ms = mapMilestone(day);
+  if (!ms) return { err: 'none' };
+  var info = monthlyMapInfo(base);
+  if (info.count < ms.day) return { err: 'locked', need: ms.day - info.count };
+  var st = mapState(info.month);
+  if (st.claimed[String(ms.day)]) return { err: 'claimed' };
+  var total = addXp(ms.xp);
+  st.claimed[String(ms.day)] = { at: Date.now() };
+  saveMapState({ month: info.month, claimed: st.claimed });
+  return { ok: true, day: ms.day, xp: ms.xp, month: info.month, xpTotal: total, badge: !!ms.badge, champion: !!ms.champion };
+}
+/* this month's status for the Fridge Trophy (ribbon + monthly badge label) */
+function monthlyChampionInfo(base) {
+  var info = monthlyMapInfo(base);
+  return { month: info.month, theme: info.theme, badge14: info.badge14, champion: info.champion, count: info.count };
+}
+
+function mapTileHTML(tl) {
+  var tm = T().map;
+  var idx = tl.day - 1;
+  var row = Math.floor(idx / 7);
+  var pos = idx % 7;
+  var col = (row % 2 === 0) ? (pos + 1) : (7 - pos);
+  var cls = 'mo-tile' + (tl.stamp ? ' is-stamp' : '') + (tl.today ? ' is-today' : '') + (tl.future ? ' is-future' : '') + (tl.milestone ? ' is-mile mile-' + tl.day : '');
+  var inner = '<span class="mo-d">' + tl.day + '</span>';
+  if (tl.milestone) inner += '<span class="mo-mile-ico" aria-hidden="true">' + ic(tl.milestone.icon) + '</span>';
+  if (tl.mix) inner += '<span class="mo-mix" aria-hidden="true">★</span>';
+  var state = tl.stamp ? tm.stateDone : (tl.future ? tm.stateFuture : (tl.today ? tm.stateToday : tm.stateTodo));
+  return '<div class="' + cls + '" style="grid-column:' + col + ';grid-row:' + (row + 1) + '" data-day="' + tl.day + '" data-stamp="' + (tl.stamp ? '1' : '0') + '" data-mix="' + (tl.mix ? '1' : '0') + '" data-mile="' + (tl.milestone ? tl.milestone.day : '') + '" role="img" aria-label="' + esc(fmt(tm.tileAria, { d: tl.day, s: state })) + '">' + inner + '</div>';
+}
+function mapMileHTML(ms, info) {
+  var tm = T().map;
+  var claimed = !!info.claimed[String(ms.day)];
+  var ready = !claimed && info.count >= ms.day;
+  var title = tm.miles[String(ms.day)] || '';
+  var rewardTxt = fmt(tm.xp, { n: ms.xp });
+  if (ms.badge) rewardTxt += ' · ' + tm.badgeReward;
+  if (ms.champion) rewardTxt += ' · ' + tm.championReward;
+  var ctl;
+  if (claimed) ctl = '<span class="mo-claim is-done" id="mmClaim' + ms.day + '">' + esc(tm.claimed) + '</span>';
+  else if (ready) ctl = '<button class="kbtn kbtn--amber mo-claim" type="button" id="mmClaim' + ms.day + '" data-claim="' + ms.day + '">' + esc(fmt(tm.claim, { n: ms.xp })) + '</button>';
+  else ctl = '<span class="mo-claim is-lock" id="mmClaim' + ms.day + '">' + ic('i-lock') + '<span>' + Math.min(info.count, ms.day) + '/' + ms.day + '</span></span>';
+  return '<div class="mo-mile' + (claimed ? ' is-claimed' : '') + (ready ? ' is-ready' : '') + '" data-mile="' + ms.day + '" data-state="' + (claimed ? 'claimed' : (ready ? 'ready' : 'locked')) + '">' +
+    '<span class="mo-mile-badge" aria-hidden="true">' + ic(ms.icon) + '</span>' +
+    '<span class="mo-mile-main"><b>' + esc(fmt(tm.mileTitle, { n: ms.day, name: title })) + '</b><span>' + esc(rewardTxt) + '</span></span>' +
+    ctl + '</div>';
+}
+function monthlyMapHTML(base) {
+  var t = T(); var tm = t.map;
+  var info = monthlyMapInfo(base);
+  var themeTxt = fmt(tm.themeFmt, { month: monthNameLabel(info.month), theme: info.theme.name, e: info.theme.e });
+  var badgeHtml = info.badge14 ? '<div class="mo-badge" id="mmBadge">' + esc(info.theme.e + ' ' + fmt(tm.badgeName, { theme: info.theme.name })) + '</div>' : '';
+  var champHtml = info.champion ? '<div class="mo-champ" id="mmChamp">' + ic('i-crown') + '<span>' + esc(fmt(tm.championRibbon, { theme: info.theme.name })) + '</span></div>' : '';
+  return '<h3 id="mmTitle">' + esc(tm.title) + '</h3>' +
+    '<div class="mo-sub"><span class="mo-theme" id="mmTheme">' + esc(themeTxt) + '</span><span class="mo-count" id="mmCount">' + esc(fmt(tm.count, { n: info.count })) + '</span></div>' +
+    '<p class="mo-hint" id="mmHint">' + esc(tm.hint) + '</p>' +
+    badgeHtml +
+    '<div class="mo-grid" id="mmGrid">' + info.tiles.map(mapTileHTML).join('') + '</div>' +
+    '<div class="mo-miles" id="mmMiles">' + MAP_MILESTONES.map(function (ms) { return mapMileHTML(ms, info); }).join('') + '</div>' +
+    champHtml +
+    '<button class="kbtn" type="button" id="mmClose">' + esc(tm.close) + '</button>';
+}
+function bindMonthlyMap() {
+  var c = document.getElementById('mmClose');
+  if (c) c.addEventListener('click', function () { sfx('tap'); closeKSheet(); });
+  var btns = document.querySelectorAll('#kSheetPanel [data-claim]');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+    var day = parseInt(this.getAttribute('data-claim'), 10);
+    var res = claimMapMilestone(day);
+    if (!res.ok) return;
+    var tm = T().map;
+    renderHome();
+    openMonthlyMap();
+    sfx(res.champion ? 'fanfare' : 'win');
+    toast(fmt(res.champion ? tm.claimToastChampion : tm.claimToast, { n: res.day, x: res.xp, theme: monthlyTheme(monthStrOf()).name }));
+  });
+}
+function openMonthlyMap() {
+  openKSheet(monthlyMapHTML());
+  bindMonthlyMap();
 }
 
 /* ============================================================
@@ -5717,6 +6309,17 @@ function renderRewards() {
   var t = T(); var cfg = getRewardCfg(); var coins = getCoins();
   document.getElementById('rewTitle').textContent = t.rewardsTitle;
   document.getElementById('rewCoins').innerHTML = ic('i-coin') + '<span>' + fmtNum(coins) + '</span>';
+  /* Season 2 Phase 2 — Rewards | Star Shop segment inside the Rewards tab */
+  var seg = App.rewSeg === 'shop' ? 'shop' : 'rewards';
+  var segBtns = document.querySelectorAll('#rewSeg [data-rewseg]');
+  for (var si = 0; si < segBtns.length; si++) {
+    var onSeg = segBtns[si].getAttribute('data-rewseg') === seg;
+    segBtns[si].classList.toggle('on', onSeg);
+    segBtns[si].setAttribute('aria-selected', onSeg ? 'true' : 'false');
+  }
+  var rewMain = document.getElementById('rewMain'); if (rewMain) rewMain.hidden = seg !== 'rewards';
+  var shopMain = document.getElementById('shopMain'); if (shopMain) shopMain.hidden = seg !== 'shop';
+  if (typeof renderShop === 'function') renderShop();
   var ktl = document.getElementById('kidTrophyLb'); if (ktl) ktl.textContent = t.trophy.openBtn;
   if (typeof syncBadges === 'function') syncBadges();
   if (typeof renderBadges === 'function') renderBadges();
@@ -5758,7 +6361,10 @@ function renderRewards() {
   document.getElementById('couponsTitle').textContent = t.myCoupons;
   var cps = allRedeems();
   var cl = document.getElementById('couponList');
-  if (!cps.length) { cl.innerHTML = '<div class="empty">' + esc(t.noCoupons) + '</div>'; return; }
+  if (!cps.length) {
+    cl.innerHTML = '<div class="empty">' + esc(t.noCoupons) + '</div>';
+    return;
+  }
   cl.innerHTML = cps.map(function (c) {
     return '<button class="cp-item' + (c.used ? ' used' : '') + '" type="button" data-coupon="' + esc(c.id) + '">' +
       '<span class="tk-ico" style="border-radius:10px;border:2px solid #1E2433;background:' + c.color + ';width:42px;height:42px;flex:none">' + ic(c.icon) + '</span>' +
@@ -6922,7 +7528,7 @@ function goBack() {
 }
 function goTab(tabName) {
   if (tabName === 'monsters') { showKid('monsters', { tab: true }); return; }
-  if (tabName === 'rewards') { showKid('rewards', { tab: true }); return; }
+  if (tabName === 'rewards') { App.rewSeg = 'rewards'; showKid('rewards', { tab: true }); return; }
   goHome();
 }
 
@@ -6946,6 +7552,13 @@ function bindStatic() {
     toast(T().topicLockedToast);
   });
   document.getElementById('btnCharms').addEventListener('click', function () { openCollection('charms'); });
+  var rsegs = document.querySelectorAll('#rewSeg [data-rewseg]');
+  for (var rs = 0; rs < rsegs.length; rs++) rsegs[rs].addEventListener('click', function () {
+    sfx('tap');
+    App.rewSeg = this.getAttribute('data-rewseg');
+    renderRewards();
+    window.scrollTo(0, 0);
+  });
   var ktr = document.getElementById('btnKidTrophy'); if (ktr) ktr.addEventListener('click', function () { openTrophy(); });
   var tmod = document.getElementById('trophyModal'); if (tmod) tmod.addEventListener('click', function (e) { if (e.target === this) closeTrophy(); });
 
