@@ -96,8 +96,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @keyframes petBoop{0%{transform:scale(1)}40%{transform:scale(1.08,.92)}70%{transform:scale(.97,1.05)}100%{transform:scale(1)}}
 .pet-bubble{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--k-paper);border:var(--k-line);border-radius:16px;padding:5px 12px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--k-ink);white-space:nowrap;animation:bubbleIn .18s ease-out;pointer-events:none}
 @keyframes bubbleIn{from{opacity:0;transform:translateX(-50%) translateY(4px) scale(.9)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-.pet-meta{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;font-size:14px;margin-top:-4px}
-.xpbar{width:124px;height:12px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);overflow:hidden}
+.pet-meta{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;font-size:14px;margin-top:-4px;max-width:100%}
+#petLv{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xpbar{width:124px;flex:0 1 124px;min-width:44px;height:12px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);overflow:hidden}
 .xpbar i{display:block;height:100%;background:var(--k-mint);border-radius:999px;transition:width .4s}
 
 .cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:78px;border:2px solid var(--k-ink);border-radius:24px;background:var(--k-amber);box-shadow:0 5px 0 var(--k-ink);font-family:var(--k-font);font-weight:700;font-size:22px;padding:10px 16px;line-height:1.15;color:var(--k-ink)}
@@ -727,6 +728,44 @@ button.kid-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)
 .sb-sheet-shield{width:84px;height:96px;display:block;margin:0 auto}
 .sb-sheet-status{font-size:15px;font-weight:700;color:#17694A;text-align:center}
 .sb-sheet-status.locked{color:#556173}
+
+/* ============================================================ SEASON 2 — pet evolution · monster star rank · badge progress */
+/* pet 4-stage evolution (Hatchling → Buddy → Hero → Master) */
+.pet-aura{transform-box:fill-box;transform-origin:50% 50%;animation:petAura 2.4s ease-in-out infinite}
+@keyframes petAura{0%,100%{opacity:.14;transform:scale(.96)}50%{opacity:.32;transform:scale(1.03)}}
+.pet-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:petTwinkle 1.8s ease-in-out infinite}
+.pet-twinkle.t2{animation-delay:.7s}
+@keyframes petTwinkle{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:1;transform:scale(1.1)}}
+.pet-wrap.evolved .pet-svg{animation:petEvolve .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes petEvolve{0%{transform:scale(.86) rotate(-4deg)}35%{transform:scale(1.12) rotate(3deg)}65%{transform:scale(.97)}100%{transform:scale(1)}}
+.ev-spark{position:absolute;top:38%;z-index:4;font-size:22px;font-weight:700;line-height:1;pointer-events:none;animation:evSpark 1s ease-out both}
+@keyframes evSpark{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-56px) scale(1.25) rotate(18deg)}}
+/* monster star rank pips on the card tile */
+.mon-starpips{position:absolute;left:6px;top:8px;display:inline-flex;align-items:center;gap:1px;padding:2px 5px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);z-index:2}
+.mon-starpips .ic{width:12px;height:12px;stroke-width:2.2}
+.mon-starpips .ic.on{fill:var(--k-amber);stroke:var(--k-ink)}
+.mon-starpips .ic.off{fill:#E7E1D4;stroke:#9AA3B2}
+.mon-starpips.big{position:static;padding:3px 8px;gap:2px}
+.mon-starpips.big .ic{width:20px;height:20px}
+.rematch-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-amber);font-size:11.5px;font-weight:700;line-height:1.1;box-shadow:0 2px 0 var(--k-ink);white-space:nowrap;animation:rematchPulse 1.4s ease-in-out infinite}
+.rematch-pill .ic{width:12px;height:12px}
+@keyframes rematchPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.mon-card .rank-btn{flex-direction:column;gap:1px;font-size:12.5px;font-weight:700;line-height:1.15;padding:5px 6px;white-space:normal}
+.rank-stars{font-size:13px;line-height:1.1}
+.mon-card .rank-btn span{font-size:11.5px;font-weight:600;opacity:.82}
+.battle-rank{padding:2px 8px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-amber);font-size:12.5px;font-weight:700;opacity:1}
+#battleWinStars{display:flex;justify-content:center;margin-top:2px}
+.mon-starpips.win-pips{position:static;padding:3px 10px;gap:3px}
+.mon-starpips.win-pips .ic{width:20px;height:20px}
+.mon-sheet-rank{display:flex;align-items:center;justify-content:center;gap:8px}
+.mon-sheet-rank b{font-size:18px;font-variant-numeric:tabular-nums}
+.mon-sheet-next{font-size:17px !important;font-weight:700 !important;opacity:1 !important;text-align:center}
+/* long-term badge progress in the badge detail sheet */
+.sb-sheet-prog{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border:2px solid var(--k-ink);border-radius:14px;background:var(--k-paper)}
+.sb-prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.sb-prog-top b{font-variant-numeric:tabular-nums}
+.sb-prog-bar{height:10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-bg2);overflow:hidden}
+.sb-prog-bar i{display:block;height:100%;background:var(--k-amber);border-radius:999px}
 </style>
 </head>
 <body class="kid-body">
@@ -1015,7 +1054,8 @@ const LOCALE_CONFIG = {
       questTitle: "Today's Quest", questPractice: 'Practice',
       questCta: "Today's Quest · 10 Qs", questCtaDone: 'Quest Complete! ✓',
       chanceCard: 'Ask a Grown-Up', flashCard: '1-Min Flashcards', flashSub: 'Beat the clock!',
-      streakAria: '{n}-day streak', petLv: 'Lv {n} · {a}/{b} XP', petAria: 'Pet — tap me',
+      streakAria: '{n}-day streak', petLv: 'Lv {n} · {stage} · {a}/{b} XP', petAria: 'Pet — tap me',
+      petStages: ['Hatchling', 'Buddy', 'Hero', 'Master'], petEvolved: 'Your pet evolved to {stage}!',
       petSays: ['Hi there!', 'You rock!', "Let's go!", 'High five!', 'Ready?'],
       thinkFirst: 'Think first…', pickHint: 'Pick your answer!',
       readAloud: 'Read Aloud', ttsNA: 'Read aloud is not available here.',
@@ -1059,7 +1099,7 @@ const LOCALE_CONFIG = {
       },
       cards: {
         title: 'My Cards', sectionTitle: 'My Cards', sub: 'Collect shiny trading cards as you learn!',
-        viewerTag: 'Trading Card', viewerNo: '#{n}', close: 'Close', lockedTag: 'LOCKED', count: '{n}/6',
+        viewerTag: 'Trading Card', viewerNo: '#{n}', close: 'Close', lockedTag: 'LOCKED', count: '{n}/12',
         rarityNames: { common: 'COMMON', rare: 'RARE', epic: 'EPIC', holo: 'HOLO' },
         statNames: { PWR: 'PWR', SPD: 'SPD', DEF: 'DEF', LUCK: 'LUCK', INT: 'INT' },
         starsAria: '{n} of 4 stars', starsName: 'Stars', statPrefix: '',
@@ -1069,7 +1109,13 @@ const LOCALE_CONFIG = {
           monster: { name: 'Monster Guard', how: 'Defeat a Mistake Monster' },
           coupon: { name: 'Golden Ticket', how: 'Redeem your first reward' },
           streak: { name: 'Flame Crown', how: 'Keep a 3-day streak' },
-          topic: { name: 'Explorer Map', how: 'Finish a Pick Your Topic round' }
+          topic: { name: 'Explorer Map', how: 'Finish a Pick Your Topic round' },
+          streak14: { name: 'Two-Week Torch', how: 'Keep a 14-day streak' },
+          streak30: { name: 'Month Master', how: 'Keep a 30-day streak' },
+          q100: { name: 'Hundred Hero', how: 'Answer 100 questions' },
+          q300: { name: 'Triple Century', how: 'Answer 300 questions' },
+          mon6: { name: 'Monster Slayer', how: 'Defeat 6 Mistake Monsters' },
+          mon12: { name: 'Monster King', how: 'Defeat all 12 Mistake Monsters' }
         }
       },
       wchal: {
@@ -1092,8 +1138,8 @@ const LOCALE_CONFIG = {
         saveFail: 'Could not save the image.', close: 'Close', brand: 'Study Hero US', awardTitle: 'Weekly Award'
       },
       badges: {
-        title: 'Shield Badges', count: '{n}/12', close: 'Close', earned: 'Earned ✓', locked: 'Not earned yet',
-        howLabel: 'How to earn', sheetAria: 'Badge details',
+        title: 'Shield Badges', count: '{n}/20', close: 'Close', earned: 'Earned ✓', locked: 'Not earned yet',
+        howLabel: 'How to earn', sheetAria: 'Badge details', progressLabel: 'Progress',
         items: {
           first: { name: 'First Step', how: 'Answer your first question correctly' },
           quest: { name: 'Quest Clear', how: 'Finish Today’s Quest once' },
@@ -1106,7 +1152,15 @@ const LOCALE_CONFIG = {
           combo5: { name: '5-in-a-Row', how: 'Get 5 correct answers in a row' },
           perfect: { name: 'Perfect 10', how: 'Get 10 out of 10 in a Quest or Mix' },
           flash: { name: 'Card Runner', how: 'Finish a 1-Min Flashcards round' },
-          coupon: { name: 'First Reward', how: 'Redeem your first reward' }
+          coupon: { name: 'First Reward', how: 'Redeem your first reward' },
+          streak14: { name: '14-Day Flame', how: 'Keep a 14-day streak' },
+          streak30: { name: '30-Day Flame', how: 'Keep a 30-day streak' },
+          wchal2: { name: 'Week Champ ×2', how: 'Win 2 Weekly Challenges' },
+          wchal4: { name: 'Week Champ ×4', how: 'Win 4 Weekly Challenges' },
+          math50: { name: 'Math 50', how: 'Answer 50 Math questions' },
+          mix5: { name: 'Mix Master ×5', how: 'Finish 5 Bonus Mix rounds' },
+          flash5: { name: 'Flash 5', how: 'Finish 5 1-Min Flashcard rounds' },
+          mon6: { name: 'Monster Squad 6', how: 'Defeat 6 Mistake Monsters' }
         }
       },
       flashTap: 'Tap to flip', flashGotIt: 'Got It!', flashAgain: 'Practice Again',
@@ -1120,8 +1174,14 @@ const LOCALE_CONFIG = {
       lockedName: '???', unknown: 'Not found yet', battleBtn: 'Battle',
       battleTitle: 'Monster Battle', battleSub: 'Answer right to hit!',
       battleHit: 'Hit! {n} more to go', battleWrong: 'Grr! Try again', battleWinTitle: 'DEFEATED!',
-      battleRewardLine: '+20 Bonus XP', battleAwesome: 'Awesome!',
+      battleRewardLine: '+20 Bonus XP', battleAwesome: 'Awesome!', bonusXp: '+{n} Bonus XP',
       defeatedStamp: 'DEFEATED', hpLabel: 'HP', defeatedTag: 'Defeated',
+      rematchReady: 'Rematch Ready!', rematchBtn: 'Rematch',
+      nextRematch: 'Next rematch in {n} days', nextRematch1: 'Next rematch in 1 day',
+      maxRank: 'Max rank', maxRankLine: 'Max rank ★3/3 — all rematches won!',
+      rematchHow: 'Win a rematch to rank up to ★{n}!', maxRankHow: 'This monster reached the top rank ★3!',
+      starRankAria: 'Star rank {n} of 3', celRematch: 'REMATCH WIN! ★{n}', rematchCheer: 'RANK UP! ★{n}/3',
+      rematchToast: '★{n} {monster} · +{x} Bonus XP · +3 coins',
       rewardsTitle: 'Rewards', weeklyLimit: 'Weekly limit', left: 'left',
       limitReached: 'Weekly limit reached', needMore: 'Need {n} more', redeemBtn: 'Redeem', limitBtn: 'Limit Reached',
       redeemConfirm: 'Redeem for {n} coins?', redeemAfter: "You'll have {n} coins left.",
@@ -1273,7 +1333,8 @@ const LOCALE_CONFIG = {
       questTitle: '오늘의 퀘스트', questPractice: '연습',
       questCta: '오늘의 퀘스트 · 10문제', questCtaDone: '퀘스트 완료! ✓',
       chanceCard: '어른 찬스', flashCard: '1분 플래시카드', flashSub: '1분 안에 도전!',
-      streakAria: '{n}일 연속', petLv: '레벨 {n} · {a}/{b} XP', petAria: '펫 — 탭해 보세요',
+      streakAria: '{n}일 연속', petLv: '레벨 {n} · {stage} · {a}/{b} XP', petAria: '펫 — 탭해 보세요',
+      petStages: ['해츨링', '버디', '히어로', '마스터'], petEvolved: '펫이 {stage}(으)로 진화했어요!',
       petSays: ['안녕!', '멋져!', '가자!', '하이파이브!', '준비됐지?'],
       thinkFirst: '잠깐 생각해 봐…', pickHint: '정답을 골라 봐!',
       readAloud: '읽어 주기', ttsNA: '이 기기에서는 읽어주기를 쓸 수 없어요.',
@@ -1317,7 +1378,7 @@ const LOCALE_CONFIG = {
       },
       cards: {
         title: '내 카드', sectionTitle: '내 카드', sub: '공부할수록 반짝이는 트레이딩 카드를 모아요!',
-        viewerTag: '트레이딩 카드', viewerNo: '#{n}', close: '닫기', lockedTag: '봉인', count: '{n}/6',
+        viewerTag: '트레이딩 카드', viewerNo: '#{n}', close: '닫기', lockedTag: '봉인', count: '{n}/12',
         rarityNames: { common: '일반', rare: '레어', epic: '에픽', holo: '홀로' },
         statNames: { PWR: '힘', SPD: '속도', DEF: '방어', LUCK: '행운', INT: '지능' },
         starsAria: '별 4개 중 {n}개', starsName: '별 등급', statPrefix: '',
@@ -1327,7 +1388,13 @@ const LOCALE_CONFIG = {
           monster: { name: '몬스터 가드', how: '실수 몬스터를 격파하면 열려요' },
           coupon: { name: '황금 티켓', how: '첫 보상을 교환하면 열려요' },
           streak: { name: '불꽃 왕관', how: '3일 연속으로 출석하면 열려요' },
-          topic: { name: '탐험 지도', how: '자유 주제 라운드를 끝내면 열려요' }
+          topic: { name: '탐험 지도', how: '자유 주제 라운드를 끝내면 열려요' },
+          streak14: { name: '2주 횃불', how: '14일 연속 출석하면 열려요' },
+          streak30: { name: '한 달 마스터', how: '30일 연속 출석하면 열려요' },
+          q100: { name: '백 문제 히어로', how: '문제를 100개 풀면 열려요' },
+          q300: { name: '300 클럽', how: '문제를 300개 풀면 열려요' },
+          mon6: { name: '몬스터 슬레이어', how: '실수 몬스터 6마리를 격파하면 열려요' },
+          mon12: { name: '몬스터 킹', how: '실수 몬스터 12마리를 모두 격파하면 열려요' }
         }
       },
       wchal: {
@@ -1350,8 +1417,8 @@ const LOCALE_CONFIG = {
         saveFail: '이미지를 저장하지 못했어요.', close: '닫기', brand: 'Study Hero US', awardTitle: '주간 상장'
       },
       badges: {
-        title: '방패 배지', count: '{n}/12', close: '닫기', earned: '획득 ✓', locked: '아직 없음',
-        howLabel: '얻는 방법', sheetAria: '배지 설명',
+        title: '방패 배지', count: '{n}/20', close: '닫기', earned: '획득 ✓', locked: '아직 없음',
+        howLabel: '얻는 방법', sheetAria: '배지 설명', progressLabel: '진행도',
         items: {
           first: { name: '첫 걸음', how: '첫 문제를 맞히면 얻어요' },
           quest: { name: '퀘스트 클리어', how: '오늘의 퀘스트를 1번 완료하면 얻어요' },
@@ -1364,7 +1431,15 @@ const LOCALE_CONFIG = {
           combo5: { name: '5연속 정답', how: '5문제 연속으로 맞히면 얻어요' },
           perfect: { name: '만점 10', how: '퀘스트나 믹스에서 10문제를 모두 맞히면 얻어요' },
           flash: { name: '카드 러너', how: '1분 플래시카드를 1번 완료하면 얻어요' },
-          coupon: { name: '첫 보상', how: '첫 보상을 교환하면 얻어요' }
+          coupon: { name: '첫 보상', how: '첫 보상을 교환하면 얻어요' },
+          streak14: { name: '14일 불꽃', how: '14일 연속 출석하면 얻어요' },
+          streak30: { name: '30일 불꽃', how: '30일 연속 출석하면 얻어요' },
+          wchal2: { name: '주간 챔피언 ×2', how: '주간 챌린지를 2번 달성하면 얻어요' },
+          wchal4: { name: '주간 챔피언 ×4', how: '주간 챌린지를 4번 달성하면 얻어요' },
+          math50: { name: '수학 50', how: '수학 문제를 50개 풀면 얻어요' },
+          mix5: { name: '믹스 마스터 ×5', how: '랜덤 믹스를 5번 끝내면 얻어요' },
+          flash5: { name: '플래시 5', how: '1분 플래시카드를 5번 끝내면 얻어요' },
+          mon6: { name: '몬스터 6', how: '실수 몬스터 6마리를 격파하면 얻어요' }
         }
       },
       flashTap: '탭해서 뒤집기', flashGotIt: '알겠어!', flashAgain: '다시 연습',
@@ -1378,8 +1453,14 @@ const LOCALE_CONFIG = {
       lockedName: '???', unknown: '아직 못 만났어요', battleBtn: '배틀',
       battleTitle: '몬스터 배틀', battleSub: '맞히면 명중!',
       battleHit: '명중! {n}번 더 남았어!', battleWrong: '으르렁! 다시 도전!', battleWinTitle: '격파!',
-      battleRewardLine: '+20 보너스 XP', battleAwesome: '좋아!',
+      battleRewardLine: '+20 보너스 XP', battleAwesome: '좋아!', bonusXp: '+{n} 보너스 XP',
       defeatedStamp: '격파', hpLabel: '체력', defeatedTag: '격파 완료',
+      rematchReady: '재도전 가능!', rematchBtn: '재도전',
+      nextRematch: '다음 재도전 {n}일 후', nextRematch1: '다음 재도전 1일 후',
+      maxRank: '최고 등급', maxRankLine: '최고 등급 ★3/3 — 모든 재도전을 이겼어요!',
+      rematchHow: '재도전에서 이기면 ★{n}(으)로 승급해요!', maxRankHow: '이 몬스터는 최고 등급 ★3에 도달했어요!',
+      starRankAria: '별 등급 3개 중 {n}개', celRematch: '재도전 승리! ★{n}', rematchCheer: '등급 업! ★{n}/3',
+      rematchToast: '★{n} {monster}! +{x} 보너스 XP · +3 코인',
       rewardsTitle: '보상', weeklyLimit: '주간 한도', left: '개 남음',
       limitReached: '주간 한도 도달', needMore: '코인 {n}개 더 필요', redeemBtn: '교환', limitBtn: '이번 주 완료',
       redeemConfirm: '코인 {n}개로 교환할까요?', redeemAfter: '교환하면 코인 {n}개가 남아요.',
@@ -1750,33 +1831,65 @@ function currentStreak() {
 }
 
 /* ---------- pet ---------- */
-function petStage() { return Math.min(2, Math.floor(getXp() / 100)); }
+/* Season 2 — 4 evolution stages by cumulative XP:
+   0 Hatchling (0–99) · 1 Buddy (100–299) · 2 Hero (300–699) · 3 Master (700+) */
+function petStage() { var xp = getXp(); return xp >= 700 ? 3 : (xp >= 300 ? 2 : (xp >= 100 ? 1 : 0)); }
 function petLevel() { return 1 + Math.floor(getXp() / 100); }
 function petSVG() {
   var stage = petStage();
   var pal = [
     { body: '#34C78A', belly: '#E3F8EF' },
     { body: '#4A9DFF', belly: '#E3F0FF' },
-    { body: '#FFB830', belly: '#FFF1D0' }
+    { body: '#FFB830', belly: '#FFF1D0' },
+    { body: '#8B7CF6', belly: '#EFEBFF' }
   ][stage];
   var doneToday = getDaily(today()).questDone;
   var mouth = doneToday ? 'M82 132 Q100 152 118 132' : 'M88 134 Q100 145 112 134';
+  var aura = '';
+  if (stage === 3) aura = '<circle class="pet-aura" cx="100" cy="120" r="88" fill="#FFD166" opacity=".22"/>';
   var acc = '';
   if (stage === 0) {
-    acc = '<path d="M100 68 Q98 46 114 38 Q122 54 108 68 Z" fill="#34C78A" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>';
+    /* Hatchling — sprout + cracked eggshell bottom */
+    acc = '<path d="M100 68 Q98 46 114 38 Q122 54 108 68 Z" fill="#34C78A" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path class="pet-shell" d="M42 146 L58 134 L72 147 L86 133 L100 148 L114 133 L128 147 L142 134 L158 146 Q152 178 100 178 Q48 178 42 146 Z" fill="#FFF9F0" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path d="M58 134 L62 146 M86 133 L88 146 M114 133 L112 146 M142 134 L138 146" fill="none" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>';
   } else if (stage === 1) {
-    acc = '<path d="M100 70 Q90 42 74 38 Q74 58 95 71 Z" fill="#34C78A" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
-          '<path d="M100 70 Q110 42 126 38 Q126 58 105 71 Z" fill="#34C78A" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>';
+    /* Buddy — two upright ears */
+    acc = '<path d="M86 74 Q76 40 58 30 Q60 58 82 78 Z" fill="' + pal.body + '" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path d="M84 68 Q77 47 67 40 Q68 56 82 71 Z" fill="#FFD9E2"/>' +
+          '<path d="M114 74 Q124 40 142 30 Q140 58 118 78 Z" fill="' + pal.body + '" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path d="M116 68 Q123 47 133 40 Q132 56 118 71 Z" fill="#FFD9E2"/>';
+  } else if (stage === 2) {
+    /* Hero — crown + red scarf & cape + brighter sparkle */
+    acc = '<path class="pet-crown" d="M70 72 L78 42 L92 60 L100 34 L108 60 L122 42 L130 72 Z" fill="#FFB830" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<circle cx="100" cy="64" r="4.6" fill="#FF6B6B" stroke="#1E2433" stroke-width="2.6"/>' +
+          '<path class="pet-scarf" d="M58 146 Q100 164 142 146 L138 158 Q100 176 62 158 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path class="pet-cape" d="M138 152 Q170 150 180 170 Q154 176 134 164 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>';
   } else {
-    acc = '<path d="M70 72 L78 42 L92 60 L100 34 L108 60 L122 42 L130 72 Z" fill="#FFB830" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
-          '<circle cx="100" cy="64" r="4.6" fill="#FF6B6B" stroke="#1E2433" stroke-width="2.6"/>';
+    /* Master — golden halo + crown crest + robe & cape + aura shimmer */
+    acc = '<ellipse class="pet-halo" cx="100" cy="42" rx="40" ry="11" fill="none" stroke="#FFD166" stroke-width="6"/>' +
+          '<path class="pet-crown" d="M66 74 L74 40 L90 58 L100 28 L110 58 L126 40 L134 74 Z" fill="#FFB830" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<circle cx="100" cy="60" r="5.4" fill="#FF6B6B" stroke="#1E2433" stroke-width="2.6"/>' +
+          '<circle cx="79" cy="64" r="3.4" fill="#4A9DFF" stroke="#1E2433" stroke-width="2"/>' +
+          '<circle cx="121" cy="64" r="3.4" fill="#34C78A" stroke="#1E2433" stroke-width="2"/>' +
+          '<path class="pet-scarf" d="M56 146 Q100 166 144 146 L140 160 Q100 180 60 160 Z" fill="#FFB830" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>' +
+          '<path class="pet-cape" d="M140 154 Q172 152 182 170 Q154 178 134 166 Z" fill="#FFB830" stroke="#1E2433" stroke-width="5" stroke-linejoin="round"/>';
   }
-  var bellyDeco = stage === 2 ? '<path d="M100 136 l4.4 8.8 9.7 1.2 -7 6.8 1.7 9.6 -8.8-4.7 -8.8 4.7 1.7-9.6 -7-6.8 9.7-1.2z" fill="#FFB830" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' : '';
+  var bellyDeco = stage >= 2 ? '<path d="M100 136 l4.4 8.8 9.7 1.2 -7 6.8 1.7 9.6 -8.8-4.7 -8.8 4.7 1.7-9.6 -7-6.8 9.7-1.2z" fill="#FFB830" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' : '';
   var sparkle = doneToday
     ? '<path d="M162 64 l3 6.5 6.5 3 -6.5 3 -3 6.5 -3-6.5 -6.5-3 6.5-3z" fill="#FFB830" stroke="#1E2433" stroke-width="2.4" stroke-linejoin="round"/>' +
       '<path d="M34 86 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2-4.8 -4.8-2.2 4.8-2.2z" fill="#FF6B6B" stroke="#1E2433" stroke-width="2" stroke-linejoin="round"/>'
     : '';
-  return '<svg class="pet-svg" viewBox="0 0 200 200" role="img" aria-hidden="true">' +
+  if (stage >= 2) {
+    sparkle += '<path class="pet-twinkle" d="M30 62 l2.8 6 6 2.8 -6 2.8 -2.8 6 -2.8-6 -6-2.8 6-2.8z" fill="#FFF1D0" stroke="#1E2433" stroke-width="2.2" stroke-linejoin="round"/>';
+  }
+  if (stage === 3) {
+    sparkle += '<path class="pet-twinkle t2" d="M168 92 l3.4 7.2 7.2 3.4 -7.2 3.4 -3.4 7.2 -3.4-7.2 -7.2-3.4 7.2-3.4z" fill="#FFD166" stroke="#1E2433" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle class="pet-twinkle t2" cx="26" cy="118" r="4.4" fill="#FFD166" stroke="#1E2433" stroke-width="2"/>' +
+      '<circle class="pet-twinkle" cx="176" cy="132" r="3.6" fill="#FF8FB1" stroke="#1E2433" stroke-width="2"/>';
+  }
+  return '<svg class="pet-svg pet-s' + stage + '" viewBox="0 0 200 200" role="img" aria-hidden="true">' +
+    aura +
     '<ellipse cx="100" cy="186" rx="64" ry="10" fill="#1E2433" opacity=".12"/>' +
     '<ellipse cx="76" cy="176" rx="17" ry="10" fill="' + pal.body + '" stroke="#1E2433" stroke-width="5"/>' +
     '<ellipse cx="124" cy="176" rx="17" ry="10" fill="' + pal.body + '" stroke="#1E2433" stroke-width="5"/>' +
@@ -1949,7 +2062,7 @@ function monsterSVG(def) {
 function getMonster(sid) {
   var m = StorageService.get(KEYS.monster(sid), null);
   if (!m || typeof m !== 'object') return null;
-  return Object.assign({ id: sid, hp: 2, maxHp: 2, qid: null, hits: 0, defeated: false, addedAt: 0, defeatedAt: 0, defeatedDay: null }, m);
+  return Object.assign({ id: sid, hp: 2, maxHp: 2, qid: null, hits: 0, defeated: false, addedAt: 0, defeatedAt: 0, defeatedDay: null, stars: 1, rematchAt: 0 }, m);
 }
 function saveMonster(m) { StorageService.set(KEYS.monster(m.id), m); }
 function registerMistake(q) {
@@ -1968,10 +2081,62 @@ function hitMonster(sid) {
   if (!m || m.defeated) return null;
   m.hits = (m.hits || 0) + 1;
   m.hp = Math.max(0, (m.maxHp || 2) - m.hits);
-  if (m.hp <= 0) { m.hp = 0; m.defeated = true; m.defeatedAt = Date.now(); m.defeatedDay = today(); }
+  if (m.hp <= 0) {
+    var now = Date.now();
+    m.hp = 0; m.defeated = true; m.defeatedAt = now; m.defeatedDay = today();
+    m.stars = 1;                                  /* first defeat = ★1 */
+    m.rematchAt = now + MON_REMATCH_AFTER[1] * MON_DAY_MS;   /* ★1 → ★2 after 3 days */
+  }
   saveMonster(m);
   if (m.defeated && typeof onMonsterDefeated === 'function') onMonsterDefeated();
   return m;
+}
+
+/* ---------- Season 2: Mistake Monster star rank (★1 → ★2 → ★3) ----------
+   ★1 → ★2 after 3 days, ★2 → ★3 after 7 days. Older saves without stars/rematchAt
+   read as ★1 with the rematch due 3 days after defeatedAt (or defeatedDay). */
+const MON_DAY_MS = 86400000;
+const MON_REMATCH_AFTER = { 1: 3, 2: 7 };   /* days to wait before the next rematch, keyed by current stars */
+function monsterStars(m) {
+  var s = (m && typeof m.stars === 'number' && isFinite(m.stars)) ? Math.floor(m.stars) : 1;
+  return Math.max(1, Math.min(3, s));
+}
+function monsterDefeatedTime(m) {
+  if (m.defeatedAt) return m.defeatedAt;
+  if (m.defeatedDay) { var d = parseDate(m.defeatedDay); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime(); }
+  return 0;
+}
+function monsterRematchAt(m) {
+  var stars = monsterStars(m);
+  if (stars >= 3) return 0;
+  if (typeof m.rematchAt === 'number' && m.rematchAt > 0) return m.rematchAt;
+  var base = monsterDefeatedTime(m) || Date.now();
+  return base + MON_REMATCH_AFTER[stars] * MON_DAY_MS;
+}
+function monsterRematchState(m) {
+  var stars = monsterStars(m);
+  if (stars >= 3) return { stars: 3, ready: false, maxed: true, days: 0, rematchAt: 0 };
+  var at = monsterRematchAt(m);
+  var left = at - Date.now();
+  if (left <= 0) return { stars: stars, ready: true, maxed: false, days: 0, rematchAt: at };
+  return { stars: stars, ready: false, maxed: false, days: Math.ceil(left / MON_DAY_MS), rematchAt: at };
+}
+/* a rematch victory: ★1 → ★2 (+20 Bonus XP) or ★2 → ★3 (+30 Bonus XP), +3 coins */
+function winRematch(sid) {
+  var m = getMonster(sid);
+  if (!m || !m.defeated) return null;
+  var rs = monsterRematchState(m);
+  if (!rs.ready) return null;
+  var old = rs.stars;
+  var next = Math.min(3, old + 1);
+  var now = Date.now();
+  m.stars = next;
+  m.hp = 0; m.hits = m.maxHp || 2;
+  m.defeated = true;
+  m.defeatedAt = now; m.defeatedDay = today();
+  m.rematchAt = MON_REMATCH_AFTER[next] ? (now + MON_REMATCH_AFTER[next] * MON_DAY_MS) : 0;
+  saveMonster(m);
+  return { sid: sid, prev: old, stars: next, xp: next === 2 ? 20 : 30, coins: 3, rematchAt: m.rematchAt };
 }
 function listMonsterRecords() {
   return MONSTERS.map(function (def) { return { def: def, rec: getMonster(def.id) }; });
@@ -2691,6 +2856,28 @@ function renderKidBar() {
   });
 }
 
+/* Season 2 — pet evolution sparkle burst on the home stage (decorative only) */
+function petEvolveFX() {
+  var wrap = document.getElementById('petWrap');
+  if (wrap) {
+    wrap.classList.remove('evolved'); void wrap.offsetWidth; wrap.classList.add('evolved');
+    setTimeout(function () { var w = document.getElementById('petWrap'); if (w) w.classList.remove('evolved'); }, 1600);
+  }
+  var stageEl = document.querySelector('#scr-home .pet-stage');
+  if (!stageEl) return;
+  for (var i = 0; i < 6; i++) {
+    var s = document.createElement('span');
+    s.className = 'ev-spark';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = i % 2 ? '★' : '✦';
+    s.style.left = (18 + i * 13) + '%';
+    s.style.animationDelay = (i * 90) + 'ms';
+    s.style.color = i % 3 === 0 ? '#FFB830' : (i % 3 === 1 ? '#FF8FB1' : '#34C78A');
+    stageEl.appendChild(s);
+    (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 1400 + i * 90); })(s);
+  }
+}
+
 function petBoop() {
   var mood = PET_MOODS[Math.floor(Math.random() * PET_MOODS.length)];
   sfx('boing');
@@ -2735,9 +2922,24 @@ function renderHome() {
   // pet
   document.getElementById('petWrap').innerHTML = petSVG();
   document.getElementById('petBtn').setAttribute('aria-label', t.petAria);
-  var xp = getXp(); var lv = petLevel(); var inLv = xp % 100;
-  document.getElementById('petLv').textContent = fmt(t.petLv, { n: lv, a: inLv, b: 100 });
+  var xp = getXp(); var lv = petLevel(); var inLv = xp % 100; var pstage = petStage();
+  var stageNames = t.petStages || [];
+  document.getElementById('petLv').textContent = fmt(t.petLv, { n: lv, stage: stageNames[pstage] || '', a: inLv, b: 100 });
   document.getElementById('xpFill').style.width = Math.max(4, inLv) + '%';
+  /* Season 2 pet evolution: when a kid's XP crosses into a new stage, celebrate right on Home (no storage writes) */
+  if (!App._petStageSeen) App._petStageSeen = {};
+  var petKid = StorageService.activeKid;
+  var petSeen = App._petStageSeen[petKid];
+  if (typeof petSeen !== 'number') {
+    App._petStageSeen[petKid] = pstage;
+  } else if (pstage > petSeen) {
+    App._petStageSeen[petKid] = pstage;
+    petEvolveFX();
+    toast(fmt(t.petEvolved, { stage: stageNames[pstage] || '' }));
+    sfx('win');
+  } else if (pstage < petSeen) {
+    App._petStageSeen[petKid] = pstage;
+  }
   // CTA
   var dailyDone = !!getDaily(today()).questDone;
   var cta = document.getElementById('btnQuest');
@@ -3104,6 +3306,7 @@ function finishQuest(q) {
   q.done = true; q.finishedAt = Date.now();
   var mode = modeOf(q);
   if (mode === 'mix') {
+    bumpMixRounds();
     var dm = getDaily(today());
     if (!dm.mixDone) {
       /* first Bonus Mix of the day → +25 bonus coins, +30 bonus XP, full-screen celebration */
@@ -4058,7 +4261,7 @@ function renderTopic() {
      cards → shu:<kid>:cards   { owned: ['quest', 'mix', …] }
    ============================================================ */
 const CHARM_ORDER = ['star', 'blossom', 'bungeo', 'tteok', 'pouch', 'moon'];
-const CARD_ORDER = ['quest', 'mix', 'monster', 'coupon', 'streak', 'topic'];
+const CARD_ORDER = ['quest', 'mix', 'monster', 'coupon', 'streak', 'topic', 'streak14', 'streak30', 'q100', 'q300', 'mon6', 'mon12'];
 
 const CHARM_ART = {
   star: '<svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">' +
@@ -4146,6 +4349,62 @@ const CARD_ART = {
     '<circle cx="50" cy="50" r="33" fill="#E2F7F5" stroke="#1E2433" stroke-width="2.8"/>' +
     '<path d="M50 17 L57 43 L83 50 L57 57 L50 83 L43 57 L17 50 L43 43 Z" fill="#2EC4B6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
     '<circle cx="50" cy="50" r="6.5" fill="#FFB830" stroke="#1E2433" stroke-width="2.8"/>' +
+  '</svg>',
+  /* Season 2 milestone cards #007–#012 (original flat art; number roundel bottom-right) */
+  streak14: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M44 15 Q52 26 58 34 Q67 43 63 55 Q58 69 45 69 Q32 69 27 55 Q22 43 30 33 Q34 39 37 35 Q39 24 44 15 Z" fill="#FF8A3D" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M45 43 Q50 49 48 56 Q46 61 42 60 Q37 58 39 52 Q41 47 45 43 Z" fill="#FFE27A" stroke="#1E2433" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="74" cy="72" r="17" fill="#8B7CF6" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="74" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">14</text>' +
+  '</svg>',
+  streak30: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M20 62 L16 30 L32 43 L44 20 L56 43 L72 30 L68 62 Z" fill="#FFB830" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<rect x="20" y="62" width="48" height="9" rx="3" fill="#FFB830" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="44" cy="19" r="4.6" fill="#FF6B6B" stroke="#1E2433" stroke-width="2.6"/>' +
+    '<circle cx="76" cy="74" r="15.5" fill="#34C78A" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="76" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">30</text>' +
+  '</svg>',
+  q100: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<rect x="21" y="19" width="38" height="50" rx="7" fill="#E2F7F5" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M28 31 l4 4 8 -8 M28 45 l4 4 8 -8 M28 59 l4 4 8 -8" fill="none" stroke="#34C78A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="74" cy="72" r="17" fill="#4A9DFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="74" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">100</text>' +
+  '</svg>',
+  q300: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M34 18 h30 v13 a15 15 0 0 1 -30 0 z" fill="#FFB830" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M34 23 h-7 a7.5 7.5 0 0 0 7 8.5 M64 23 h7 a7.5 7.5 0 0 1 -7 8.5" fill="none" stroke="#1E2433" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M49 46 v8 M41 54 h18 l2 12 h-22 z" fill="#FFB830" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<circle cx="76" cy="74" r="15.5" fill="#8B7CF6" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="76" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">300</text>' +
+  '</svg>',
+  mon6: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M24 40 L16 22 L36 33 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M58 40 L66 22 L46 33 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<path d="M20 46 Q20 30 41 30 Q62 30 62 46 V56 Q62 74 41 74 Q20 74 20 56 Z" fill="#FF6B6B" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<circle cx="32" cy="49" r="7.5" fill="#FFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="50" cy="49" r="7.5" fill="#FFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="33.5" cy="50.5" r="3.4" fill="#1E2433"/><circle cx="51.5" cy="50.5" r="3.4" fill="#1E2433"/>' +
+    '<path d="M32 63 Q41 70 50 63" fill="none" stroke="#1E2433" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="76" cy="73" r="16" fill="#2EC4B6" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="76" y="79" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">6</text>' +
+  '</svg>',
+  mon12: '<svg class="pc-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="42" fill="#FFFFFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<path d="M22 34 L26 16 L35 26 L41 12 L47 26 L56 16 L60 34 Z" fill="#FFB830" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M22 44 L14 30 L30 38 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M56 44 L64 30 L48 38 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M18 48 Q18 34 39 34 Q60 34 60 48 V58 Q60 76 39 76 Q18 76 18 58 Z" fill="#8B7CF6" stroke="#1E2433" stroke-width="3.2" stroke-linejoin="round"/>' +
+    '<circle cx="30" cy="51" r="7.5" fill="#FFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="48" cy="51" r="7.5" fill="#FFF" stroke="#1E2433" stroke-width="3"/>' +
+    '<circle cx="31.5" cy="52.5" r="3.4" fill="#1E2433"/><circle cx="49.5" cy="52.5" r="3.4" fill="#1E2433"/>' +
+    '<path d="M30 65 Q39 72 48 65" fill="none" stroke="#1E2433" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="76" cy="73" r="16" fill="#FFB830" stroke="#1E2433" stroke-width="3"/>' +
+    '<text x="76" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2433">12</text>' +
   '</svg>'
 };
 
@@ -4267,6 +4526,20 @@ function syncCollection() {
   if ((streak.count || 0) >= 3) {
     grantCharm('moon'); grantCard('streak');
   }
+  syncCardMilestones();
+}
+/* Season 2 — long-term milestone TCG cards (#007–#012), picked up from saved progress */
+function syncCardMilestones() {
+  if (typeof longProgress !== 'function') return [];
+  var lp = longProgress();
+  var got = [];
+  if (lp.streak >= 14) { if (grantCard('streak14')) got.push('card:streak14'); }
+  if (lp.streak >= 30) { if (grantCard('streak30')) got.push('card:streak30'); }
+  if (lp.totalQ >= 100) { if (grantCard('q100')) got.push('card:q100'); }
+  if (lp.totalQ >= 300) { if (grantCard('q300')) got.push('card:q300'); }
+  if (lp.monDefeated >= 6) { if (grantCard('mon6')) got.push('card:mon6'); }
+  if (lp.monDefeated >= 12) { if (grantCard('mon12')) got.push('card:mon12'); }
+  return got;
 }
 
 /* ---------- home: worn charm + Charms button ---------- */
@@ -4308,14 +4581,20 @@ function charmItemsHTML(cs) {
     '</button>';
   }).join('');
 }
-/* TCG TRADING CARDS — #001 ~ #006: rarity + star grade + mini stat (original art only) */
+/* TCG TRADING CARDS — #001 ~ #012: rarity + star grade + mini stat (original art only) */
 const CARD_META = {
   quest:   { no: '001', rarity: 'common', stars: 1, stat: 'PWR', val: 60 },
   mix:     { no: '002', rarity: 'rare',   stars: 2, stat: 'SPD', val: 75 },
   monster: { no: '003', rarity: 'epic',   stars: 3, stat: 'DEF', val: 85 },
   coupon:  { no: '004', rarity: 'rare',   stars: 2, stat: 'LUCK', val: 80 },
   streak:  { no: '005', rarity: 'holo',   stars: 4, stat: 'PWR', val: 99 },
-  topic:   { no: '006', rarity: 'epic',   stars: 3, stat: 'INT', val: 90 }
+  topic:   { no: '006', rarity: 'epic',   stars: 3, stat: 'INT', val: 90 },
+  streak14: { no: '007', rarity: 'epic',  stars: 3, stat: 'PWR', val: 92 },
+  streak30: { no: '008', rarity: 'holo',  stars: 4, stat: 'PWR', val: 100 },
+  q100:     { no: '009', rarity: 'rare',  stars: 2, stat: 'INT', val: 78 },
+  q300:     { no: '010', rarity: 'epic',  stars: 3, stat: 'INT', val: 95 },
+  mon6:     { no: '011', rarity: 'rare',  stars: 2, stat: 'DEF', val: 80 },
+  mon12:    { no: '012', rarity: 'holo',  stars: 4, stat: 'DEF', val: 100 }
 };
 const CARD_BACK_ART = '<svg class="pc-back-emb" viewBox="0 0 72 72" aria-hidden="true">' +
   '<rect x="4" y="4" width="64" height="64" rx="12" fill="none" stroke="#3D4F78" stroke-width="3"/>' +
@@ -4367,7 +4646,7 @@ function collectionSheetHTML() {
   var tab = App.colTab === 'cards' ? 'cards' : 'charms';
   var seg = '<div class="seg" role="tablist">' +
     '<button class="seg-btn' + (tab === 'charms' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'charms' ? 'true' : 'false') + '" data-seg="charms">' + ic('i-star') + '<span>' + esc(t.charms.tabCharms) + '</span><em>' + cs.owned.length + '/6</em></button>' +
-    '<button class="seg-btn' + (tab === 'cards' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'cards' ? 'true' : 'false') + '" data-seg="cards">' + ic('i-cards') + '<span>' + esc(t.charms.tabCards) + '</span><em>' + ks.owned.length + '/6</em></button>' +
+    '<button class="seg-btn' + (tab === 'cards' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (tab === 'cards' ? 'true' : 'false') + '" data-seg="cards">' + ic('i-cards') + '<span>' + esc(t.charms.tabCards) + '</span><em>' + ks.owned.length + '/' + CARD_ORDER.length + '</em></button>' +
   '</div>';
   var body = tab === 'charms'
     ? '<div class="charm-grid" id="charmGrid">' + charmItemsHTML(cs) + '</div>'
@@ -4838,16 +5117,98 @@ function saveTrophyPNG() {
   return ok;
 }
 
-/* ---------------------------------------------------------- 4) SHIELD BADGES (12) */
-const BADGE_ORDER = ['first', 'quest', 'mix', 'topic', 'streak3', 'streak7', 'wchal', 'monster', 'combo5', 'perfect', 'flash', 'coupon'];
+/* ---------------------------------------------------------- 4) SHIELD BADGES (20: 12 + Season 2 long-term 8) */
+const BADGE_ORDER = ['first', 'quest', 'mix', 'topic', 'streak3', 'streak7', 'wchal', 'monster', 'combo5', 'perfect', 'flash', 'coupon',
+  'streak14', 'streak30', 'wchal2', 'wchal4', 'math50', 'mix5', 'flash5', 'mon6'];
 const BADGE_COLORS = {
   first: '#34C78A', quest: '#FFB830', mix: '#4A9DFF', topic: '#8B7CF6', streak3: '#FF8A3D', streak7: '#FF6B6B',
-  wchal: '#FFB830', monster: '#FF6B6B', combo5: '#2EC4B6', perfect: '#8B7CF6', flash: '#4A9DFF', coupon: '#34C78A'
+  wchal: '#FFB830', monster: '#FF6B6B', combo5: '#2EC4B6', perfect: '#8B7CF6', flash: '#4A9DFF', coupon: '#34C78A',
+  streak14: '#FF8A3D', streak30: '#FF6B6B', wchal2: '#FFB830', wchal4: '#FF8A3D', math50: '#4A9DFF', mix5: '#8B7CF6', flash5: '#2EC4B6', mon6: '#FF6B6B'
 };
 const BADGE_ICONS = {
   first: 'i-star', quest: 'i-check', mix: 'i-shuffle', topic: 'i-grid', streak3: 'i-flame', streak7: 'i-flame',
-  wchal: 'i-crown', monster: 'i-monster', combo5: 'i-bolt', perfect: 'i-medal', flash: 'i-cards', coupon: 'i-ticket'
+  wchal: 'i-crown', monster: 'i-monster', combo5: 'i-bolt', perfect: 'i-medal', flash: 'i-cards', coupon: 'i-ticket',
+  streak14: 'i-flame', streak30: 'i-flame', wchal2: 'i-crown', wchal4: 'i-crown', math50: 'i-calc', mix5: 'i-shuffle', flash5: 'i-cards', mon6: 'i-monster'
 };
+
+/* ---------- Season 2 — long-term progress (computed from saved keys only) ----------
+   totalQ / mathQ   → daily.answered and daily.bySkill(*.subject = 'math'), plus quest:/mix: answer lists
+   flashRounds      → sum of daily.flashRounds (incremented by endFlash)
+   mixRounds        → max(mixrounds counter, finished mix:<date> records)
+   wchalWon         → wchal:* records with bonus: true
+   monDefeated      → monster:* records with defeated: true (unique species)
+   streak           → streak.count */
+function mixDoneRecordCount() {
+  var n = 0; var keys = StorageService.keys();
+  for (var i = 0; i < keys.length; i++) {
+    if (keys[i].indexOf('mix:') !== 0) continue;
+    var m = StorageService.get(keys[i], null);
+    if (m && m.done) n++;
+  }
+  return n;
+}
+function bumpMixRounds() {
+  var cur = StorageService.get('mixrounds', 0);
+  cur = (typeof cur === 'number' && isFinite(cur)) ? cur : 0;
+  var next = Math.max(cur, mixDoneRecordCount()) + 1;
+  StorageService.set('mixrounds', next);
+  return next;
+}
+function longProgress() {
+  var totalQ = 0, mathQ = 0, qmTotal = 0, qmMath = 0, flashRounds = 0, wchalWon = 0, monDefeated = 0;
+  var keys = StorageService.keys();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('daily:') === 0) {
+      var d = StorageService.get(k, null);
+      if (!d) continue;
+      totalQ += (d.answered || 0);
+      flashRounds += (d.flashRounds || 0);
+      var bs = d.bySkill || {};
+      Object.keys(bs).forEach(function (sk) {
+        var v = bs[sk] || {};
+        if (v.subject === 'math') mathQ += (v.a || 0) + (v.w || 0);
+      });
+    } else if (k.indexOf('quest:') === 0 || k.indexOf('mix:') === 0) {
+      var q = StorageService.get(k, null);
+      if (q && Array.isArray(q.answers)) {
+        q.answers.forEach(function (a) { if (!a) return; qmTotal += 1; if (a.subject === 'math') qmMath += 1; });
+      }
+    } else if (k.indexOf('wchal:') === 0) {
+      var w = StorageService.get(k, null);
+      if (w && w.bonus) wchalWon += 1;
+    } else if (k.indexOf('monster:') === 0) {
+      var m = StorageService.get(k, null);
+      if (m && m.defeated) monDefeated += 1;
+    }
+  }
+  var counter = StorageService.get('mixrounds', 0);
+  counter = (typeof counter === 'number' && isFinite(counter)) ? counter : 0;
+  var streak = StorageService.get(KEYS.streak, null) || {};
+  return {
+    totalQ: Math.max(totalQ, qmTotal), mathQ: Math.max(mathQ, qmMath), flashRounds: flashRounds,
+    mixRounds: Math.max(counter, mixDoneRecordCount()), wchalWon: wchalWon, monDefeated: monDefeated,
+    streak: (streak.count || 0)
+  };
+}
+/* progress [current, goal] for the 8 long-term badges — shown as e.g. "23 / 50" in the badge sheet */
+const BADGE_GOALS = {
+  streak14: function (lp) { return [lp.streak, 14]; },
+  streak30: function (lp) { return [lp.streak, 30]; },
+  wchal2: function (lp) { return [lp.wchalWon, 2]; },
+  wchal4: function (lp) { return [lp.wchalWon, 4]; },
+  math50: function (lp) { return [lp.mathQ, 50]; },
+  mix5: function (lp) { return [lp.mixRounds, 5]; },
+  flash5: function (lp) { return [lp.flashRounds, 5]; },
+  mon6: function (lp) { return [lp.monDefeated, 6]; }
+};
+function badgeProgress(id) {
+  var f = BADGE_GOALS[id];
+  if (!f) return null;
+  var p = f(longProgress());
+  var max = p[1], raw = p[0], cur = Math.min(max, Math.max(0, raw));
+  return { cur: cur, raw: raw, max: max };
+}
 function badgesState() {
   var r = StorageService.get('badges', null);
   var owned = (r && Array.isArray(r.owned)) ? r.owned.filter(function (id) { return BADGE_ORDER.indexOf(id) >= 0; }) : [];
@@ -4890,6 +5251,16 @@ function badgeEvidence() {
   var cs = cardsState();
   if (cs.owned.indexOf('topic') >= 0) ev.topic = true;
   if (weeklyChallengeInfo().stamps >= WCHAL_GOAL) ev.wchal = true;
+  /* Season 2 long-term badges (all computed from saved progress) */
+  var lp = longProgress();
+  if (lp.streak >= 14) ev.streak14 = true;
+  if (lp.streak >= 30) ev.streak30 = true;
+  if (lp.wchalWon >= 2) ev.wchal2 = true;
+  if (lp.wchalWon >= 4) ev.wchal4 = true;
+  if (lp.mathQ >= 50) ev.math50 = true;
+  if (lp.mixRounds >= 5) ev.mix5 = true;
+  if (lp.flashRounds >= 5) ev.flash5 = true;
+  if (lp.monDefeated >= 6) ev.mon6 = true;
   return ev;
 }
 function syncBadges() {
@@ -4930,9 +5301,18 @@ function renderBadges() {
 function openBadgeSheet(id) {
   var t = T(); if (BADGE_ORDER.indexOf(id) < 0) return;
   var st = badgesState(); var owned = st.owned.indexOf(id) >= 0; var it = t.badges.items[id];
+  var pr = badgeProgress(id);
+  var progHtml = '';
+  if (pr) {
+    var pct = Math.round(pr.cur / pr.max * 100);
+    progHtml = '<div class="sb-sheet-prog" id="sbSheetProg" data-cur="' + pr.cur + '" data-max="' + pr.max + '">' +
+      '<div class="sb-prog-top"><span>' + esc(t.badges.progressLabel) + '</span><b id="sbSheetProgN">' + pr.cur + ' / ' + pr.max + '</b></div>' +
+      '<div class="sb-prog-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>';
+  }
   openKSheet('<div class="sb-sheet" data-badge-sheet="' + id + '">' + badgeShieldSVG(id, owned, 'sb-sheet-shield') + '</div>' +
     '<h3>' + esc(it.name) + '</h3>' +
     '<p class="sb-sheet-status' + (owned ? '' : ' locked') + '" id="sbSheetStatus">' + esc(owned ? t.badges.earned : t.badges.locked) + '</p>' +
+    progHtml +
     '<p id="sbSheetHow"><b>' + esc(t.badges.howLabel) + ':</b> ' + esc(it.how) + '</p>' +
     '<button class="kbtn" type="button" id="sbClose">' + esc(t.badges.close) + '</button>');
   var c = document.getElementById('sbClose'); if (c) c.addEventListener('click', function () { sfx('tap'); closeKSheet(); });
@@ -5106,6 +5486,11 @@ function renderFlashSummary() {
 
 /* ---------------------------------------------------------- MISTAKE MONSTERS */
 function monsterState(rec) { if (!rec) return 'locked'; return rec.defeated ? 'defeated' : 'active'; }
+function monsterStarPipsHTML(stars, extraCls) {
+  var out = '';
+  for (var i = 1; i <= 3; i++) out += '<svg class="ic ' + (i <= stars ? 'on' : 'off') + '" aria-hidden="true"><use href="#i-star"></use></svg>';
+  return '<span class="mon-starpips' + (extraCls ? ' ' + extraCls : '') + '" data-stars="' + stars + '" role="img" aria-label="' + esc(fmt(T().starRankAria, { n: stars })) + '">' + out + '</span>';
+}
 function heartsHTML(hp, max) {
   var html = '<span class="hp" aria-hidden="true">';
   for (var i = 0; i < (max || 2); i++) html += '<svg class="ic ' + (i < hp ? 'on' : 'off') + '"><use href="#i-heart"></use></svg>';
@@ -5123,18 +5508,29 @@ function renderMonsters() {
     var def = it.def, rec = it.rec, state = monsterState(rec);
     var stars = '';
     for (var i = 0; i < def.rank; i++) stars += '<svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>';
-    var status, extra = '';
+    var status, extra = '', pips = '';
     if (state === 'active') {
       status = heartsHTML(rec.hp, rec.maxHp || 2) + '<span>' + esc(t.hpLabel) + ' ' + rec.hp + '/' + (rec.maxHp || 2) + '</span>';
       extra = '<button class="kbtn kbtn--amber" type="button" data-battle="' + esc(def.id) + '">' + esc(t.battleBtn) + '</button>';
     } else if (state === 'defeated') {
-      status = '<span>' + esc(t.defeatedTag) + ' ✓</span>';
+      /* Season 2 — star rank (★1 → ★2 → ★3) + rematch countdown */
+      var rs = monsterRematchState(rec);
+      pips = monsterStarPipsHTML(rs.stars);
+      if (rs.ready) {
+        status = '<span class="rematch-pill">' + ic('i-refresh') + esc(t.rematchReady) + '</span>';
+        extra = '<button class="kbtn kbtn--amber rematch-btn" type="button" data-battle="' + esc(def.id) + '">' + esc(t.rematchBtn) + '</button>';
+      } else {
+        status = '<span>' + esc(t.defeatedTag) + ' ✓</span>';
+        var rankLb = rs.maxed ? t.maxRank : (rs.days === 1 ? t.nextRematch1 : fmt(t.nextRematch, { n: rs.days }));
+        extra = '<button class="kbtn rank-btn" type="button" data-rankinfo="' + esc(def.id) + '" data-stars="' + rs.stars + '">' +
+          '<b class="rank-stars">★' + rs.stars + '/3</b><span>' + esc(rankLb) + '</span></button>';
+      }
     } else {
       status = '<span>' + esc(t.unknown) + '</span>';
     }
-    html += '<div class="mon-card ' + state + '" data-mon="' + esc(def.id) + '" data-state="' + state + '">' +
+    html += '<div class="mon-card ' + state + '" data-mon="' + esc(def.id) + '" data-state="' + state + '" data-stars="' + (state === 'defeated' ? monsterStars(rec) : '0') + '">' +
       '<div class="mon-tile" style="background:' + (state === 'locked' ? '#F4EFE6' : def.tile) + '">' + monsterSVG(def) +
-        (state === 'defeated' ? '<span class="stamp">' + esc(t.defeatedStamp) + '</span>' : '') +
+        (state === 'defeated' ? '<span class="stamp">' + esc(t.defeatedStamp) + '</span>' : '') + pips +
       '</div>' +
       '<div class="mon-name">' + esc(state === 'locked' ? t.lockedName : monsterName(def)) + '</div>' +
       '<div class="mon-rank">' + stars + '<span>' + esc(L().ranks[def.rank] || '') + '</span></div>' +
@@ -5145,12 +5541,35 @@ function renderMonsters() {
   document.getElementById('monGrid').innerHTML = html;
   var btns = document.querySelectorAll('#monGrid [data-battle]');
   for (var k = 0; k < btns.length; k++) btns[k].addEventListener('click', function () { sfx('tap'); openBattle(this.getAttribute('data-battle')); });
+  var rbts = document.querySelectorAll('#monGrid [data-rankinfo]');
+  for (var r = 0; r < rbts.length; r++) rbts[r].addEventListener('click', function () { sfx('tap'); openMonsterRankSheet(this.getAttribute('data-rankinfo')); });
+}
+
+/* a defeated monster tapped before its rematch is due → star rank (★1/3) + "Next rematch in X days" */
+function openMonsterRankSheet(sid) {
+  var m = getMonster(sid); if (!m || !m.defeated) return;
+  var def = monsterDef(sid); if (!def) return;
+  var t = T(); var rs = monsterRematchState(m);
+  var nextLine = rs.maxed ? t.maxRankLine : (rs.ready ? t.rematchReady : (rs.days === 1 ? t.nextRematch1 : fmt(t.nextRematch, { n: rs.days })));
+  var howLine = rs.maxed ? t.maxRankHow : fmt(t.rematchHow, { n: rs.stars + 1 });
+  openKSheet('<div class="mon-sheet-rank" data-rank-stars="' + rs.stars + '">' + monsterStarPipsHTML(rs.stars, 'big') + '<b id="monSheetRank">★' + rs.stars + '/3</b></div>' +
+    '<h3>' + esc(monsterName(def)) + '</h3>' +
+    '<p class="mon-sheet-next" id="monSheetNext">' + esc(nextLine) + '</p>' +
+    '<p id="monSheetHow">' + esc(howLine) + '</p>' +
+    '<button class="kbtn" type="button" id="monSheetClose">' + esc(t.close) + '</button>');
+  var c = document.getElementById('monSheetClose'); if (c) c.addEventListener('click', function () { sfx('tap'); closeKSheet(); });
 }
 
 function openBattle(sid) {
-  var m = getMonster(sid); if (!m || m.defeated || !m.qid) return;
+  var m = getMonster(sid); if (!m || !m.qid) return;
+  var rematch = false;
+  if (m.defeated) {
+    /* defeated monsters can only be battled again once their rematch is due (★1 → ★2 → ★3) */
+    if (!monsterRematchState(m).ready) return;
+    rematch = true;
+  }
   var q = qById(m.qid); if (!q) return;
-  App.battle = { sid: sid, qid: q.id, hp: m.hp, maxHp: m.maxHp || 2, answered: false, lockTimer: null };
+  App.battle = { sid: sid, qid: q.id, hp: rematch ? (m.maxHp || 2) : m.hp, maxHp: m.maxHp || 2, rematch: rematch, stars: monsterStars(m), answered: false, lockTimer: null };
   document.getElementById('battle').hidden = false;
   document.body.style.overflow = 'hidden';
   renderBattle();
@@ -5176,7 +5595,7 @@ function renderBattle() {
       '<div class="battle-stage">' +
         '<div class="battle-mon" id="battleMon">' + monsterSVG(def) + '</div>' +
         '<div class="battle-name">' + esc(monsterName(def)) + '</div>' +
-        '<div class="battle-sub"><span class="mon-rank">' + stars + '</span>' + heartsHTML(b.hp, b.maxHp) + '</div>' +
+        '<div class="battle-sub"><span class="mon-rank">' + stars + '</span>' + heartsHTML(b.hp, b.maxHp) + (b.rematch || b.stars > 1 ? '<span class="battle-rank" id="battleRank">★' + b.stars + '/3</span>' : '') + '</div>' +
       '</div>' +
       '<div class="q-card" id="bCard" data-qid="' + esc(q.id) + '" data-lock-ms="' + BATTLE_LOCK_MS + '">' +
         '<div class="q-top"><span class="subj-pill ' + q.subject + '">' + ic(L().subjectIcons[q.subject]) + esc(L().subjects[q.subject]) + '</span>' +
@@ -5216,9 +5635,27 @@ function battleChoose(i) {
   if (i === q.a) {
     b.answered = true; clearTimeout(b.lockTimer);
     for (var j = 0; j < cs.length; j++) { cs[j].disabled = true; if (j === q.a) cs[j].classList.add('is-correct'); }
-    var after = hitMonster(b.sid);
-    b.hp = after ? after.hp : 0;
+    var after = null;
+    if (b.rematch) {
+      b.hp = Math.max(0, b.hp - 1);
+      if (b.hp <= 0) after = winRematch(b.sid);
+    } else {
+      after = hitMonster(b.sid);
+      b.hp = after ? after.hp : 0;
+    }
     sfx('correct');
+    if (b.rematch && after) {
+      /* rematch won → ★2 (+20 Bonus XP) or ★3 (+30 Bonus XP) · +3 coins · celebration */
+      b.stars = after.stars; b.xp = after.xp;
+      grantCoins(after.coins, true); addXp(after.xp);
+      var drm = getDaily(today()); drm.monstersDefeated = (drm.monstersDefeated || 0) + 1; saveDaily(drm);
+      sfx('stamp');
+      renderBattleWin();
+      flyCoins(after.coins, document.getElementById('battleMon'));
+      toast(fmt(t.rematchToast, { n: after.stars, monster: monsterName(monsterDef(b.sid)), x: after.xp }));
+      celebrateMission('monster', { title: fmt(t.celRematch, { n: after.stars }) });
+      return;
+    }
     if (after && after.defeated) {
       grantCoins(3, true); addXp(20);
       var d = getDaily(today()); d.monstersDefeated = (d.monstersDefeated || 0) + 1; saveDaily(d);
@@ -5249,6 +5686,9 @@ function battleChoose(i) {
 function renderBattleWin() {
   var b = App.battle; if (!b) return;
   var def = monsterDef(b.sid); var t = T();
+  var rem = !!b.rematch;
+  var winStars = rem ? (b.stars || 2) : 1;
+  var xpGain = rem ? (b.xp || 20) : 20;
   document.getElementById('battle').innerHTML =
     '<div class="battle-in">' +
       '<div class="scr-head"><button class="icon-btn" id="battleClose" type="button" aria-label="' + esc(t.close) + '">' + ic('i-x') + '</button>' +
@@ -5257,12 +5697,13 @@ function renderBattleWin() {
       '<div class="battle-stage">' +
         '<div class="battle-mon win" id="battleMon" style="position:relative">' + monsterSVG(def) +
           '<span class="stamp battle-stamp" id="battleStamp">' + esc(t.defeatedStamp) + '</span></div>' +
-        '<div class="battle-cheer" style="margin-top:10px">' + esc(t.battleWinTitle) + '</div>' +
+        '<div class="battle-cheer" style="margin-top:10px">' + esc(rem ? fmt(t.rematchCheer, { n: winStars }) : t.battleWinTitle) + '</div>' +
+        '<div id="battleWinStars">' + monsterStarPipsHTML(winStars, 'win-pips') + '</div>' +
       '</div>' +
       '<div class="fb-card good" style="text-align:center;align-items:center">' +
         '<div class="battle-reward"><span class="chip amber">' + ic('i-coin') + esc(fmt(t.coinPlus, { n: 3 })) + '</span>' +
-          '<span class="chip mint">' + ic('i-bolt') + esc(t.battleRewardLine) + '</span></div>' +
-        '<p class="fb-exp">' + esc(monsterName(def)) + ' · ' + esc(t.defeatedTag) + '</p>' +
+          '<span class="chip mint">' + ic('i-bolt') + esc(fmt(t.bonusXp, { n: xpGain })) + '</span></div>' +
+        '<p class="fb-exp">' + esc(monsterName(def)) + ' · ' + esc(rem ? '★' + winStars + '/3' : t.defeatedTag) + '</p>' +
         '<button class="kbtn kbtn--amber kbtn--big" id="bDone" type="button">' + esc(t.battleAwesome) + '</button>' +
       '</div>' +
     '</div>';
