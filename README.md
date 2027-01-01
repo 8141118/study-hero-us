@@ -1,4 +1,4 @@
-# Study Hero US · K-5 Quests & Rewards
+# ChalkPocket · Daily Quests & Kid Rewards
 
 **미국 초등 K-5(만 6~11세) 자녀를 둔 가정을 위한 학습 퀘스트 & 보상 미니앱 — 공개 의견 수렴용 프로토타입**
 
@@ -8,7 +8,7 @@
 - 검색 노출 방지: `<meta name="robots" content="noindex,nofollow">` (링크를 아는 사람만 열람)
 
 > 이 페이지는 **다른 AI·검토자에게 의견을 듣기 위한 공개용 데모**입니다. 아직 출시 전이며, 광고·결제·계정·서버가 없습니다.
-> 앱 이름(Study Hero)과 디자인은 정식 출시 전 상표·레퍼런스 점검이 필요한 **가칭/프로토타입**입니다.
+> 앱 이름(ChalkPocket · 초크포켓)과 디자인은 정식 출시 전 상표·레퍼런스 점검이 필요한 **가칭/프로토타입**입니다.
 
 ---
 
@@ -26,7 +26,7 @@
 - **K-cute 수집 요소 (100% 독창 2D SVG · 상표 0%)**: 🐾 **Pet Charms(펫 소품 6종)** — `Star Clip`(기본) · `Peach Blossom`(Today's Quest) · `Bungeoppang Charm`(Bonus Mix) · `Rice Cake Buddy`(몬스터 격파) · `Lucky Pouch`(첫 보상 교환) · `Crescent Crown`(3일 스트릭/주제 라운드) → 홈 펫 위에 착용, 펫 옆 **`Charms`** 버튼 피커에서 잠금 조건 확인·즉시 착용 · 🃏 **TCG Trading Cards(`My Cards` 6종 · `#001`~`#006`)** — `Quest Flag`(COMMON ★ · PWR 60) · `Mix Spark`(RARE ★★ · SPD 75) · `Monster Guard`(EPIC ★★★ · DEF 85) · `Golden Ticket`(RARE ★★ · LUCK 80) · `Flame Crown`(HOLO ★★★★ · PWR 99) · `Explorer Map`(EPIC ★★★ · INT 90). 레어리티 색 테두리 · 번호/별 등급/능력치 칩 · 홀로그램 스트립, 미획득은 **딥 네이비 카드 뒷면 + `LOCKED`** 자물쇠 배지와 해금 조건 1줄, 탭하면 **확대 뷰어 + hologram shimmer**. `Rewards` 탭과 `Charms` 모달의 `My Cards` 탭 2열 그리드(기존 `shu:<kid>:cards` 키 100% 호환)
 - **📅 Weekly 7-Day Challenge(주간 7일 챌린지)**: 홈의 컴팩트 카드 — 월~일(`M T W T F S S` / `월 화 수 목 금 토 일`) **7칸 스탬프 보드**. 그날 `Today's Quest`를 끝내면 별·민트 스탬프가 자동으로 찍히고(오늘 칸은 앰버 테두리), **주 5일 이상 완주(`5/7`) 시 보너스 자동 해금: `+50 bonus coins` + `+60 XP` + 주간 한정 체크 표시** — ISO 주 1회만 지급(`shu:<kid>:wchal:<YYYY-WW>`). 헤더에 이번 주 테마 배지(`Winter Snow Week ❄️` → `Cosmic Space 🚀` → `Dino Park 🦕` → `Deep Ocean 🌊` → `Spring Sprout 🌱` … 8주 순환 · en/ko 분리)
 - **🗣️ Dinner Table Question(저녁 식탁 10초 질문)**: 부모님 `Summary` 탭 최상단 카드 — 아이가 최근 **틀렸다가 다시 풀거나 격파한 문제 1개**(없으면 오늘 맞힌 문제, 둘 다 없으면 응원 문구)를 골라 `Ask at dinner tonight:`(`오늘 저녁 이렇게 물어봐 주세요:`) + 짧은 질문 1줄 + 정답/칭찬 1줄로 보여 주고, **`Copy Question`(`질문 복사`)** 버튼(`execCommand('copy')`)으로 복사
-- **🏆 Fridge Trophy(냉장고용 K-Cute 주간 상장)**: 부모님 `Summary` 탭 + 아이 `Rewards` 탭 버튼 — 탭하면 **왕관·별·홀로그램 보더 SVG**의 주간 상장 카드 모달(아이 별명 · 이번 주 스탬프 `N/7` · 획득 코인/XP · 격파 몬스터 수 · 날짜). **`Save Image (PNG)`(`상장 이미지 저장`)** 는 완전 오프라인 `<canvas>`로 **1080×1350 고해상도 PNG**를 그려 `study-hero-trophy-<YYYY-WW>.png`로 저장(기기 지원 시 `navigator.share` 파일 공유). 개인정보 0건 — 아이 별명만
+- **🏆 Fridge Trophy(냉장고용 K-Cute 주간 상장)**: 부모님 `Summary` 탭 + 아이 `Rewards` 탭 버튼 — 탭하면 **왕관·별·홀로그램 보더 SVG**의 주간 상장 카드 모달(아이 별명 · 이번 주 스탬프 `N/7` · 획득 코인/XP · 격파 몬스터 수 · 날짜). **`Save Image (PNG)`(`상장 이미지 저장`)** 는 완전 오프라인 `<canvas>`로 **1080×1350 고해상도 PNG**를 그려 `chalkpocket-trophy-<YYYY-WW>.png`로 저장(기기 지원 시 `navigator.share` 파일 공유). 개인정보 0건 — 아이 별명만
 - **🛡️ Shield Badges(방패 배지 12종)**: `Rewards` 탭 3열×4행 방패 그리드 — `First Step` · `Quest Clear` · `Mix Hero` · `Free Explorer` · `3-Day Flame` · `7-Day Flame` · `Week Champ` · `Monster Hunter` · `5-in-a-Row` · `Perfect 10` · `Card Runner` · `First Reward`. 기존 `shu:<kid>:*` 진행값에서 자동 계산·동기화(`shu:<kid>:badges` · 백업 코드 호환), 미획득은 다크 네이비 방패+흐린 아이콘, 탭하면 이름·달성 조건·획득 여부 시트
 - **🎨 Kid Mode 분위기(부모 화면은 그대로)**: `.kid` 배경에 은은한 파스텔 도트+4각 별 인라인 SVG 데이터 URI 패턴(외부 요청 0, 크림 `#FFF9F0`·잉크 텍스트 가독성 유지), 3단계 카드 아이콘 색 대비를 살짝 올려 "살아 있는 초등 게임 보드" 느낌 — 부모 화면은 차분한 화이트 에디토리얼 유지
 - 프로필: 다자녀 **최대 3명**(`Kid 1·Kid 2·Kid 3`, 실명 없이 별명·이모지·색상·학년) — 아이별 진행 데이터 완전 분리(`shu:k1:*` …)
