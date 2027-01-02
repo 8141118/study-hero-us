@@ -186,21 +186,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .chip .ic{width:15px;height:15px}
 
 .result{display:flex;flex-direction:column;gap:14px;align-items:stretch}
-.result-card{width:100%;background:var(--k-paper);border:var(--k-line);border-radius:26px;box-shadow:var(--k-sh);padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.result-card{width:100%;background:var(--k-paper);border:var(--k-line);border-radius:26px;box-shadow:var(--k-sh);padding:14px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .res-stars{display:flex;gap:8px}
-.res-stars .ic{width:46px;height:46px}
+.res-done{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 12px 8px;border:var(--k-line);border-radius:18px;background:var(--k-mint);box-shadow:0 3px 0 var(--k-ink)}
+.res-done b{font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.01em}
+.res-done span{font-size:14px;line-height:1.28;font-weight:700}
+.res-stars .ic{width:36px;height:36px}
 .res-stars .on{fill:var(--k-amber);stroke:var(--k-ink);stroke-width:2.4}
 .res-stars .off{fill:var(--k-bg2);stroke:var(--k-ink);stroke-width:2.4}
-.result-card h2{margin:0;font-size:28px;font-weight:700}
+.result-card h2{margin:0;font-size:25px;font-weight:700}
 .result-card p{margin:0;font-size:16px;font-weight:600;opacity:.8}
 .res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:4px}
-.res-stat{border:2px solid var(--k-ink);border-radius:16px;padding:8px 4px;background:var(--k-bg);display:flex;flex-direction:column;gap:2px;min-width:0}
+.res-stat{border:2px solid var(--k-ink);border-radius:16px;padding:6px 4px;background:var(--k-bg);display:flex;flex-direction:column;gap:2px;min-width:0}
 .res-stat b{font-size:24px;line-height:1.1}
 .res-stat span{font-size:12px;font-weight:700;opacity:.72;line-height:1.15}
 .res-stat--btn{background:var(--k-amber);color:var(--k-ink);font-family:var(--k-font);cursor:pointer;box-shadow:0 3px 0 var(--k-ink);transition:transform .06s,box-shadow .06s;align-items:center}
 .res-stat--btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--k-ink)}
 .res-note{font-size:13px;font-weight:600;opacity:.7}
-.res-actions{display:flex;flex-direction:column;gap:10px;width:100%}
+.res-actions{display:flex;flex-direction:column;gap:8px;width:100%}
 
 /* ============================================================ FLASHCARDS */
 .timerbar{height:12px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);overflow:hidden}
@@ -1185,11 +1188,15 @@ const LOCALE_CONFIG = {
         { id: 'help', icon: 'i-hand', label: 'Help With This!' }
       ]
     },
+    /* calm, zero-cost default rewards for new / unmodified setups (no cash, no screen time).
+       Grown-ups can still add cash, screen time, or any custom reward in Parent → Rewards. */
     rewardPresets: [
-      { id: 'screen', name: 'Screen Time 30m', coins: 150, limit: 3, color: '#4A9DFF', icon: 'i-phone' },
-      { id: 'chore', name: 'Skip a Chore', coins: 200, limit: 2, color: '#FFB830', icon: 'i-broom' },
-      { id: 'allowance', name: 'Allowance $5', coins: 500, limit: 1, color: '#34C78A', icon: 'i-cash' },
-      { id: 'pizza', name: 'Pizza Night', coins: 600, limit: 1, color: '#FF6B6B', icon: 'i-pizza' }
+      { id: 'book', name: 'Pick bedtime book', coins: 40, limit: 5, color: '#4A9DFF', icon: 'i-book' },
+      { id: 'music', name: 'Pick dinner music', coins: 40, limit: 5, color: '#8B7CF6', icon: 'i-sound' },
+      { id: 'play', name: '10 min play together', coins: 60, limit: 3, color: '#FF6B6B', icon: 'i-heart' },
+      { id: 'walk', name: 'Choose family walk', coins: 60, limit: 3, color: '#34C78A', icon: 'i-flag' },
+      { id: 'breakfast', name: 'Pick tomorrow\u2019s breakfast', coins: 50, limit: 5, color: '#FFB830', icon: 'i-apple' },
+      { id: 'chat', name: '10 min extra bedtime chat', coins: 50, limit: 3, color: '#2EC4B6', icon: 'i-chat' }
     ],
     report: {
       title: 'ChalkPocket · Weekly Report',
@@ -1226,6 +1233,7 @@ const LOCALE_CONFIG = {
       monsterHitChip: 'Hit! {n} more to go', monsterDefeatChip: 'Monster defeated! +3',
       nextBtn: 'Next', seeResults: 'See Results',
       resultTitle: 'Quest Complete!', resultSub: 'You finished 10 questions!',
+      resDoneTitle: 'Done for today!', resDoneText: 'Put the screen down and start your real homework.',
       resFirstTry: 'First-try correct', resCoins: 'Coins earned', resProofs: 'Work photos',
       resPracticeNote: 'Practice gives no quest coins.', resPracticeBadge: 'Practice · no quest coins',
       btnPractice: 'Practice Again', btnHome: 'Back Home',
@@ -1417,7 +1425,10 @@ const LOCALE_CONFIG = {
       resetTitle: 'Reset', resetDesc: 'Erase all progress, coins, and coupons.', resetBtn: 'Reset all data',
       resetConfirmTitle: 'Erase everything?', resetConfirmDesc: 'This cannot be undone.',
       resetYes: 'Erase', resetNo: 'Cancel', resetDone: 'All data reset.',
-      aboutTitle: 'Privacy', aboutText: 'No ads. No names, emails, or location collected. Kid Mode has no outside links.',
+      aboutTitle: 'Privacy', aboutText: 'No ads. No account. Progress stays in this browser unless you transfer it.',
+      aboutHost: 'ChalkPocket is a static site hosted on GitHub Pages. Like any web host, GitHub may log standard request info (IP address, browser, time) for security and abuse prevention \u2014 no names, emails, or location.',
+      aboutClear: 'To erase progress on this device, clear this site\u2019s browser data or use Reset all data above. Kid Mode has no outside links.',
+      aboutQr: 'QR Quick Sync shares kid profiles (nicknames, avatars, grade bands), coins, XP, streaks, badges, cards, rewards, and quest history \u2014 and nothing else.',
       gateTitle: 'Grown-Ups Only', gateDesc: 'Solve to continue.', gateWrong: 'Not quite. Try again.',
       gateOk: 'OK', gateBack: 'Back to Kid Mode', gateAnsAria: 'Answer',
       pinSetTitle: 'Set a 4-digit Parent PIN', pinSetDesc: 'Type 4 digits, or keep 1234.', pinKeep: 'Use 1234',
@@ -1451,12 +1462,14 @@ const LOCALE_CONFIG = {
       bkErrData: 'This backup code is damaged. Nothing was changed.',
       bkErrEmpty: 'Paste a backup code first.', bkDone: 'Backup restored!',
       qrTitle: 'QR Quick Sync',
-      qrDesc: 'Move progress to another device with one photo of a QR code. No account, no server \u2014 the code is drawn on this screen and never leaves the device.',
+      qrDesc: 'Transfer progress by QR. This replaces progress on the receiving device.',
+      qrPaths: 'Open it here (Parent \u2192 Settings \u2192 QR Quick Sync), or on the child device: Ask a Grown-Up \u2192 Show Parent QR, or Quest Complete \u2192 Show Parent QR.',
+      qrNotLive: 'One snapshot at a time \u2014 not a live push and no auto-merge. No account, no server: the code is drawn on this screen and never leaves the device.',
       qrShow: 'Show QR',
       qrModalTitle: 'QR Quick Sync',
       qrLead: 'Scan with the other phone',
       qrLeadKid: 'Scan with parent\u2019s camera',
-      qrScanHint: 'Scan with the other device\u2019s camera \u2014 no account, no server.',
+      qrScanHint: 'Transfer progress by QR. This replaces progress on the receiving device.',
       qrModeAria: 'What the QR code carries',
       qrModeFull: 'Everything',
       qrModeCore: 'Core sync',
@@ -1563,10 +1576,12 @@ const LOCALE_CONFIG = {
       ]
     },
     rewardPresets: [
-      { id: 'screen', name: '스크린타임 30분', coins: 150, limit: 3, color: '#4A9DFF', icon: 'i-phone' },
-      { id: 'chore', name: '집안일 건너뛰기', coins: 200, limit: 2, color: '#FFB830', icon: 'i-broom' },
-      { id: 'allowance', name: '용돈 5,000원', coins: 500, limit: 1, color: '#34C78A', icon: 'i-cash' },
-      { id: 'pizza', name: '피자 나이트', coins: 600, limit: 1, color: '#FF6B6B', icon: 'i-pizza' }
+      { id: 'book', name: '잠자리 책 고르기', coins: 40, limit: 5, color: '#4A9DFF', icon: 'i-book' },
+      { id: 'music', name: '저녁 음악 고르기', coins: 40, limit: 5, color: '#8B7CF6', icon: 'i-sound' },
+      { id: 'play', name: '같이 놀기 10분', coins: 60, limit: 3, color: '#FF6B6B', icon: 'i-heart' },
+      { id: 'walk', name: '가족 산책 정하기', coins: 60, limit: 3, color: '#34C78A', icon: 'i-flag' },
+      { id: 'breakfast', name: '내일 아침 메뉴 고르기', coins: 50, limit: 5, color: '#FFB830', icon: 'i-apple' },
+      { id: 'chat', name: '자기 전 10분 수다', coins: 50, limit: 3, color: '#2EC4B6', icon: 'i-chat' }
     ],
     report: {
       title: '초크포켓 · 주간 리포트',
@@ -1603,6 +1618,7 @@ const LOCALE_CONFIG = {
       monsterHitChip: '명중! {n}번 더', monsterDefeatChip: '몬스터 격파! +3',
       nextBtn: '다음', seeResults: '결과 보기',
       resultTitle: '퀘스트 완료!', resultSub: '10문제를 모두 풀었어요!',
+      resDoneTitle: '오늘은 여기까지!', resDoneText: '화면은 내려놓고 진짜 숙제를 시작해요.',
       resFirstTry: '첫 시도 정답', resCoins: '모은 코인', resProofs: '풀이 사진',
       resPracticeNote: '연습은 퀘스트 코인 없이 진행돼요.', resPracticeBadge: '연습 · 퀘스트 코인 없음',
       btnPractice: '연습 다시 하기', btnHome: '홈으로',
@@ -1794,7 +1810,10 @@ const LOCALE_CONFIG = {
       resetTitle: '초기화', resetDesc: '진행 · 코인 · 쿠폰을 모두 지웁니다.', resetBtn: '전체 초기화',
       resetConfirmTitle: '모두 지울까요?', resetConfirmDesc: '되돌릴 수 없어요.',
       resetYes: '지우기', resetNo: '취소', resetDone: '모든 데이터를 초기화했어요.',
-      aboutTitle: '개인정보', aboutText: '광고 없음. 이름·이메일·위치를 수집하지 않아요. 아이 모드에는 외부 링크가 없어요.',
+      aboutTitle: '개인정보', aboutText: '광고 없음. 계정 없음. 진행 상황은 다른 기기로 옮기지 않는 한 이 브라우저에만 남아요.',
+      aboutHost: '초크포켓은 GitHub Pages에 올라가 있는 정적 사이트예요. 다른 호스팅처럼 GitHub이 보안·남용 방지를 위해 일반 요청 정보(IP 주소·브라우저·시간)를 기록할 수 있어요. 이름·이메일·위치는 받지 않아요.',
+      aboutClear: '이 기기의 기록을 지우려면 브라우저의 사이트 데이터를 지우거나 위의 전체 초기화를 눌러요. 아이 모드에는 외부 링크가 없어요.',
+      aboutQr: 'QR 동기화는 아이 프로필(별명·아바타·학년), 코인, XP, 연속일, 배지, 카드, 보상, 퀘스트 기록만 담아요.',
       gateTitle: '어른만 들어와요', gateDesc: '계산을 풀어 주세요.', gateWrong: '아직이에요. 다시!',
       gateOk: '확인', gateBack: '아이 모드로 돌아가기', gateAnsAria: '답',
       pinSetTitle: '부모님 4자리 PIN 만들기', pinSetDesc: '4자리를 정하거나 1234를 그대로 써요.', pinKeep: '1234 사용',
@@ -1828,12 +1847,14 @@ const LOCALE_CONFIG = {
       bkErrData: '백업 코드가 손상됐어요. 아무것도 바뀌지 않았어요.',
       bkErrEmpty: '백업 코드를 먼저 붙여 넣으세요.', bkDone: '백업 복원 완료!',
       qrTitle: 'QR 1초 동기화',
-      qrDesc: 'QR 코드를 다른 기기 카메라로 찍으면 진행 상황이 바로 옮겨져요. 계정·서버 없이 화면 안에서만 그려지고 밖으로 나가지 않아요.',
+      qrDesc: 'QR로 진행 상황을 옮겨요. 받는 기기의 진행 상황은 이 내용으로 바뀌어요.',
+      qrPaths: '여기(부모님 → 설정 → QR 1초 동기화)나 아이 기기에서 열 수 있어요: 어른 찬스 → 부모님께 QR 보여주기, 또는 퀘스트 완료 → 부모님께 QR 보여주기.',
+      qrNotLive: '한 번 찍는 스냅샷이라 실시간 전송도, 자동 합치기도 없어요. 계정·서버 없이 화면 안에서만 그려지고 밖으로 나가지 않아요.',
       qrShow: 'QR 보기',
       qrModalTitle: 'QR 1초 동기화',
       qrLead: '다른 폰 카메라로 찍어 주세요',
       qrLeadKid: '부모님 카메라로 찍어 주세요',
-      qrScanHint: '다른 기기 카메라로 찍으면 바로 옮겨져요. 계정·서버 없음.',
+      qrScanHint: 'QR로 진행 상황을 옮겨요. 받는 기기의 진행 상황은 이 내용으로 바뀌어요.',
       qrModeAria: 'QR 코드에 담기는 내용',
       qrModeFull: '전체',
       qrModeCore: '핵심만',
@@ -2467,11 +2488,37 @@ function listMonsterRecords() {
 }
 
 /* ---------- rewards ---------- */
+function defaultRewardCfg() {
+  return L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+}
+/* the reward list older builds saved on first run (cash, screen time, chores, pizza).
+   Only an EXACT, untouched copy counts — any edit a grown-up made is left alone. */
+const LEGACY_REWARD_SIGS = [
+  { id: 'screen', names: ['Screen Time 30m', '스크린타임 30분'], coins: 150, limit: 3, color: '#4A9DFF', icon: 'i-phone' },
+  { id: 'chore', names: ['Skip a Chore', '집안일 건너뛰기'], coins: 200, limit: 2, color: '#FFB830', icon: 'i-broom' },
+  { id: 'allowance', names: ['Allowance $5', '용돈 5,000원'], coins: 500, limit: 1, color: '#34C78A', icon: 'i-cash' },
+  { id: 'pizza', names: ['Pizza Night', '피자 나이트'], coins: 600, limit: 1, color: '#FF6B6B', icon: 'i-pizza' }
+];
+function isUntouchedLegacyRewards(cfg) {
+  if (!Array.isArray(cfg) || cfg.length !== LEGACY_REWARD_SIGS.length) return false;
+  for (var i = 0; i < LEGACY_REWARD_SIGS.length; i++) {
+    var r = cfg[i], s = LEGACY_REWARD_SIGS[i];
+    if (!r || r.id !== s.id || r.custom === true) return false;
+    if (s.names.indexOf(r.name) < 0) return false;
+    if (r.coins !== s.coins || r.limit !== s.limit || r.color !== s.color || r.icon !== s.icon) return false;
+    if (Object.keys(r).length !== 6) return false;
+  }
+  return true;
+}
 function getRewardCfg() {
   var cfg = StorageService.get(KEYS.rewardCfg, null);
   if (!Array.isArray(cfg) || cfg.length === 0) {
-    cfg = L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+    cfg = defaultRewardCfg();
     StorageService.set(KEYS.rewardCfg, cfg);
+  } else if (isUntouchedLegacyRewards(cfg)) {
+    /* saved state is NOT rewritten: an untouched old default list simply shows the new
+       zero-cost defaults until a grown-up saves an edit (then the edit is stored). */
+    return defaultRewardCfg();
   }
   return cfg;
 }
@@ -2976,7 +3023,7 @@ function buildBackupObject(includeProof) {
   if (!data.kids) data.kids = getKids();
   if (!data.settings) data.settings = getSettings();
   if (!data.active_kid) data.active_kid = StorageService.activeKid;
-  if (!data.rewardcfg) data.rewardcfg = L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+  if (!data.rewardcfg) data.rewardcfg = defaultRewardCfg();
   return { app: BACKUP_APP, v: BACKUP_VERSION, ts: Date.now(), data: data };
 }
 function exportBackupCode(includeProof) {
@@ -3567,7 +3614,7 @@ function syncCoreData() {
   if (!data.kids) data.kids = getKids();
   if (!data.settings) data.settings = getSettings();
   if (!data.active_kid) data.active_kid = StorageService.activeKid;
-  if (!data.rewardcfg) data.rewardcfg = L().rewardPresets.map(function (r) { return Object.assign({}, r); });
+  if (!data.rewardcfg) data.rewardcfg = defaultRewardCfg();
   return data;
 }
 
@@ -3732,7 +3779,9 @@ function syncDrawQr(cv, text, availW, availH) {
 function qrSyncCardHTML() {
   var t = T();
   return '<div class="p-card" id="qrCard"><h3>' + esc(t.qrTitle) + '</h3>' +
-    '<p class="p-muted" style="margin-bottom:10px">' + esc(t.qrDesc) + '</p>' +
+    '<p class="p-muted" id="qrDescLine" style="margin-bottom:8px"><b>' + esc(t.qrDesc) + '</b></p>' +
+    '<p class="p-muted" id="qrPathsLine" style="margin-bottom:8px">' + esc(t.qrPaths) + '</p>' +
+    '<p class="p-muted" id="qrNotLiveLine" style="margin-bottom:10px">' + esc(t.qrNotLive) + '</p>' +
     '<div class="p-bk-actions">' +
       '<button class="p-btn p-btn--primary" type="button" id="btnQrSync">' + ic('i-qr') + '<span>' + esc(t.qrShow) + '</span></button>' +
     '</div></div>';
@@ -4564,6 +4613,8 @@ function renderQuestResult(q) {
   }).join('');
   document.getElementById('questBody').innerHTML =
     '<div class="result"><div class="result-card">' +
+      /* screen-down cue first: the real win of the day is putting the screen down and starting the homework */
+      (q.practice ? '' : '<div class="res-done" id="resDone" role="status"><b class="res-done-t">' + esc(t.resDoneTitle) + '</b><span class="res-done-s">' + esc(t.resDoneText) + '</span></div>') +
       '<div class="res-stars" aria-hidden="true" data-stars="' + stars + '">' + starHtml + '</div>' +
       '<h2>' + esc(heading) + '</h2>' +
       '<p>' + esc(sub) + '</p>' +
@@ -4599,7 +4650,7 @@ function renderQuestResult(q) {
 }
 
 /* ============================================================
-   MATH GEN — dynamic infinite math questions (US K-5).
+   MATH GEN — dynamic infinite math questions (Grades 1–5).
    Every question id is self-describing: gen-<band>-<kind>-<seed>
    so a saved quest or Mistake Monster can rebuild the exact same
    question after a reload without storing the question body.
@@ -5730,7 +5781,7 @@ var MathGen = (function () {
 })();
 
 /* ============================================================
-   3-STEP QUEST LOOP (US K-5)
+   3-STEP QUEST LOOP (Grades 1–5)
    STEP 1  Today's Quest · 10 Qs   (unchanged — streak + first-try +5 coins)
    STEP 2  Bonus Mix · 10 Qs       (all-subject shuffle: 3 fresh MathGen +
                                     3 ELA + 2 Science + 2 Fun Facts; first finish
@@ -8492,7 +8543,11 @@ function parentSettingsHTML() {
       '</div><p class="p-err" id="pinSetErr" role="alert"></p></div>' +
     '<div class="p-card"><h3>' + esc(t.resetTitle) + '</h3><p class="p-muted" style="margin-bottom:10px">' + esc(t.resetDesc) + '</p>' +
       '<button class="p-btn p-btn--danger" type="button" id="btnReset">' + ic('i-trash') + '<span>' + esc(t.resetBtn) + '</span></button></div>' +
-    '<div class="p-card"><h3>' + esc(t.aboutTitle) + '</h3><p class="p-muted">' + esc(t.aboutText) + '</p></div>';
+    '<div class="p-card" id="privacyCard"><h3>' + esc(t.aboutTitle) + '</h3>' +
+      '<p class="p-muted" style="margin-bottom:8px"><b>' + esc(t.aboutText) + '</b></p>' +
+      '<p class="p-muted" style="margin-bottom:8px">' + esc(t.aboutHost) + '</p>' +
+      '<p class="p-muted" style="margin-bottom:8px">' + esc(t.aboutQr) + '</p>' +
+      '<p class="p-muted">' + esc(t.aboutClear) + '</p></div>';
 }
 
 /* ---------- Kid profiles card (max 3, nicknames only — COPPA) ---------- */
