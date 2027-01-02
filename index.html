@@ -1367,7 +1367,7 @@ const LOCALE_CONFIG = {
       flashAgainBtn: 'Practice Missed · {n}', flashAgainStatAria: 'Practice the {n} cards marked To practice',
       flashAgainChipAria: 'Practice again starting from {card}', secSuffix: 's',
       monTitle: 'Mistake Monsters',
-      monHint: 'Wrong answers become monsters. Get them right twice to defeat them!',
+      monHint: 'Wrong answers become monsters. Get them right twice to defeat them! Any right answer in that monster’s subject can hit it too — even from a different skill in the same subject.',
       lockedName: '???', unknown: 'Not found yet', battleBtn: 'Battle',
       battleTitle: 'Monster Battle', battleSub: 'Answer right to hit!',
       battleHit: 'Hit! {n} more to go', battleWrong: 'Grr! Try again', battleWinTitle: 'DEFEATED!',
@@ -1390,7 +1390,7 @@ const LOCALE_CONFIG = {
       couponReady: 'Ready to use', back: 'Back',
       chanceTitle: 'Ask a Grown-Up', chancePick: 'Who do you ask?', chanceChips: 'What do you want?',
       chanceRule: 'You can ask 2 times a day.', chanceToday: "Today's asks",
-      chanceSent: 'Sent to {p}! {n} left today', chanceNone: "That's 2 for today. Try again tomorrow!",
+      chanceSent: 'Request saved — show this screen to {p}! ({n} left today)', chanceNone: "That's 2 for today. Try again tomorrow!",
       chanceWaiting: 'Waiting for {p}…', chanceOk: '{p} said OK!', chanceLater: '{p}: Maybe later',
       chanceEmpty: 'No asks yet.', replyOk: '{p} said OK! · {c}', replyLater: '{p}: Maybe later · {c}',
       shareBtn: 'Share', shareAria: 'Share by KakaoTalk or text', shareTitle: 'Share Your Ask',
@@ -1464,7 +1464,7 @@ const LOCALE_CONFIG = {
       qrTitle: 'QR Quick Sync',
       qrDesc: 'Transfer progress by QR. This replaces progress on the receiving device.',
       qrPaths: 'Open it here (Parent \u2192 Settings \u2192 QR Quick Sync), or on the child device: Ask a Grown-Up \u2192 Show Parent QR, or Quest Complete \u2192 Show Parent QR.',
-      qrNotLive: 'One snapshot at a time \u2014 not a live push and no auto-merge. No account, no server: the code is drawn on this screen and never leaves the device.',
+      qrNotLive: 'One snapshot at a time \u2014 not a live push and no auto-merge. No account, no server: the code is drawn on this screen. Progress stays in this browser unless you choose to transfer it by QR.',
       qrShow: 'Show QR',
       qrModalTitle: 'QR Quick Sync',
       qrLead: 'Scan with the other phone',
@@ -1752,7 +1752,7 @@ const LOCALE_CONFIG = {
       flashAgainBtn: '다시 연습 · {n}장', flashAgainStatAria: '다시 연습할 {n}장 시작',
       flashAgainChipAria: '{card}부터 다시 연습', secSuffix: '초',
       monTitle: '실수 몬스터',
-      monHint: '틀린 문제는 몬스터가 돼요. 두 번 맞히면 격파!',
+      monHint: '틀린 문제는 몬스터가 돼요. 두 번 맞히면 격파! 같은 과목의 다른 유형이라도 정답이면 그 몬스터를 때려요.',
       lockedName: '???', unknown: '아직 못 만났어요', battleBtn: '배틀',
       battleTitle: '몬스터 배틀', battleSub: '맞히면 명중!',
       battleHit: '명중! {n}번 더 남았어!', battleWrong: '으르렁! 다시 도전!', battleWinTitle: '격파!',
@@ -1775,7 +1775,7 @@ const LOCALE_CONFIG = {
       couponReady: '사용 가능', back: '뒤로',
       chanceTitle: '어른 찬스', chancePick: '누구에게 부탁할까?', chanceChips: '무엇이 필요해?',
       chanceRule: '하루에 2번까지 부탁할 수 있어요.', chanceToday: '오늘의 부탁',
-      chanceSent: '{p}에게 보냈어요! 오늘 {n}번 남음', chanceNone: '오늘은 2번 다 썼어요. 내일 다시!',
+      chanceSent: '요청 저장됨 — {p}께 이 화면을 보여주세요! (오늘 {n}회 남음)', chanceNone: '오늘은 2번 다 썼어요. 내일 다시!',
       chanceWaiting: '{p} 대답 기다리는 중…', chanceOk: '{p}: 좋아!', chanceLater: '{p}: 나중에',
       chanceEmpty: '아직 부탁한 게 없어요.', replyOk: '{p}: 좋아! · {c}', replyLater: '{p}: 나중에 · {c}',
       shareBtn: '공유', shareAria: '카톡·문자로 공유', shareTitle: '요청 공유하기',
@@ -1849,7 +1849,7 @@ const LOCALE_CONFIG = {
       qrTitle: 'QR 1초 동기화',
       qrDesc: 'QR로 진행 상황을 옮겨요. 받는 기기의 진행 상황은 이 내용으로 바뀌어요.',
       qrPaths: '여기(부모님 → 설정 → QR 1초 동기화)나 아이 기기에서 열 수 있어요: 어른 찬스 → 부모님께 QR 보여주기, 또는 퀘스트 완료 → 부모님께 QR 보여주기.',
-      qrNotLive: '한 번 찍는 스냅샷이라 실시간 전송도, 자동 합치기도 없어요. 계정·서버 없이 화면 안에서만 그려지고 밖으로 나가지 않아요.',
+      qrNotLive: '한 번 찍는 스냅샷이라 실시간 전송도, 자동 합치기도 없어요. 계정·서버 없이 화면 안에서만 그려요. 진행 상황은 QR로 직접 옮기기 전까지 이 브라우저에 남아요.',
       qrShow: 'QR 보기',
       qrModalTitle: 'QR 1초 동기화',
       qrLead: '다른 폰 카메라로 찍어 주세요',
@@ -3578,7 +3578,7 @@ var SyncCodec = (function () {
    The backup snapshot is compressed (deflate-raw), packed into
    the URL fragment  #sync=<base64url>  and drawn as a QR code
    by the inline encoder above. Nothing is fetched or uploaded:
-   a URL fragment never leaves the device.
+   the #sync= fragment is never sent over the network.
    ============================================================ */
 var SYNC_BASE = 'https://8141118.github.io/study-hero-us/#sync=';
 var SYNC_HASH_PREFIX = '#sync=';
@@ -4287,10 +4287,49 @@ function saveQuest(q) {
   if (q.mode === 'topic') return;
   StorageService.set(KEYS.quest(q.date), q);
 }
+/* QA-01: every answer is stored in its own question slot (q.answers[slot], matched by qid),
+   so a question can never be answered twice and first-try counts can never exceed the round. */
+function answerAtSlot(q, slot) {
+  var a = (q && q.answers && q.answers[slot]) || null;
+  return (a && q.qids[slot] === a.qid) ? a : null;
+}
+/* older saved rounds may hold pushed duplicates from leaving mid-question before Next —
+   keep only the first attempt for each question so each slot counts once */
+function normalizeQuestAnswers(q) {
+  if (!Array.isArray(q.answers)) { q.answers = []; return true; }
+  var aligned = true, i;
+  for (i = 0; i < q.answers.length; i++) {
+    var a = q.answers[i];
+    if (!a || q.qids[i] !== a.qid) { aligned = false; break; }
+  }
+  if (aligned) return false;
+  var fixed = [], taken = {};
+  for (i = 0; i < q.answers.length; i++) {
+    var b = q.answers[i]; if (!b || !b.qid) continue;
+    var slot = q.qids.indexOf(b.qid);
+    if (slot < 0 || taken[slot]) continue;
+    taken[slot] = 1; fixed[slot] = b;
+  }
+  var n = 0;
+  while (n < fixed.length && fixed[n] !== undefined) n++;
+  fixed.length = n;   /* contiguous answered prefix, so the array stays dense when saved */
+  q.answers = fixed;
+  return true;
+}
+/* resume straight after the last answered question — never re-serve a question that was answered */
+function reconcileQuest(q) {
+  var changed = normalizeQuestAnswers(q);
+  var start = (q.idx > 0) ? q.idx : 0;
+  while (start < q.qids.length && answerAtSlot(q, start)) start += 1;
+  if (start !== q.idx) { q.idx = start; changed = true; }
+  if (changed) saveQuest(q);
+  return changed;
+}
 function loadQuest(band) {
   var q = StorageService.get(KEYS.quest(today()), null);
   if (!q || !Array.isArray(q.qids) || q.qids.length !== QUEST_COUNT) { q = newQuest(band, 1); saveQuest(q); }
-  else if (!q.done && q.answers.length === 0 && q.band !== band) { q = newQuest(band, 1); saveQuest(q); }
+  else if (!q.done && (!q.answers || q.answers.length === 0) && q.band !== band) { q = newQuest(band, 1); saveQuest(q); }
+  else reconcileQuest(q);
   return q;
 }
 function openQuest() {
@@ -4301,6 +4340,7 @@ function openQuest() {
 function renderQuest() {
   clearTimeout(App.lockTimer); App.locked = false; App.answered = false;
   var q = App.quest; if (!q) { q = loadQuest(App.band); App.quest = q; }
+  reconcileQuest(q);
   var t = T();
   var mode = modeOf(q);
   var totalQ = q.qids.length;
@@ -4311,7 +4351,11 @@ function renderQuest() {
   document.getElementById('questBand').textContent = L().bands[q.band] || '';
   document.getElementById('questCount').textContent = Math.min(q.idx + 1, totalQ) + '/' + totalQ;
   renderPips(q);
-  if (q.idx >= q.qids.length) { renderQuestResult(q); return; }
+  if (q.idx >= q.qids.length) {
+    /* every question answered — finish the round even if the last Next tap was skipped */
+    if (!q.done) { finishQuest(q); return; }
+    renderQuestResult(q); return;
+  }
   renderQuestion(q);
 }
 
@@ -4320,7 +4364,8 @@ function renderPips(q) {
   var totalQ = q.qids.length;
   for (var i = 0; i < totalQ; i++) {
     var cls = '';
-    if (i < q.answers.length) cls = q.answers[i].correct ? 'done' : 'miss';
+    var a = answerAtSlot(q, i);
+    if (a) cls = a.correct ? 'done' : 'miss';
     else if (i === q.idx) cls = 'cur';
     html += '<i class="' + cls + '"></i>';
   }
@@ -4328,6 +4373,7 @@ function renderPips(q) {
 }
 
 function renderQuestion(q) {
+  if (answerAtSlot(q, q.idx)) { reconcileQuest(q); renderQuest(); return; }
   var t = T();
   var qid = q.qids[q.idx];
   var question = qById(qid);
@@ -4398,7 +4444,8 @@ function openProofSheet(question) {
       var q = App.quest;
       if (q) {
         q.proofCoins = (q.proofCoins || 0) + 2;
-        if (q.answers.length > 0 && q.answers[q.answers.length - 1].qid === question.id) q.answers[q.answers.length - 1].proof = true;
+        var ansSlot = q.qids.indexOf(question.id);
+        if (ansSlot >= 0 && answerAtSlot(q, ansSlot)) answerAtSlot(q, ansSlot).proof = true;
         saveQuest(q);
       }
       closeKSheet();
@@ -4420,6 +4467,8 @@ function openProofSheet(question) {
 function onChoose(i) {
   if (App.locked || App.answered) return;
   var q = App.quest; if (!q) return;
+  /* a slot that already has a recorded answer can never be answered again */
+  if (answerAtSlot(q, q.idx)) { reconcileQuest(q); renderQuest(); return; }
   var qid = q.qids[q.idx];
   var question = qById(qid);
   if (!question) return;
@@ -4469,7 +4518,7 @@ function onChoose(i) {
   d.bySkill[question.skill].subject = question.subject;
   if (correct) d.bySkill[question.skill].a += 1; else d.bySkill[question.skill].w += 1;
   saveDaily(d);
-  q.answers.push({ qid: qid, correct: correct, choice: i, proof: hasProof(qid), skill: question.skill, subject: question.subject });
+  q.answers[q.idx] = { qid: qid, correct: correct, choice: i, proof: hasProof(qid), skill: question.skill, subject: question.subject };
   saveQuest(q);
   renderPips(q);
 
@@ -4582,9 +4631,15 @@ function renderQuestResult(q) {
   var mode = modeOf(q);
   var totalQ = q.qids.length;
   document.getElementById('questCount').textContent = totalQ + '/' + totalQ;
-  var firstTry = q.answers.filter(function (a) { return a.correct; }).length;
+  /* count unique question slots only — one answer per question, never more than the round */
+  var firstTry = 0, proofs = 0;
+  for (var qi = 0; qi < totalQ; qi++) {
+    var qa = answerAtSlot(q, qi);
+    if (!qa) continue;
+    if (qa.correct) firstTry += 1;
+    if (qa.proof) proofs += 1;
+  }
   var stars = firstTry >= totalQ - 1 ? 3 : (firstTry >= Math.ceil(totalQ * 0.6) ? 2 : 1);
-  var proofs = q.answers.filter(function (a) { return a.proof; }).length;
   var starHtml = '';
   for (var s = 0; s < 3; s++) starHtml += '<svg class="ic ' + (s < stars ? 'on' : 'off') + '" aria-hidden="true"><use href="#i-star"></use></svg>';
   var heading, sub, note = '', stats = [], primaryLabel = t.btnPractice, primaryIcon = 'i-refresh';
@@ -4621,8 +4676,9 @@ function renderQuestResult(q) {
       '<div class="res-stats">' + statsHtml + '</div>' +
       (note ? '<p class="res-note">' + esc(note) + '</p>' : '') +
       '<div class="res-actions">' +
-        '<button class="kbtn kbtn--amber kbtn--big" id="btnPractice" type="button">' + ic(primaryIcon) + esc(primaryLabel) + '</button>' +
+        /* Back Home comes first, matching the "Done for today! Put the screen down" cue above */
         '<button class="kbtn kbtn--big" id="btnResultHome" type="button">' + ic('i-home') + esc(t.btnHome) + '</button>' +
+        '<button class="kbtn kbtn--amber kbtn--big" id="btnPractice" type="button">' + ic(primaryIcon) + esc(primaryLabel) + '</button>' +
         /* small secondary action: the very same kid QR modal as Ask a Grown-Up (no PIN, no new QR type) */
         '<button class="kbtn kbtn--sm kid-qr-btn" id="btnQuestQr" type="button">' + ic('i-qr') + '<span>' + esc(t.kidQrBtn) + '</span></button>' +
         '<p class="res-qr-hint">' + esc(t.kidQrHint) + '</p>' +
@@ -5886,6 +5942,7 @@ function loadMix(band) {
   var m = StorageService.get(KEYS.mix(today()), null);
   if (!m || m.mode !== 'mix' || !Array.isArray(m.qids) || m.qids.length !== MIX_COUNT) { m = newMix(band, 1); saveMix(m); }
   else if (!m.done && (!m.answers || m.answers.length === 0) && m.band !== band) { m = newMix(band, 1); saveMix(m); }
+  else if (typeof reconcileQuest === 'function') reconcileQuest(m);
   return m;
 }
 function openMix() {
@@ -6992,8 +7049,9 @@ function badgeEvidence() {
       var q = StorageService.get(k, null);
       if (q && Array.isArray(q.answers)) {
         if ((q.bestCombo || 0) >= 5) ev.combo5 = true;
-        if (q.done && q.answers.length >= 10 && q.answers.every(function (a) { return a.correct; })) ev.perfect = true;
-        if (q.answers.some(function (a) { return a.correct; })) ev.first = true;
+        var pq = Array.isArray(q.qids) ? q.qids : [];
+        if (q.done && pq.length >= 10 && pq.every(function (id, si) { var a = q.answers[si]; return a && a.qid === id && a.correct; })) ev.perfect = true;
+        if (q.answers.some(function (a) { return a && a.correct; })) ev.first = true;
       }
     } else if (k.indexOf('wchal:') === 0) {
       var w = StorageService.get(k, null);
